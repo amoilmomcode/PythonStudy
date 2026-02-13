@@ -1,0 +1,324 @@
+{
+  "id": 5,
+  "title": "Method — 사물의 행동을 정의하라",
+  "subtitle": "함수 정의, 파라미터, return",
+  "icon": "⚙️",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "레슨 4에서 세계에 attribute를 만들었지? <code>color = \"red\"</code>, <code>age = 25</code>... 근데 특징만 있으면 밋밋해. object의 <strong>행동</strong>은?",
+      "details": "자전거는 달릴 수 있고, 문은 열릴 수 있고, 커피머신은 커피를 만들 수 있어. 이런 행동을 어떻게 코드로 표현할까?",
+      "callout": "그게 바로 Method야. 함수로 정의하고, object에 붙이면 method가 돼!"
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "문을 생각해봐. '열다'라는 행동이 있지?",
+      "details": "행동을 정의한다는 건, '이런 일이 일어난다'를 코드로 쓰는 거야. 이게 <strong>함수(function)</strong>야.\n\n<strong>열다(open)</strong>를 정의한다면?\n\n- 잠겨있으면? 못 열어 → 조건 필요\n- 열쇠가 필요해 → 재료 필요 (<strong>파라미터</strong>라고 해!)\n- 열렸는지 결과를 알려줘 → return 필요\n\n파라미터는 행동을 할 때 받는 재료야. 커피를 만들 때 설탕 몇 스푼 넣을지 알려줘야 하잖아? 그게 파라미터.",
+      "callout": "함수 = 행동 정의. object 안에 들어가면 method가 돼!"
+    },
+    {
+      "type": "think",
+      "title": "def = 만든다, () = 해!",
+      "content": "레슨 3에서 <code>()</code>가 <strong>\"해!\"</strong>라는 뜻이라고 했지? 여기서 퍼즐이 완성돼.",
+      "details": "<code>def</code>는 행동을 <strong>만드는</strong> 거야. 아직 실행 안 됨. 레시피를 적어놓은 것뿐이야.\n<code>()</code>는 그 행동을 <strong>실행하는</strong> 거야. \"해!\"라는 신호.\n\n<pre><code>def greet():       ← 행동을 만들었다 (레시피 작성)\n    print(\"Hi!\")   ← 아직 아무 일도 안 일어남!\n\ngreet()            ← \"해!\" → 이제 \"Hi!\"가 출력됨</code></pre>\n\n<code>def greet():</code>를 쓴 순간에는 아무 일도 안 일어나.\n<code>greet()</code>를 쓴 순간 비로소 실행되는 거야.\n\n<strong>def</strong> = 레시피를 적는다\n<strong>()</strong> = 요리 시작!\n\n레시피만 적어놓고 요리를 안 하면? 배고프지.",
+      "callout": "def로 행동을 만들고, ()로 실행한다. 만들기와 실행하기는 완전히 다른 거야!"
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "함수 정의는 영어로 읽으면 딱 이해돼.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>def open(self):</span><span class='vocab-ko'>정의: 열다 (자기 자신의)</span><span class='vocab-desc'>Define: open (for self)</span></div><div class='vocab-item'><span class='vocab-en'>return True</span><span class='vocab-ko'>True를 돌려줘</span><span class='vocab-desc'>Return True</span></div><div class='vocab-item'><span class='vocab-en'>def make_coffee(sugar):</span><span class='vocab-ko'>정의: 커피 만들기 (설탕 받아서)</span><span class='vocab-desc'>Define: make coffee (with sugar)</span></div><div class='vocab-item'><span class='vocab-en'>parameter</span><span class='vocab-ko'>파라미터 = 재료</span><span class='vocab-desc'>행동을 실행할 때 필요한 입력값. sugar처럼 괄호 안에 적어!</span></div></div>",
+      "callout": "def로 정의하고, return으로 결과를 돌려줘! 괄호 안은 재료(파라미터)!"
+    },
+    {
+      "type": "think",
+      "title": "법의 형식 — 콜론과 들여쓰기",
+      "content": "파이썬 코드를 쓰기 전에, <strong>법의 형식</strong>을 먼저 알아야 해. 법전도 형식이 있잖아? 파이썬도 마찬가지야.",
+      "details": "<strong>1. 콜론 <code>:</code> — 제목의 끝</strong>\n\n법전에서 조항 제목 뒤에 콜론을 찍지? 파이썬도 똑같아.\n\n<pre><code>def open():    ← \"열다를 정의한다:\" 제목 뒤에 콜론!\nif locked:     ← \"만약 잠겨있으면:\" 조건 뒤에 콜론!\nfor item in menu:  ← \"각 항목에 대해:\" 반복 뒤에 콜론!</code></pre>\n\n<code>def</code>, <code>if</code>, <code>for</code>, <code>while</code>, <code>class</code> 뒤에는 <strong>항상 <code>:</code>를 붙여야 해.</strong> 빠뜨리면 에러나!\n\n<strong>2. 들여쓰기 — \"이건 이 안에 속하는 내용이야\"</strong>\n\n콜론 아래 줄은 <strong>4칸(스페이스 4개)</strong> 안으로 밀어. 이게 \"이 내용은 위의 제목 아래에 속한다\"는 뜻이야.\n\n<pre><code>def greet():        ← 제목 (뚜껑)\n    print(\"Hello!\") ← 4칸 밀림 (상자 안)\n    return True     ← 4칸 밀림 (상자 안)\nprint(\"Done\")       ← 안 밀림 (상자 바깥!)</code></pre>\n\n법전에서 제목 아래 내용이 들여쓰기 되어 있는 것처럼, 파이썬도 <strong>들여쓰기로 영역을 구분해.</strong> 다른 언어는 <code>{ }</code> 중괄호를 쓰는데, 파이썬은 들여쓰기만으로 구분하는 거야. 깔끔하지?\n\n코드를 밀 때는 <strong>Tab 키</strong>를 누르면 돼. (되돌리려면 Shift+Tab)\n\n<strong>정리하면:</strong>\n<pre><code>콜론(:) = \"여기서부터 내 영역이야!\"\n들여쓰기 = \"나는 위의 제목에 속해있어\"</code></pre>",
+      "callout": "파이썬은 들여쓰기로 영역을 구분해. 콜론(:) 뒤에 오는 들여쓰기된 줄들이 하나의 덩어리야!"
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "콜론과 들여쓰기를 알았으니, 이제 진짜 함수를 보자.",
+      "details": "<pre><code># 파라미터 없는 함수\ndef greet():\n    print(\"Hello!\")\n    return True\n\n# 파라미터 있는 함수\ndef greet_person(name):\n    print(\"Hello, \" + name)\n    return \"Done\"\n\n# object의 method (self 사용)\ndef open(self):\n    if self.locked:\n        return False  # 실패\n    else:\n        self.is_open = True\n        return True   # 성공</code></pre>\n\n<div class='callout callout--info'><strong>들여쓰기가 두 겹으로 밀린 게 보이지?</strong>\n\n<code>def open(self):</code> 아래 <code>if self.locked:</code>가 4칸 밀렸고, 그 아래 <code>return False</code>는 8칸 밀렸어. 콜론이 나올 때마다 4칸씩 더 들어가는 거야. 상자 안의 상자!</div>",
+      "callout": "self는 '자기 자신'이라는 뜻! object가 자기 attribute를 쓸 때 필요해."
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "\"다음 줄\" 버튼을 눌러봐. 함수를 정의하고, 호출하고, return하는 과정을 달걀판으로 확인해!",
+      "visualization": {
+        "code": [
+          "def greet():",
+          "    message = \"Hello!\"",
+          "    return message",
+          "",
+          "result = greet()",
+          "print(result)"
+        ],
+        "filename": "function.py",
+        "steps": [
+          {
+            "line": 1,
+            "narration": "📋 greet 함수를 등록했어. 아직 실행은 안 해!",
+            "effects": []
+          },
+          {
+            "line": 5,
+            "narration": "📞 greet()을 호출! 함수 안으로 점프한다~",
+            "effects": []
+          },
+          {
+            "line": 1,
+            "narration": "⬇️ 함수 안으로 진입! 첫 줄부터 실행 시작.",
+            "effects": []
+          },
+          {
+            "line": 2,
+            "narration": "💬 message에 \"Hello!\"를 저장!",
+            "effects": [
+              { "action": "assign", "variable": "message", "value": "Hello!", "type": "str" }
+            ]
+          },
+          {
+            "line": 3,
+            "narration": "📦 message를 돌려주고 함수 끝! 지역 변수는 사라져.",
+            "effects": [
+              { "action": "remove", "variable": "message" }
+            ]
+          },
+          {
+            "line": 5,
+            "narration": "✅ 돌아온 \"Hello!\"가 result에 저장됐어!",
+            "effects": [
+              { "action": "assign", "variable": "result", "value": "Hello!", "type": "str" }
+            ]
+          },
+          {
+            "line": 6,
+            "narration": "🖨️ result를 출력! → Hello!",
+            "effects": []
+          }
+        ]
+      }
+    },
+    {
+      "type": "think",
+      "title": "f-string — 문자열 안에 변수 넣기",
+      "content": "앞으로 함수에서 결과를 문자열로 돌려줄 때, 변수를 문자열 안에 넣고 싶을 때가 있어.",
+      "details": "문자열 안에 변수를 넣고 싶으면 <code>f\"...{변수}...\"</code>로 써. <strong>f</strong>는 <strong>format(형식)</strong>의 약자야.\n\n<pre><code>name = \"Kim\"\n\n# 이렇게 하면 귀찮지?\nprint(\"Hello, \" + name + \"!\")\n\n# f-string을 쓰면 깔끔!\nprint(f\"Hello, {name}!\")</code></pre>\n\n둘 다 <code>Hello, Kim!</code>을 출력해. 근데 f-string이 훨씬 읽기 쉽지?\n\n<strong>규칙은 딱 두 가지:</strong>\n- 따옴표 앞에 <code>f</code>를 붙여\n- 변수 이름을 <code>{중괄호}</code>로 감싸\n\n<pre><code>age = 25\nprint(f\"나이는 {age}살입니다\")\n# → 나이는 25살입니다</code></pre>",
+      "callout": "f-string = 문자열 안에 {변수}를 넣는 방법. f를 빠뜨리면 그냥 글자 그대로 나와!"
+    },
+    {
+      "type": "bugHunter",
+      "title": "버그 헌터 — 법의 형식을 지켜라",
+      "content": "초보 개발자가 함수를 만들었는데, 파이썬의 형식 규칙을 자꾸 어겨. 버그를 찾아서 고쳐봐!",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "이 함수를 실행해봐. 뭔가 잘못됐을 거야. 버그 3개가 숨어있어.",
+        "code": "def greet(name)\n    message = \"Hello, {name}!\"\n    retrun message",
+        "solution": "def greet(name):\n    message = f\"Hello, {name}!\"\n    return message",
+        "bugs": [
+          {
+            "bugText": ")",
+            "fixText": "):",
+            "line": 1,
+            "hint": "def 제목 끝에는 뭘 붙여야 했지? 콜론!",
+            "errorType": "SyntaxError",
+            "errorMessage": "expected ':'",
+            "koreanHint": "def 뒤에 콜론(:)이 빠졌어! 법의 영역을 시작하려면 콜론이 필요해.",
+            "options": [
+              { "text": "def greet(name):", "correct": true, "feedback": "맞아! def 뒤에는 항상 콜론(:)이 필요해. '여기부터 내 영역이야!'라는 뜻이야." },
+              { "text": "def greet(name);", "correct": false, "feedback": "세미콜론(;)이 아니라 콜론(:)이야! 파이썬은 세미콜론을 안 써." },
+              { "text": "def greet(name)", "correct": false, "feedback": "지금이랑 똑같아. 콜론(:)이 빠져있잖아!" }
+            ]
+          },
+          {
+            "bugText": "\"Hello, {name}!\"",
+            "fixText": "f\"Hello, {name}!\"",
+            "line": 2,
+            "hint": "문자열 안에 {변수}를 넣으려면 따옴표 앞에 f를 붙여야 해!",
+            "errorType": "SyntaxError",
+            "errorMessage": "f-string expected (missing 'f' prefix)",
+            "koreanHint": "{name}을 실제 값으로 바꾸려면 f-string이 필요해! 따옴표 앞에 f를 붙여봐.",
+            "options": [
+              { "text": "    message = f\"Hello, {name}!\"", "correct": true, "feedback": "완벽! f를 붙이면 {name}이 실제 값으로 바뀌어. f-string의 f는 format이야!" },
+              { "text": "    message = \"Hello, \" + name + \"!\"", "correct": false, "feedback": "이것도 작동은 하지만, f-string이 더 깔끔해! 여기선 f를 붙이는 게 정답이야." },
+              { "text": "    message = \"Hello, {name}!\"", "correct": false, "feedback": "지금이랑 똑같아. f가 없으면 {name}이 그냥 글자로 출력돼!" }
+            ]
+          },
+          {
+            "bugText": "retrun",
+            "fixText": "return",
+            "line": 3,
+            "hint": "돌려주다 = return! 철자를 다시 봐봐.",
+            "errorType": "NameError",
+            "errorMessage": "name 'retrun' is not defined",
+            "koreanHint": "'retrun'은 이 세계에 없는 단어야. 혹시 'return' 아니야?",
+            "options": [
+              { "text": "    return message", "correct": true, "feedback": "맞아! retrun이 아니라 return이야. 영어 단어 그대로 기억하면 돼!" },
+              { "text": "    retrun message", "correct": false, "feedback": "여전히 오타야! re-turn(돌려주다). r-e-t-u-r-n." },
+              { "text": "    print message", "correct": false, "feedback": "print는 화면에 보여주기만 해. 값을 돌려주려면 return이야!" }
+            ]
+          }
+        ],
+        "successMessage": "완벽해! 콜론, f-string, 오타 — 버그 3가지를 전부 잡았어! 🐛✨",
+        "hintMessage": "콜론(:)은 제목 끝에! f-string은 f를 잊지 마! 키워드 철자도 확인해봐!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #1",
+      "content": "코드를 읽고 뜻을 맞춰봐! 함수가 뭘 하는지 읽을 수 있으면 만드는 건 쉬워.",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "함수 코드를 읽고 의미를 골라봐! 4문제 전부 맞춰야 해~",
+        "questions": [
+          {
+            "direction": "code-to-meaning",
+            "question": "def greet(name):",
+            "choices": [
+              { "text": "인사하는 행동을 정의하다", "correct": true, "feedback": "딩동댕! def = define = 정의하다. name이라는 재료를 받아서 인사하는 행동을 만드는 거야." },
+              { "text": "인사를 말하다", "correct": false, "feedback": "말하는 건 print가 할 일이야. def는 행동을 '만드는' 거지, '실행하는' 게 아니야." },
+              { "text": "인사를 삭제하다", "correct": false, "feedback": "삭제...? def는 만드는 거야. 파이썬은 그렇게 잔인하지 않아." }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "return message",
+            "choices": [
+              { "text": "message를 호출한 곳으로 돌려줘", "correct": true, "feedback": "완벽! return = 돌려주다. 함수가 일을 끝내고 결과를 건네주는 거야." },
+              { "text": "message를 삭제해", "correct": false, "feedback": "return은 돌려주는 거지 삭제하는 게 아니야. 택배 보내는 거라고 생각해!" },
+              { "text": "message를 화면에 말해", "correct": false, "feedback": "말하는 건 print! return은 조용히 결과만 건네줘. 말 없는 택배기사 같은 거야." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "커피를 만드는 행동을 정의해",
+            "choices": [
+              { "text": "def make_coffee():", "correct": true, "feedback": "정확해! def로 행동을 정의하고, 이름은 make_coffee. 영어 그대로잖아?" },
+              { "text": "print(coffee)", "correct": false, "feedback": "print는 세계가 나에게 말하는 거야. 커피를 만드는 '행동'을 만들려면 def를 써야지!" },
+              { "text": "return coffee", "correct": false, "feedback": "return은 이미 만든 결과를 돌려주는 거야. 행동 자체를 만드는 건 def!" }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "greet(\"Kim\")",
+            "choices": [
+              { "text": "greet 함수를 호출해서 \"Kim\"을 전달해", "correct": true, "feedback": "맞아! 함수 이름 뒤에 ( )를 붙이면 '실행해!'라는 뜻이야. 그 안에 재료를 넣어주는 거고." },
+              { "text": "greet이라는 변수에 \"Kim\"을 저장해", "correct": false, "feedback": "저장은 greet = \"Kim\"이야. ( )가 붙으면 함수를 '호출'하는 거야!" },
+              { "text": "\"Kim\"이라는 함수를 새로 만들어", "correct": false, "feedback": "함수를 만드는 건 def야. 여기선 이미 만들어진 greet을 쓰는 거야." }
+            ]
+          }
+        ],
+        "successMessage": "4/4 전부 맞췄어! ⚙️✨ 함수 코드 읽기, 이제 식은 죽 먹기지?",
+        "hintMessage": "def = 정의하다, return = 돌려주다, 함수이름() = 호출하다. 영어로 읽어봐!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #1.5 — 결과 예측",
+      "content": "함수가 호출되면 뭐가 돌아올까? 머릿속에서 함수를 실행해봐!",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "함수 코드를 읽고 결과를 예측해봐!",
+        "questions": [
+          {
+            "code": "def multiply(x, y):\n    return x * y\n\nresult = multiply(3, 4)\nprint(result)",
+            "question": "print(result)의 결과는?",
+            "choices": [
+              { "text": "12", "correct": true, "feedback": "정답! x * y = 3 * 4 = 12. return이 12를 돌려줘서 result에 저장된 거야." },
+              { "text": "7", "correct": false, "feedback": "7은 3 + 4야! 코드를 봐. x * y지, x + y가 아니야~" },
+              { "text": "34", "correct": false, "feedback": "문자열이 아니야! 숫자끼리 *는 곱하기야. 3 * 4 = 12." }
+            ]
+          },
+          {
+            "code": "def greet(name):\n    return f\"Hello, {name}!\"\n\nmessage = greet(\"Kim\")\nprint(message)",
+            "question": "print(message)의 결과는?",
+            "choices": [
+              { "text": "Hello, Kim!", "correct": true, "feedback": "완벽! f-string에서 {name}이 \"Kim\"으로 바뀌어서 \"Hello, Kim!\"이 돌아와!" },
+              { "text": "Hello, name!", "correct": false, "feedback": "f-string은 {변수}를 값으로 바꿔줘! {name}이 \"Kim\"이 되는 거야." },
+              { "text": "greet Kim", "correct": false, "feedback": "return이 돌려주는 건 f-string의 결과야. 함수 이름이 아니야~" }
+            ]
+          }
+        ],
+        "successMessage": "f-string + return 조합도 읽을 수 있게 됐어!",
+        "hintMessage": "파라미터 값을 대입해서 머릿속으로 실행해봐!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #2 — 버그 헌터",
+      "content": "초보 개발자가 함수를 만들었는데, return을 잘못 써서 원하는 결과가 안 나와. 고쳐봐!",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "이 함수는 두 숫자를 더해서 돌려주려는데, 실행하면 None이 나와. 뭐가 문제일까?",
+        "difficulty": "easy",
+        "code": "def add(a, b):\n    result = a + b\n    print(result)\n\nanswer = add(3, 5)\nprint(answer)",
+        "solution": "def add(a, b):\n    result = a + b\n    return result\n\nanswer = add(3, 5)\nprint(answer)",
+        "bugs": [
+          {
+            "bugText": "    print(result)",
+            "fixText": "    return result",
+            "line": 3,
+            "hint": "print는 세계가 나에게 '말하는' 거야. 값을 '돌려주려면' return을 써야 해!",
+            "errorType": "TypeError",
+            "errorMessage": "function returned None (missing return statement)",
+            "koreanHint": "함수가 None을 돌려줬어. print는 보여주기만 하고, return은 값을 건네줘!",
+            "options": [
+              { "text": "    return result", "correct": true, "feedback": "맞아! print는 화면에 보여주기만 하고, return은 값을 돌려줘. answer에 값이 들어가려면 return이 필요해!" },
+              { "text": "    print(result)", "correct": false, "feedback": "지금이랑 같아. print는 세계가 나에게 말하는 거지, 값을 돌려주는 게 아니야!" },
+              { "text": "    result = a + b", "correct": false, "feedback": "이건 이미 2번째 줄에서 하고 있어. 문제는 값을 밖으로 돌려주는 거야!" }
+            ]
+          }
+        ],
+        "successMessage": "찾았어! print는 화면에 보여주기만 하고, return은 값을 돌려줘. 함수가 일을 끝내고 결과를 건네주려면 return이 필요해! ⚙️✨",
+        "hintMessage": "add(3, 5)를 호출하면 뭐가 돌아와야 해? print는 말하는 거고, return은 돌려주는 거야. answer에 값을 넣으려면?"
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 함수의 결과를 바꿔라",
+      "content": "이 함수는 두 숫자를 더해서 돌려줘. 근데 더하기 말고 <strong>곱하기</strong>를 하게 바꾸려면?",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "def calculate(a, b):\n    result = a + b\n    return result\n\nanswer = calculate(3, 4)\nprint(answer)",
+        "question": "더하기 대신 곱하기를 하게 바꾸려면 어떤 줄을 수정해야 할까?",
+        "targetLine": 2,
+        "choices": [
+          { "label": "result = a + b", "correct": false, "feedback": "이건 지금이랑 똑같아. 덧셈이지 곱셈이 아니야." },
+          { "label": "result = a * b", "correct": true, "feedback": "정답! + 를 * 로 바꾸면 곱셈이 돼. answer는 12가 되겠지." },
+          { "label": "result = a - b", "correct": false, "feedback": "이건 빼기야. 3 - 4 = -1이 나올 텐데... 그건 아니지?" },
+          { "label": "result = a / b", "correct": false, "feedback": "나누기는 /야. 3 / 4 = 0.75. 곱하기랑 다르지." }
+        ]
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 파라미터 이름을 바꿔라",
+      "content": "이 함수는 인사를 만들어. 근데 파라미터 이름이 이상해. <strong>의미 있는 이름</strong>으로 바꿔봐.",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "def greet(x):\n    return f\"Hello, {x}!\"\n\nmessage = greet(\"Kim\")\nprint(message)",
+        "question": "x라는 파라미터 이름이 뭔지 모르겠어. 뭘로 바꾸면 좋을까?",
+        "targetLine": 1,
+        "choices": [
+          { "label": "def greet(name):", "correct": true, "feedback": "맞아! 사람 이름을 받으니까 name이 딱이야. 코드를 읽는 사람이 바로 이해할 수 있어." },
+          { "label": "def greet(x):", "correct": false, "feedback": "이건 지금이랑 같아. x는 뭔지 알 수가 없잖아." },
+          { "label": "def greet(123):", "correct": false, "feedback": "숫자는 파라미터 이름이 될 수 없어! 변수 이름은 글자로 시작해야 해." },
+          { "label": "def greet(\"Kim\"):", "correct": false, "feedback": "따옴표 붙은 건 문자열이야. 파라미터는 변수 이름이어야 해, 값이 아니라." }
+        ]
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "행동을 정의했어. <code>def greet(name):</code> — 인사하는 행동.<br><br>근데 함수 안에서 만든 변수, 밖에서도 볼 수 있을까? 함수는 <strong>상자</strong>야. 안에서 만든 건 밖에서 못 봐.<br><br>다음은 이 상자의 구조를 배울 거야. 블랙박스, scope, local/global variable!",
+      "callout": "함수는 상자야. 넣으면 나온다. 안에서 뭐가 일어나는지? 몰라도 돼.",
+      "nextLessonTitle": "레슨 6: 상자 안의 세계 — 블랙박스와 Scope"
+    }
+  ]
+}

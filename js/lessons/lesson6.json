@@ -1,0 +1,342 @@
+{
+  "id": 6,
+  "title": "상자 안의 세계 — 블랙박스와 Scope",
+  "subtitle": "함수는 상자다. 안에서 만든 건 밖에서 못 본다.",
+  "icon": "📦",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "레슨 5에서 함수를 만들었지? <code>def greet(name):</code> — 행동을 정의하는 법. 근데 함수 안에서 만든 변수, 밖에서 쓸 수 있을까?",
+      "details": "자판기를 생각해봐.\n\n동전(input)을 넣으면 음료(output)가 나와.\n안에서 뭐가 일어나는지? <strong>몰라도 돼.</strong>\n\n물이 끓는지, 시럽이 들어가는지, 컵이 어디서 나오는지...\n알 필요 없어. <strong>넣으면 나온다. 그게 전부야.</strong>\n\n이걸 프로그래밍에서는 <strong>블랙박스(Black Box)</strong>라고 불러.\n상자 안이 안 보여서 black. 근데 잘 작동해. 그게 핵심이야.",
+      "callout": "블랙박스 = 안이 안 보이는 상자. 넣으면 나온다. 그게 전부야."
+    },
+    {
+      "type": "think",
+      "title": "함수도 상자야",
+      "content": "<code>def</code>로 만든 함수 = 나만의 상자.",
+      "details": "레슨 5에서 함수를 만들었잖아?\n\n<pre><code>def greet(name):       # 입구: name을 받아\n    message = \"Hello\"  # 상자 안에서 일어나는 일\n    return message     # 출구: message를 내보내</code></pre>\n\n함수를 쓰는 사람 입장에서 보면:\n\n<strong>입구(파라미터)</strong> = 뭘 넣을지\n<strong>출구(return)</strong> = 뭐가 나올지\n\n<strong>이 두 개만 알면 함수를 쓸 수 있어.</strong>\n안에서 <code>message</code>라는 변수를 만들든 말든, 밖에서는 상관없어.\n\n자판기 버튼 눌 때 내부 배관 구조를 알아야 하는 건 아니잖아?",
+      "callout": "파라미터 = 입구, return = 출구. 이 두 개만 알면 함수를 쓸 수 있어!"
+    },
+    {
+      "type": "think",
+      "title": "() = 상자를 연다",
+      "content": "레슨 3에서 <code>()</code> = <strong>\"해!\"</strong>, 레슨 5에서 <code>def</code> = <strong>만든다</strong>고 했지? 여기서 한 단계 더.",
+      "details": "<code>()</code>는 상자를 여는 거야.\n\n<pre><code>def my_function():    ← 상자를 만들었어 (아직 안 열림)\n    # 안에서 법 집행\n    return result      ← 결과가 나옴\n\nmy_function()          ← 상자를 연다!</code></pre>\n\n<strong><code>my_function()</code></strong>을 쓰면 이런 일이 일어나:\n\n1. <strong>상자가 열린다</strong> — <code>()</code>가 상자를 연 거야\n2. <strong>안에서 법이 집행된다</strong> — 상자 안의 코드가 위에서 아래로 실행돼\n3. <strong>return으로 결과가 나온다</strong> — 상자의 유일한 출구\n4. <strong>상자가 닫힌다</strong> — 안에 있던 건 전부 사라져\n\n<code>()</code>는 레슨 3에서 \"해!\"였고, 레슨 5에서 \"실행해!\"였고, 여기서는 <strong>\"상자를 열어!\"</strong>야.\n전부 같은 거야. 행동을 실행시키는 신호.",
+      "callout": "() = 상자를 열어! 열면 안에서 법이 집행되고, return으로 결과가 나오고, 상자가 닫힌다."
+    },
+    {
+      "type": "english",
+      "title": "상자 안의 세계 — Local Variable",
+      "content": "함수 안에서 만든 변수는 <strong>상자 안에서만 존재</strong>해.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>local variable</span><span class='vocab-ko'>지역 변수 = 상자 안의 변수</span><span class='vocab-desc'>함수 안에서 태어나고, 함수가 끝나면 사라져</span></div><div class='vocab-item'><span class='vocab-en'>global variable</span><span class='vocab-ko'>전역 변수 = 상자 밖의 변수</span><span class='vocab-desc'>함수 바깥, 큰 세계에 있는 변수</span></div><div class='vocab-item'><span class='vocab-en'>scope</span><span class='vocab-ko'>범위 = 변수가 살아있는 영역</span><span class='vocab-desc'>\"이 변수는 어디까지 보이는가?\"</span></div></div>\n\n<pre><code>def make_coffee():\n    beans = \"아라비카\"  # ← local variable (상자 안)\n    water = 200         # ← local variable (상자 안)\n    return \"커피 완성\"   # ← 출구로 결과만 내보내\n\n# 함수 끝! beans와 water는 사라짐.\n# print(beans)  ← 에러! 상자 밖에서 안을 볼 수 없어.</code></pre>\n\n<strong>비유:</strong> 상자 안의 세계에서 태어난 건, 상자 안에서만 살아. 상자가 닫히면(함수 끝나면) 안에 있던 건 전부 <strong>증발</strong>해.",
+      "callout": "local variable = 상자 안에서 태어나고, 상자가 닫히면 사라져. 탈출하려면 return이라는 유일한 출구를 써야 해."
+    },
+    {
+      "type": "think",
+      "title": "상자 밖의 세계 — Global Variable",
+      "content": "함수 밖에서 만든 변수는 <strong>큰 세계</strong>에 있어.",
+      "details": "<pre><code>name = \"Kim\"          # ← global variable (큰 세계)\n\ndef greet():\n    print(name)       # 상자 안에서 밖을 볼 수는 있어! (읽기 OK)\n    return f\"Hello, {name}\"\n\ngreet()               # → Hello, Kim\nprint(name)           # → Kim (큰 세계에 있으니까 잘 보여)</code></pre>\n\n<strong>규칙은 심플해:</strong>\n\n✅ 상자 안에서 → 밖을 <strong>볼 수 있어</strong> (global 읽기 가능)\n❌ 상자 밖에서 → 안을 <strong>볼 수 없어</strong> (local 접근 불가)\n\n<div class='callout callout--info'><strong>왜 이렇게 만들었을까?</strong>\n\n함수가 끝나면 안에 있던 변수가 사라지는 건 \"청소\"야.\n만약 안 사라지면? 함수를 100번 호출할 때마다 변수 100개가 쌓여.\n그러면 세계가 어지러워지겠지. 끝나면 깔끔하게 정리하는 거야.</div>",
+      "callout": "상자 안 → 밖은 볼 수 있어 (읽기). 상자 밖 → 안은 못 봐 (접근 불가)."
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "\"다음 줄\" 버튼을 눌러봐. 함수가 호출되면 달걀판에 상자(스택 프레임)가 생기고, 함수가 끝나면 상자가 사라지는 걸 확인해!",
+      "visualization": {
+        "code": [
+          "name = \"Kim\"",
+          "",
+          "def add(x, y):",
+          "    result = x + y",
+          "    return result",
+          "",
+          "answer = add(3, 5)",
+          "print(answer)",
+          "print(name)"
+        ],
+        "filename": "scope.py",
+        "steps": [
+          {
+            "line": 1,
+            "narration": "🌍 큰 세계에 name = \"Kim\"이 생겼어.",
+            "effects": [
+              { "action": "assign", "variable": "name", "value": "Kim", "type": "str" }
+            ]
+          },
+          {
+            "line": 3,
+            "narration": "📋 add 함수를 등록했어. 아직 실행은 안 해!",
+            "effects": []
+          },
+          {
+            "line": 7,
+            "narration": "📞 add(3, 5)를 호출! 상자가 열린다~",
+            "effects": [
+              { "action": "scope_push", "scopeName": "add()" }
+            ]
+          },
+          {
+            "line": 3,
+            "narration": "📦 상자 안으로 진입! x = 3, y = 5가 상자 안에 생겨.",
+            "effects": [
+              { "action": "assign", "variable": "x", "value": 3, "type": "int", "scope": "local" },
+              { "action": "assign", "variable": "y", "value": 5, "type": "int", "scope": "local" }
+            ]
+          },
+          {
+            "line": 4,
+            "narration": "🔢 result = 3 + 5 = 8. 상자 안에서 계산 완료!",
+            "effects": [
+              { "action": "assign", "variable": "result", "value": 8, "type": "int", "scope": "local" }
+            ]
+          },
+          {
+            "line": 5,
+            "narration": "📤 result(8)를 출구(return)로 내보내고, 상자가 닫힌다! x, y, result 전부 증발.",
+            "effects": [
+              { "action": "scope_pop", "scopeName": "add()" },
+              { "action": "remove", "variable": "x" },
+              { "action": "remove", "variable": "y" },
+              { "action": "remove", "variable": "result" }
+            ]
+          },
+          {
+            "line": 7,
+            "narration": "✅ 돌아온 8이 answer에 저장됐어! 큰 세계에.",
+            "effects": [
+              { "action": "assign", "variable": "answer", "value": 8, "type": "int" }
+            ]
+          },
+          {
+            "line": 8,
+            "narration": "🖨️ answer를 출력! → 8. 상자에서 나온 결과만 큰 세계에 남아있어.",
+            "effects": []
+          },
+          {
+            "line": 9,
+            "narration": "🖨️ name을 출력! → Kim. 큰 세계의 변수는 건재해.",
+            "effects": []
+          }
+        ]
+      }
+    },
+    {
+      "type": "think",
+      "title": "이미 쓰고 있었어 — print(), len(), input()",
+      "content": "사실 넌 레슨 3부터 블랙박스를 쓰고 있었어.",
+      "details": "레슨 3에서 배운 것들 기억나?\n\n<strong><code>print(\"Hello\")</code></strong>\n→ 넣은 것: <code>\"Hello\"</code>\n→ 나온 것: 화면에 표시\n→ 안에서 뭘 하는지? <strong>몰라도 돼.</strong>\n\n<strong><code>len(\"hello\")</code></strong>\n→ 넣은 것: <code>\"hello\"</code>\n→ 나온 것: <code>5</code>\n→ 안에서 어떻게 세는지? <strong>몰라도 돼.</strong>\n\n<strong><code>input(\"이름: \")</code></strong>\n→ 넣은 것: <code>\"이름: \"</code>\n→ 나온 것: 사용자가 입력한 값\n→ 키보드를 어떻게 읽는지? <strong>몰라도 돼.</strong>\n\n넌 이미 블랙박스를 완벽하게 쓰고 있었어. <strong>\"뭘 넣어야 하지? 뭐가 나오지?\"</strong> — 이 두 질문만 하면서.",
+      "callout": "print, len, input... 전부 블랙박스였어. 넌 이미 프로처럼 쓰고 있었던 거야."
+    },
+    {
+      "type": "python",
+      "title": "앞으로도 이렇게 쓸 거야",
+      "content": "블랙박스 사고방식은 프로그래밍의 핵심이야.",
+      "details": "다른 사람이 만든 함수? <strong>상자야.</strong>\n라이브러리? <strong>상자 모음이야.</strong>\nAPI? <strong>인터넷 너머에 있는 상자야.</strong>\n\n<pre><code># 다른 사람이 만든 함수 (상자)\nimport random\nnumber = random.randint(1, 100)\n# 넣은 것: 1과 100\n# 나온 것: 1~100 사이 랜덤 숫자\n# 안에서 어떻게 랜덤을 만드는지? 몰라도 돼.</code></pre>\n\n<strong>AI한테 코드를 시켜도 마찬가지야.</strong>\nAI가 만든 함수 = 상자.\n\"이 함수에 뭘 넣어야 하지? 뭐가 나오지?\"\n이 두 질문만 할 수 있으면, AI가 만든 코드도 쓸 수 있어.\n\n<div class='callout callout--info'><strong>정리하면</strong>\n\n모든 함수는 상자야.\n<strong>뭘 넣어야 하지? (파라미터)</strong>\n<strong>뭐가 나오지? (return)</strong>\n이 두 질문이 프로그래밍의 50%야.</div>",
+      "callout": "함수, 라이브러리, API, AI가 만든 코드... 전부 상자야. 입구와 출구만 확인하면 돼."
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #1 — 보일까, 안 보일까?",
+      "content": "함수 안에서 만든 변수가 밖에서 보이는지 예측해봐!",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "코드를 읽고, 에러가 나는지 아닌지 맞춰봐!",
+        "questions": [
+          {
+            "code": "def make_greeting():\n    message = \"Hello!\"\n    return message\n\nresult = make_greeting()\nprint(result)",
+            "description": "함수 안에서 message를 만들고, return으로 밖에 내보냈어.",
+            "predictions": [
+              {
+                "question": "print(result)의 결과는?",
+                "choices": [
+                  { "text": "Hello!", "correct": true, "feedback": "정답! return으로 message를 내보냈으니까, result에 \"Hello!\"가 저장돼. 출구를 통해 탈출한 거야!" },
+                  { "text": "에러 (message는 상자 안이니까)", "correct": false, "feedback": "print(result)야, print(message)가 아니야! result는 return으로 나온 값을 받은 큰 세계의 변수야." },
+                  { "text": "None", "correct": false, "feedback": "return message가 있으니까 None이 아니야! return이 값을 돌려줘." }
+                ]
+              }
+            ],
+            "successMessage": "return이 유일한 탈출구라는 걸 정확히 이해했어!",
+            "hintMessage": "return은 상자에서 값을 내보내는 출구야. result는 그걸 받은 큰 세계의 변수고."
+          },
+          {
+            "code": "def calculate():\n    secret = 42\n    return secret * 2\n\nanswer = calculate()\nprint(secret)",
+            "description": "secret은 함수 안에서 만든 local variable이야. 밖에서 secret을 쓰면?",
+            "predictions": [
+              {
+                "question": "print(secret)의 결과는?",
+                "choices": [
+                  { "text": "에러! (secret은 상자 안에서 사라졌으니까)", "correct": true, "feedback": "정답! secret은 local variable이야. 함수가 끝나면 증발해. 상자 밖에서는 안이 안 보여!" },
+                  { "text": "42", "correct": false, "feedback": "secret은 함수 안(상자 안)에서만 살아. 함수 끝나면 사라져! 밖에서 접근하면 에러야." },
+                  { "text": "84", "correct": false, "feedback": "84는 return 값이지, secret의 값이 아니야. 그리고 secret 자체가 밖에서 안 보여!" }
+                ]
+              }
+            ],
+            "successMessage": "local variable은 상자 밖에서 접근 불가! 완벽히 이해했어.",
+            "hintMessage": "secret은 어디서 만들어졌어? 함수 안(상자 안)이지? 상자가 닫히면..."
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #2 — 달걀판 추적",
+      "content": "함수가 호출될 때 달걀판(세계)이 어떻게 변하는지 추적해봐!",
+      "exercise": {
+        "exerciseType": "trace",
+        "prompt": "함수가 호출되면 상자가 열리고, 끝나면 상자가 닫혀. 한 단계씩 따라가봐!",
+        "questions": [
+          {
+            "code": "x = 10\n\ndef double(n):\n    result = n * 2\n    return result\n\ny = double(x)\nprint(y)",
+            "description": "x = 10을 double 함수에 넣으면? 상자 안에서 뭐가 생기고 뭐가 사라지는지 추적해봐!",
+            "steps": [
+              {
+                "label": "x = 10",
+                "question": "이 줄 실행 후, 큰 세계(달걀판)에 뭐가 있을까?",
+                "choices": [
+                  { "text": "x = 10 (큰 세계에 생김)", "correct": true, "feedback": "맞아! x는 함수 밖에서 만들어졌으니까 큰 세계(global)에 있어." },
+                  { "text": "아직 아무것도 없음", "correct": false, "feedback": "x = 10이 실행됐잖아! 달걀판에 x 칸이 생겨." }
+                ]
+              },
+              {
+                "label": "double(x) 호출 → 상자 열림",
+                "question": "함수에 진입하면 상자 안에 뭐가 생길까?",
+                "choices": [
+                  { "text": "n = 10 (x의 값이 n으로 전달됨)", "correct": true, "feedback": "정답! x의 값 10이 파라미터 n에 들어가. n은 상자 안의 local variable이야." },
+                  { "text": "x = 10 (x가 상자로 이동함)", "correct": false, "feedback": "x가 이동하는 게 아니야! x의 '값'이 복사돼서 n에 들어가는 거야. x는 큰 세계에 그대로 있어." }
+                ]
+              },
+              {
+                "label": "result = n * 2",
+                "question": "이 줄 실행 후, 상자 안에 뭐가 추가됐을까?",
+                "choices": [
+                  { "text": "result = 20 (상자 안에 생김)", "correct": true, "feedback": "맞아! n * 2 = 10 * 2 = 20. result는 상자 안의 local variable이야." },
+                  { "text": "result = 20 (큰 세계에 생김)", "correct": false, "feedback": "result는 함수 안에서 만들어졌으니까 상자 안(local)이야! 큰 세계가 아니야." }
+                ]
+              },
+              {
+                "label": "return result → 상자 닫힘",
+                "question": "함수가 끝나면 상자 안의 n, result는?",
+                "choices": [
+                  { "text": "전부 사라짐! 20만 밖으로 나옴", "correct": true, "feedback": "완벽! return이 20을 내보내고, n과 result는 증발. 상자가 닫히면 안에 있던 건 전부 사라져." },
+                  { "text": "그대로 남아있음", "correct": false, "feedback": "local variable은 함수가 끝나면 사라져! 상자가 닫히면 안은 비워지는 거야." }
+                ]
+              }
+            ],
+            "successMessage": "상자 열림 → local 생성 → return으로 탈출 → 상자 닫힘 → local 소멸. 완벽한 추적!",
+            "hintMessage": "함수 안에서 만든 변수(n, result)는 함수가 끝나면 사라져. return만이 유일한 탈출구야."
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #3 — 버그 헌터",
+      "content": "local variable을 밖에서 쓰려고 해서 에러가 나! 왜 안 되는지 찾아봐.",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "이 코드는 에러가 나. local variable 관련 버그를 찾아서 고쳐봐!",
+        "difficulty": "medium",
+        "code": "def calculate_tax(price):\n    tax = price * 0.1\n    total = price + tax\n\nresult = calculate_tax(1000)\nprint(total)",
+        "bugs": [
+          {
+            "bugText": "    total = price + tax",
+            "fixText": "    total = price + tax\n    return total",
+            "line": 3,
+            "hint": "total은 상자 안의 변수야. 밖에서 쓰려면 어떻게 해야 하지? 유일한 출구는?",
+            "errorType": "LogicError",
+            "errorMessage": "function returned None — missing return statement",
+            "koreanHint": "함수가 아무것도 안 돌려줘! total을 밖으로 내보내려면 return이 필요해.",
+            "options": [
+              { "text": "    total = price + tax\n    return total", "correct": true, "feedback": "맞아! return이 유일한 탈출구야. total을 밖으로 내보내서 result에 저장할 수 있어!" },
+              { "text": "    total = price + tax\n    print(total)", "correct": false, "feedback": "print는 화면에 보여주기만 해. result에 값을 넣으려면 return이 필요해!" },
+              { "text": "    total = price + tax", "correct": false, "feedback": "지금이랑 같아. total은 상자 안에서만 살고 밖에서 못 봐. 탈출구(return)가 필요해!" }
+            ]
+          },
+          {
+            "bugText": "print(total)",
+            "fixText": "print(result)",
+            "hint": "total은 상자 안의 변수야! 밖에서 쓸 수 있는 건 result(return 값을 받은 변수)야.",
+            "errorType": "NameError",
+            "errorMessage": "name 'total' is not defined (함수 밖에서 local variable 사용)",
+            "koreanHint": "total은 함수 끝나면 사라져. result에 return 값이 들어있으니까 result를 출력해야 해!",
+            "options": [
+              { "text": "print(result)", "correct": true, "feedback": "맞아! result = calculate_tax(1000)에서 return 값을 받았으니까, result를 출력하면 돼!" },
+              { "text": "print(total)", "correct": false, "feedback": "total은 함수 상자 안의 변수야. 상자가 닫히면 사라져. 밖에서는 못 써!" },
+              { "text": "print(tax)", "correct": false, "feedback": "tax도 함수 상자 안의 local variable이야. 밖에서 접근하면 같은 에러가 나!" }
+            ]
+          }
+        ],
+        "successMessage": "축하합니다. 당신은 방금 상자를 열었습니다. 안에 있던 변수들이 증발했습니다. return을 잊으면 이렇게 돼!",
+        "hintMessage": "total은 함수 안(상자 안)에서 만들어졌어. 밖에서 쓰려면 return으로 내보내야 해!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #4 — 블랙박스 사고",
+      "content": "같은 함수에 다른 값을 넣으면 다른 결과가 나와. 입구와 출구만 보고 예측해봐!",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "함수의 내부는 신경 쓰지 마! 입구(파라미터)와 출구(return)만 보고 결과를 예측해봐.",
+        "questions": [
+          {
+            "code": "def box(a, b):\n    # 상자 안에서 일어나는 일...\n    temp = a + b\n    temp = temp * 2\n    return temp\n\nprint(box(1, 2))\nprint(box(5, 5))\nprint(box(0, 10))",
+            "description": "box 함수에 다른 값을 넣을 때마다 다른 결과가 나와. 패턴을 찾아봐!",
+            "predictions": [
+              {
+                "question": "box(1, 2)의 결과는?",
+                "choices": [
+                  { "text": "6", "correct": true, "feedback": "정답! (1 + 2) * 2 = 6. 상자 안의 법을 따라가면 돼." },
+                  { "text": "3", "correct": false, "feedback": "a + b = 3까지는 맞아! 근데 그 다음에 * 2를 해. 3 * 2 = 6이야." },
+                  { "text": "4", "correct": false, "feedback": "temp = a + b = 3이고, temp = temp * 2 = 6이야. 순서대로 따라가봐!" }
+                ]
+              },
+              {
+                "question": "box(5, 5)의 결과는?",
+                "choices": [
+                  { "text": "20", "correct": true, "feedback": "맞아! (5 + 5) * 2 = 20. 같은 상자에 다른 값을 넣으면 다른 결과가 나오지!" },
+                  { "text": "10", "correct": false, "feedback": "5 + 5 = 10은 중간 값이야. 거기에 * 2를 해야 해!" },
+                  { "text": "25", "correct": false, "feedback": "곱하기가 아니라 더하기 후 곱하기야. (5 + 5) * 2 = 20." }
+                ]
+              },
+              {
+                "question": "box(0, 10)의 결과는?",
+                "choices": [
+                  { "text": "20", "correct": true, "feedback": "완벽! (0 + 10) * 2 = 20. 같은 상자, 다른 재료, 다른(같을 수도 있는!) 결과." },
+                  { "text": "10", "correct": false, "feedback": "0 + 10 = 10은 중간 값! * 2를 해야 해. 10 * 2 = 20." },
+                  { "text": "0", "correct": false, "feedback": "0 + 10 = 10이야! 0이 하나 있다고 결과가 0이 되진 않아." }
+                ]
+              }
+            ],
+            "successMessage": "블랙박스 사고 완벽! 입구(파라미터)만 바꿔도 출구(return)가 달라져. 이게 함수의 힘이야!",
+            "hintMessage": "temp = a + b를 먼저 계산하고, temp * 2를 해. 두 단계야."
+          }
+        ]
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 상자에서 꺼내라",
+      "content": "이 함수는 세금을 계산하는데, 결과를 밖으로 못 꺼내고 있어. <strong>return</strong>을 써서 탈출시켜봐!",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "def calculate_tip(price):\n    tip = price * 0.15\n    total = price + tip\n    print(total)\n\nresult = calculate_tip(10000)\nprint(result)",
+        "question": "result가 None이 나와. 값을 밖으로 꺼내려면 4번째 줄을 뭘로 바꿔야 할까?",
+        "targetLine": 4,
+        "choices": [
+          { "label": "print(total)", "correct": false, "feedback": "print는 세계가 나에게 '말하기'야. 값을 밖으로 '돌려주는' 게 아니야. result는 여전히 None이야." },
+          { "label": "return total", "correct": true, "feedback": "맞아! return이 유일한 탈출구야. 이제 total이 상자 밖으로 나와서 result에 11500이 저장돼!" },
+          { "label": "total = price + tip", "correct": false, "feedback": "이건 이미 3번째 줄에서 하고 있잖아. 문제는 밖으로 못 나가는 거야. 출구(return)가 필요해!" },
+          { "label": "global total", "correct": false, "feedback": "global은 가능하긴 하지만, 파이썬에서는 왠만하면 쓰지 않아. return이 깔끔한 탈출구야!" }
+        ]
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "함수는 상자야. 안에서 만든 건 밖에서 못 보고, return이 유일한 출구.<br><br>이제 이 상자(함수) 안에 <strong>\"만약\"</strong>을 넣어볼 거야.<br><br>\"만약 잠겨있으면?\" \"만약 HP가 0이면?\" — 상황에 따라 다르게 행동하는 법을 배울 거야.",
+      "callout": "상자의 구조를 알았으니, 이제 상자 안에 조건을 넣는다. 세계의 상태에 따라 다르게 집행되는 법, 그게 조건문이야.",
+      "nextLessonTitle": "레슨 7: 판단하는 행동 — 조건문"
+    }
+  ]
+}

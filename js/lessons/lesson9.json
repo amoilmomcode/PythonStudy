@@ -1,0 +1,544 @@
+{
+  "id": 9,
+  "title": "반복하는 행동 — 반복문",
+  "subtitle": "for / while, Loop Stack 시각화",
+  "icon": "🔁",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "레슨 8에서 리스트에 여러 개를 묶었지? 근데 그걸 하나씩 처리하려면? 같은 일을 10번 해야 한다면? 10줄을 쓸 거야?",
+      "details": "리스트를 배웠지? 메뉴 항목 10개를 리스트에 넣을 수 있어.\n\n근데 그걸 하나씩 출력하려면?\nprint(menu[0]), print(menu[1]), print(menu[2])... <strong>10번?</strong>\n\n같은 코드를 복사-붙여넣기? <strong>바보짓</strong>이지.",
+      "callout": "프로그래머는 게으른 사람이야. 반복을 자동화하는 게 바로 반복문!"
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "메뉴판을 생각해봐. 각 항목을 하나씩 읽어야 해.",
+      "details": "<strong>for each item in menu</strong> (메뉴의 각 항목에 대해)\n→ print(item) (항목을 출력해)\n\n이게 for문이야. '각각에 대해'라는 뜻.\n\n<strong>while count < 10</strong> (count가 10보다 작은 동안)\n→ print(count) (count를 출력해)\n→ count += 1 (count를 1 증가시켜)\n\n이게 while문이야. '~하는 동안'이라는 뜻.\n\n<div class='callout callout--info'><strong>잠깐, <code>+=</code>가 뭐야?</strong>\n\n레슨 4에서 <code>=</code>는 \"넣는다\"라고 배웠지? <code>+=</code>는 \"더해서 넣는다\"야.\n\n<code>count += 1</code>은 <code>count = count + 1</code>이랑 똑같아.\n\"count에 1을 더한 값을, 다시 count에 넣어라.\"\n\n줄여 쓰는 거야. 프로그래머는 게으르잖아!</div>",
+      "callout": "for = 각각에 대해, while = ~하는 동안. 영어 그대로야!"
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "반복문은 영어 문장처럼 읽으면 딱 이해돼.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>for item in menu:</span><span class='vocab-ko'>메뉴의 각 항목에 대해</span><span class='vocab-desc'>For each item in menu...</span></div><div class='vocab-item'><span class='vocab-en'>    print(item)</span><span class='vocab-ko'>세계가 나에게 항목을 말해줘</span><span class='vocab-desc'>the world says item to me</span></div><div class='vocab-item'><span class='vocab-en'>while count < 10:</span><span class='vocab-ko'>count가 10보다 작은 동안</span><span class='vocab-desc'>While count is less than 10...</span></div><div class='vocab-item'><span class='vocab-en'>    count += 1</span><span class='vocab-ko'>count를 1 증가시켜</span><span class='vocab-desc'>increase count by 1</span></div><div class='vocab-item'><span class='vocab-en'>for i in range(5):</span><span class='vocab-ko'>0부터 4까지 각각</span><span class='vocab-desc'>For i in 0, 1, 2, 3, 4...</span></div><div class='vocab-item'><span class='vocab-en'>for i in range(1, 6):</span><span class='vocab-ko'>1부터 5까지 각각</span><span class='vocab-desc'>For i in 1, 2, 3, 4, 5...</span></div><div class='vocab-item'><span class='vocab-en'>break</span><span class='vocab-ko'>반복문에서 즉시 탈출!</span><span class='vocab-desc'>Break out of the loop right now!</span></div></div>\n\n<div class='callout callout--info'><strong>range(5)가 왜 0~4야?</strong>\n\n컴퓨터는 숫자를 <strong>0부터</strong> 세. 왜? 메모리 주소가 0번부터 시작하거든. 우리가 1층부터 세는 거랑 다르게, 이 세계에선 0층이 첫 번째야.\n\n<code>range(5)</code> = \"숫자 5개를 줘\" = <strong>0, 1, 2, 3, 4</strong>\n\n5개 맞지? 0부터 시작하니까 4에서 끝나는 거야. <strong>range(n)의 n은 '개수'</strong>라고 생각하면 편해!\n\n<table class='op-chart'><tr><th>코드</th><th>결과</th><th>개수</th></tr><tr><td>range(3)</td><td>0, 1, 2</td><td>3개</td></tr><tr><td>range(5)</td><td>0, 1, 2, 3, 4</td><td>5개</td></tr><tr><td>range(10)</td><td>0, 1, 2, ... 9</td><td>10개</td></tr></table></div>\n\n<div class='callout callout--info'><strong>\"나는 1부터 세고 싶은데?\" — range(start, stop)</strong>\n\n<code>range(1, 6)</code> = \"1부터 시작해서 6 전까지\" = <strong>1, 2, 3, 4, 5</strong>\n\n첫 번째 숫자가 <strong>시작(start)</strong>, 두 번째 숫자가 <strong>끝(stop)</strong>이야. 끝 숫자는 포함 안 해! \"여기까지 와\" 가 아니라 \"여기 직전까지 와\" 인 거야.\n\n<table class='op-chart'><tr><th>코드</th><th>의미</th><th>결과</th></tr><tr><td>range(5)</td><td>0부터 5개</td><td>0, 1, 2, 3, 4</td></tr><tr><td>range(1, 6)</td><td>1부터 6 전까지</td><td>1, 2, 3, 4, 5</td></tr><tr><td>range(2, 5)</td><td>2부터 5 전까지</td><td>2, 3, 4</td></tr><tr><td>range(0, 3)</td><td>0부터 3 전까지</td><td>0, 1, 2</td></tr></table>\n\n팁: <code>range(0, 3)</code>이랑 <code>range(3)</code>은 결과가 같아! 시작이 0이면 생략할 수 있는 거야.</div>",
+      "callout": "for는 '무엇을 반복할지'가 명확할 때, while은 '조건'이 중요할 때 써!"
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "파이썬에서 반복문은 이렇게 생겼어.",
+      "details": "<pre><code># for문 - 리스트 반복 (리스트 배웠지!)\nmenu = [\"김치찌개\", \"된장찌개\", \"순두부\"]\nfor item in menu:\n    print(item)\n\n# for문 - 숫자 범위 반복\nfor i in range(5):    # 0, 1, 2, 3, 4\n    print(i)\n\n# for문 - 시작점 지정\nfor i in range(1, 6): # 1, 2, 3, 4, 5\n    print(i)\n\n# while문 - 조건 반복\ncount = 0\nwhile count < 5:\n    print(count)\n    count += 1        # count = count + 1 (더해서 다시 넣기!)</code></pre>\n\n<div class='callout callout--info'><strong>while의 비상 탈출구 — <code>break</code></strong>\n\nwhile은 조건이 False가 될 때까지 도는데, 가끔 <strong>\"조건 상관없이 지금 당장 나가고 싶다!\"</strong>는 상황이 있어.\n\n그때 쓰는 게 <code>break</code>야. 영어 뜻 그대로 \"부숴! 탈출!\"이야.\n\n<pre><code># break - 반복문 즉시 탈출\nwhile True:                    # 원래는 영원히 돌아\n    answer = input(\"정답? \")\n    if answer == \"42\":\n        print(\"맞아!\")\n        break                  # 여기서 while을 탈출!\nprint(\"끝!\")</code></pre>\n\n<code>while True</code>는 조건이 항상 True니까 원래는 영원히 돌아. 하지만 <code>break</code>를 만나면 <strong>즉시</strong> while을 빠져나와. 비상 탈출구인 셈이지!</div>",
+      "callout": "반복문도 들여쓰기가 중요해! 반복할 코드는 4칸 들여써야 해."
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "\"다음 줄\" 버튼을 눌러봐. 반복문이 한 바퀴 돌 때마다 달걀판과 Loop Stack이 어떻게 변하는지 확인해!",
+      "visualization": {
+        "code": [
+          "menu = [\"김치찌개\", \"된장찌개\", \"순두부\"]",
+          "for item in menu:",
+          "    print(item)",
+          "",
+          "count = 0",
+          "while count < 3:",
+          "    print(count)",
+          "    count += 1"
+        ],
+        "filename": "loop.py",
+        "steps": [
+          {
+            "line": 1,
+            "effects": [
+              { "action": "assign", "variable": "menu", "value": "[\"김치찌개\", \"된장찌개\", \"순두부\"]", "type": "list" }
+            ]
+          },
+          {
+            "line": 2,
+            "effects": [
+              { "action": "loop_push", "loopVar": "item", "iterable": ["김치찌개", "된장찌개", "순두부"], "loopType": "for" },
+              { "action": "assign", "variable": "item", "value": "김치찌개", "type": "str" }
+            ]
+          },
+          {
+            "line": 3,
+            "effects": []
+          },
+          {
+            "line": 2,
+            "effects": [
+              { "action": "loop_next" },
+              { "action": "assign", "variable": "item", "value": "된장찌개", "type": "str" }
+            ]
+          },
+          {
+            "line": 3,
+            "effects": []
+          },
+          {
+            "line": 2,
+            "effects": [
+              { "action": "loop_next" },
+              { "action": "assign", "variable": "item", "value": "순두부", "type": "str" }
+            ]
+          },
+          {
+            "line": 3,
+            "effects": []
+          },
+          {
+            "line": 2,
+            "effects": [
+              { "action": "loop_pop" }
+            ]
+          },
+          {
+            "line": 5,
+            "effects": [
+              { "action": "assign", "variable": "count", "value": 0, "type": "int" }
+            ]
+          },
+          {
+            "line": 6,
+            "effects": [
+              { "action": "loop_push", "loopVar": "count", "iterable": [0, 1, 2], "loopType": "while" }
+            ]
+          },
+          {
+            "line": 7,
+            "effects": []
+          },
+          {
+            "line": 8,
+            "effects": [
+              { "action": "assign", "variable": "count", "value": 1, "type": "int" }
+            ]
+          },
+          {
+            "line": 6,
+            "effects": [
+              { "action": "loop_next" }
+            ]
+          },
+          {
+            "line": 7,
+            "effects": []
+          },
+          {
+            "line": 8,
+            "effects": [
+              { "action": "assign", "variable": "count", "value": 2, "type": "int" }
+            ]
+          },
+          {
+            "line": 6,
+            "effects": [
+              { "action": "loop_next" }
+            ]
+          },
+          {
+            "line": 7,
+            "effects": []
+          },
+          {
+            "line": 8,
+            "effects": [
+              { "action": "assign", "variable": "count", "value": 3, "type": "int" }
+            ]
+          },
+          {
+            "line": 6,
+            "effects": [
+              { "action": "loop_pop" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #1",
+      "content": "반복문이 돌아간 결과를 예측해봐! 머릿속에서 컴퓨터가 되는 거야.",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "반복문 코드를 읽고 결과를 맞춰봐! 4문제 전부 맞춰야 해~",
+        "questions": [
+          {
+            "direction": "code-to-meaning",
+            "question": "for i in range(3):\n    print(i)",
+            "choices": [
+              { "text": "세계가 나에게 0, 1, 2 라고 말함", "correct": true, "feedback": "정답! range(3)은 0부터 시작해서 3 '전'까지야. 0부터 세는 게 이 세계의 법이야." },
+              { "text": "세계가 나에게 1, 2, 3 이라고 말함", "correct": false, "feedback": "range(3)은 0부터 시작해! 1부터가 아니야. 이 세계에선 0부터 세는 게 법이야." },
+              { "text": "세계가 나에게 0, 1, 2, 3 이라고 말함", "correct": false, "feedback": "range(3)은 3을 포함 안 해! 0, 1, 2 딱 3개야. 이름값 하는 거지~" }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "menu = [\"김치\", \"된장\"]\nfor item in menu:\n    print(item)",
+            "choices": [
+              { "text": "2번 반복 (세계가 나에게 김치, 된장이라고 말함)", "correct": true, "feedback": "맞아! 리스트에 2개 있으니까 2번 돌아. 각각 item에 들어가서 세계가 나에게 말해줘!" },
+              { "text": "3번 반복", "correct": false, "feedback": "리스트에 2개밖에 없어! for는 있는 만큼만 돌아. 양심적이지?" },
+              { "text": "무한 반복", "correct": false, "feedback": "for는 리스트 끝나면 알아서 멈춰! 무한 반복은 while의 영역이야." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "5번 반복해",
+            "choices": [
+              { "text": "for i in range(5):", "correct": true, "feedback": "정답! range(5)는 0~4까지 5번 반복해. 가장 깔끔한 방법이야!" },
+              { "text": "for i in range(1, 5):", "correct": false, "feedback": "range(1, 5)는 1~4까지 4번이야! 5번 하려면 range(5) 또는 range(1, 6)이야." },
+              { "text": "while i < 5:", "correct": false, "feedback": "while로도 가능하지만, 횟수가 정해져 있을 때는 for가 더 깔끔해!" }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "count = 0\nwhile count < 3:\n    print(count)\n    count += 1",
+            "choices": [
+              { "text": "세계가 나에게 0, 1, 2 라고 말함", "correct": true, "feedback": "완벽! count가 0→1→2 되면서 세계가 나에게 말해주고, 3이 되면 조건이 False라 멈춰!" },
+              { "text": "세계가 나에게 0, 1, 2, 3 이라고 말함", "correct": false, "feedback": "count < 3이니까 count가 3이 되면 멈춰! 3은 말 안 해." },
+              { "text": "무한 반복", "correct": false, "feedback": "count += 1이 있어서 계속 증가해. 결국 3이 되면 멈춰!" }
+            ]
+          }
+        ],
+        "successMessage": "4/4 전부 맞췄어! 🔁✨ 머릿속에서 반복문이 돌아가는 게 보이지?",
+        "hintMessage": "range(n)은 0부터 n-1까지! for는 리스트 개수만큼, while은 조건이 False가 될 때까지 반복해."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #2 — 결과 예측",
+      "content": "이번엔 좀 더 생각해봐! 반복문이 끝난 후 변수의 값은 뭘까?",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "반복문이 끝난 후 결과를 예측해봐!",
+        "questions": [
+          {
+            "code": "total = 0\nfor i in range(3):\n    total += i\nprint(total)",
+            "description": "range(3)은 0, 1, 2야. total에 매 바퀴 i가 더해져.",
+            "predictions": [
+              {
+                "question": "print(total)의 결과는?",
+                "choices": [
+                  { "text": "3", "correct": true, "feedback": "정답! 0+1+2 = 3이야. range(3)은 0, 1, 2니까 total에 차곡차곡 더해진 거지!" },
+                  { "text": "6", "correct": false, "feedback": "range(3)은 0, 1, 2야. 1+2+3=6이 아니라 0+1+2=3이야! 0부터 시작하는 거 잊지 마~" },
+                  { "text": "0", "correct": false, "feedback": "total이 0으로 시작하지만, 반복하면서 i가 더해져! 0+1+2 = 3이야." }
+                ]
+              }
+            ],
+            "successMessage": "range와 += 조합을 정확히 추적했어!",
+            "hintMessage": "range(3)은 0, 1, 2야. total = 0 + 0 + 1 + 2를 계산해봐."
+          },
+          {
+            "code": "names = [\"Kim\", \"Lee\", \"Park\"]\ncount = 0\nfor name in names:\n    count += 1\nprint(count)",
+            "description": "리스트 3개를 돌면서 count를 1씩 증가시켜.",
+            "predictions": [
+              {
+                "question": "print(count)의 결과는?",
+                "choices": [
+                  { "text": "3", "correct": true, "feedback": "맞아! 리스트에 3개 있으니까 3번 돌고, 매번 count가 1씩 증가해서 3이 돼!" },
+                  { "text": "Kim, Lee, Park", "correct": false, "feedback": "print(count)야, print(name)이 아니야! count는 숫자고, 반복할 때마다 1씩 증가해." },
+                  { "text": "1", "correct": false, "feedback": "count += 1이 3번 실행돼! 0→1→2→3. 마지막 값은 3이야." }
+                ]
+              }
+            ],
+            "successMessage": "for + count 패턴 완벽! 리스트 길이를 세는 방법이기도 해.",
+            "hintMessage": "for가 3번 돌아. 매번 count += 1이니까 0에서 시작해서 3번 1을 더하면?"
+          },
+          {
+            "code": "x = 1\nwhile x < 10:\n    x = x * 2\nprint(x)",
+            "description": "x가 2배씩 커져. 10을 넘으면 while이 멈춰.",
+            "predictions": [
+              {
+                "question": "print(x)의 결과는?",
+                "choices": [
+                  { "text": "16", "correct": true, "feedback": "완벽! x가 1→2→4→8→16으로 2배씩 커져. 16은 10 이상이니까 while이 멈추고 16을 말해!" },
+                  { "text": "8", "correct": false, "feedback": "8은 아직 10보다 작아! while이 한 번 더 돌아서 8*2=16이 돼. 16에서야 멈춰." },
+                  { "text": "무한 반복", "correct": false, "feedback": "x가 계속 2배로 커지니까 결국 10을 넘어! 1→2→4→8→16. 16에서 멈춰." }
+                ]
+              }
+            ],
+            "successMessage": "while + 2배 패턴도 추적 완료! while은 조건이 False가 될 때까지만 반복해.",
+            "hintMessage": "x를 2배씩 곱해봐. 1, 2, 4, 8, 16... 10 이상인 건 어디?"
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #3 — 실행 따라가기",
+      "content": "이번엔 머릿속으로 컴퓨터가 되어봐! for문이 매 바퀴 돌 때 변수가 어떻게 바뀌는지 추적하는 거야.",
+      "exercise": {
+        "exerciseType": "trace",
+        "prompt": "코드를 한 줄씩 따라가면서, 매 바퀴마다 변수가 어떻게 변하는지 골라봐!",
+        "questions": [
+          {
+            "code": "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
+            "description": "range(1, 4)는 1, 2, 3이야. total이 매 바퀴 어떻게 바뀔까?",
+            "steps": [
+              {
+                "label": "시작 전",
+                "question": "total의 초기값은?",
+                "choices": [
+                  { "text": "0", "correct": true, "feedback": "맞아! total = 0으로 시작해." },
+                  { "text": "1", "correct": false, "feedback": "코드를 봐! total = 0이야. 아직 반복문 시작 전이야." }
+                ]
+              },
+              {
+                "label": "1바퀴 (i = 1)",
+                "question": "total += 1 실행 후 total은?",
+                "choices": [
+                  { "text": "1", "correct": true, "feedback": "정답! 0 + 1 = 1이야." },
+                  { "text": "0", "correct": false, "feedback": "total += i니까 total = 0 + 1 = 1이야!" }
+                ]
+              },
+              {
+                "label": "2바퀴 (i = 2)",
+                "question": "total += 2 실행 후 total은?",
+                "choices": [
+                  { "text": "3", "correct": true, "feedback": "맞아! 1 + 2 = 3이야. 차곡차곡 쌓이지?" },
+                  { "text": "2", "correct": false, "feedback": "이전 바퀴에서 total이 1이었잖아! 1 + 2 = 3이야." }
+                ]
+              },
+              {
+                "label": "3바퀴 (i = 3)",
+                "question": "total += 3 실행 후 total은? (최종값!)",
+                "choices": [
+                  { "text": "6", "correct": true, "feedback": "완벽! 3 + 3 = 6. print(total)은 6을 말해! 1+2+3 = 6이야." },
+                  { "text": "3", "correct": false, "feedback": "이전 바퀴에서 total이 3이었어! 3 + 3 = 6이야." }
+                ]
+              }
+            ],
+            "successMessage": "완벽한 추적! 매 바퀴마다 변수가 어떻게 쌓이는지 눈에 보이지?",
+            "hintMessage": "매 바퀴에서 total의 '현재값'에 i를 더하는 거야. 이전 바퀴 결과를 이어가!"
+          },
+          {
+            "code": "result = \"\"\nwords = [\"Hello\", \" \", \"World\"]\nfor w in words:\n    result += w\nprint(result)",
+            "description": "문자열도 += 로 이어 붙일 수 있어! result가 어떻게 바뀔까?",
+            "steps": [
+              {
+                "label": "시작 전",
+                "question": "result의 초기값은?",
+                "choices": [
+                  { "text": "\"\" (빈 문자열)", "correct": true, "feedback": "맞아! 아무것도 없는 빈 문자열로 시작해." },
+                  { "text": "\"Hello\"", "correct": false, "feedback": "아직 반복 시작 전이야! result = \"\"로 빈 문자열이야." }
+                ]
+              },
+              {
+                "label": "1바퀴 (w = \"Hello\")",
+                "question": "result += \"Hello\" 실행 후 result는?",
+                "choices": [
+                  { "text": "\"Hello\"", "correct": true, "feedback": "정답! \"\" + \"Hello\" = \"Hello\"야." },
+                  { "text": "\"Hello World\"", "correct": false, "feedback": "아직 1바퀴야! \"\" + \"Hello\"만 한 거야." }
+                ]
+              },
+              {
+                "label": "2바퀴 (w = \" \")",
+                "question": "result += \" \" 실행 후 result는?",
+                "choices": [
+                  { "text": "\"Hello \"", "correct": true, "feedback": "맞아! \"Hello\" + \" \" = \"Hello \"야. 공백이 붙었어!" },
+                  { "text": "\" \"", "correct": false, "feedback": "이전 값을 이어가는 거야! \"Hello\" + \" \" = \"Hello \"이지." }
+                ]
+              },
+              {
+                "label": "3바퀴 (w = \"World\")",
+                "question": "result += \"World\" 실행 후 최종 result는?",
+                "choices": [
+                  { "text": "\"Hello World\"", "correct": true, "feedback": "완벽! \"Hello \" + \"World\" = \"Hello World\". += 는 숫자뿐 아니라 문자열도 이어붙여!" },
+                  { "text": "\"World\"", "correct": false, "feedback": "이전 값 \"Hello \"에 이어 붙이는 거야! \"Hello \" + \"World\" = \"Hello World\"." }
+                ]
+              }
+            ],
+            "successMessage": "문자열 += 추적도 성공! 숫자든 문자열이든 += 는 '이어 붙이기'야!",
+            "hintMessage": "숫자 += 는 더하기, 문자열 += 는 이어 붙이기! 원리는 같아."
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #4 — 예측하기",
+      "content": "코드를 보고 결과를 예측해봐! while문이 몇 번 돌고, 마지막에 변수가 뭔지 맞춰야 해.",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "while문 코드를 읽고 두 가지를 예측해봐: 몇 번 반복할까? 마지막 값은?",
+        "questions": [
+          {
+            "code": "count = 0\nwhile count < 5:\n    count += 1\nprint(count)",
+            "description": "count가 0에서 시작해서 1씩 증가해. 언제 멈출까?",
+            "predictions": [
+              {
+                "question": "while문은 몇 번 반복할까?",
+                "choices": [
+                  { "text": "5번", "correct": true, "feedback": "정답! count가 0→1→2→3→4→5로 5번 증가해. count가 5가 되면 5 < 5는 False니까 멈춰!" },
+                  { "text": "4번", "correct": false, "feedback": "count가 0에서 시작해! 0→1, 1→2, 2→3, 3→4, 4→5. 총 5번이야." },
+                  { "text": "6번", "correct": false, "feedback": "count < 5니까 count가 5가 되면 바로 멈춰! 5 < 5는 False거든." }
+                ]
+              },
+              {
+                "question": "print(count)의 결과는?",
+                "choices": [
+                  { "text": "5", "correct": true, "feedback": "완벽! while이 멈출 때 count는 이미 5야. 5 < 5가 False니까 멈춘 거지, 5가 되기 전에 멈춘 게 아니야!" },
+                  { "text": "4", "correct": false, "feedback": "count가 4일 때 4 < 5는 True니까 한 번 더 돌아! count += 1로 5가 돼." },
+                  { "text": "0", "correct": false, "feedback": "while 안에서 count += 1로 계속 증가해! 0에서 끝나지 않아." }
+                ]
+              }
+            ],
+            "successMessage": "while문의 종료 시점을 정확히 예측했어!",
+            "hintMessage": "while 조건이 False가 되는 순간이 멈추는 때야. count가 정확히 얼마일 때 조건이 False가 될까?"
+          },
+          {
+            "code": "n = 1\nwhile n < 100:\n    n = n * 3\nprint(n)",
+            "description": "n이 3배씩 커져. 100을 넘으면 멈추는데... 마지막 n은?",
+            "predictions": [
+              {
+                "question": "while문은 몇 번 반복할까?",
+                "choices": [
+                  { "text": "5번", "correct": true, "feedback": "정답! 1→3→9→27→81→243. 5번 곱해서 243이 되면 100 이상이라 멈춰!" },
+                  { "text": "4번", "correct": false, "feedback": "4번이면 n = 81이야. 81 < 100은 True니까 한 번 더 돌아!" },
+                  { "text": "3번", "correct": false, "feedback": "1→3→9→27까지가 3번인데, 27 < 100은 True야. 아직 더 돌아야 해!" }
+                ]
+              },
+              {
+                "question": "print(n)의 결과는?",
+                "choices": [
+                  { "text": "243", "correct": true, "feedback": "완벽! 1→3→9→27→81→243. 243은 100 이상이니까 while이 멈추고 243을 말해!" },
+                  { "text": "81", "correct": false, "feedback": "81은 아직 100보다 작아! while이 한 번 더 돌아서 81 * 3 = 243이 돼." },
+                  { "text": "100", "correct": false, "feedback": "n이 딱 100이 되지는 않아! 3배씩 커지니까 81 다음은 243이야." }
+                ]
+              }
+            ],
+            "successMessage": "3배씩 커지는 패턴도 추적 완료! while은 조건만 보고 멈추니까, 딱 떨어지지 않을 수도 있어.",
+            "hintMessage": "n을 3배씩 곱해봐. 1, 3, 9, 27, 81, ... 100을 넘는 순간이 언제야?"
+          },
+          {
+            "code": "hp = 20\nwhile hp > 0:\n    hp -= 7\nprint(hp)",
+            "description": "RPG 세계! 매 턴 7씩 HP가 깎여. HP가 0 이하가 되면 끝!",
+            "predictions": [
+              {
+                "question": "while문은 몇 번 반복할까?",
+                "choices": [
+                  { "text": "3번", "correct": true, "feedback": "정답! 20→13→6→-1. 3번 깎이면 hp가 -1이 돼서 0 이하! 멈춰." },
+                  { "text": "2번", "correct": false, "feedback": "2번이면 hp = 6이야. 6 > 0은 True니까 한 번 더 깎여!" },
+                  { "text": "4번", "correct": false, "feedback": "3번이면 이미 hp = -1이야. -1 > 0은 False니까 4번째는 안 돌아!" }
+                ]
+              },
+              {
+                "question": "print(hp)의 결과는?",
+                "choices": [
+                  { "text": "-1", "correct": true, "feedback": "맞아! 20 - 7 - 7 - 7 = -1이야. 0이 아니라 -1에서 멈춰! while은 조건만 확인하니까 정확히 0에서 멈추라는 법은 없어." },
+                  { "text": "0", "correct": false, "feedback": "20에서 7씩 빼면 딱 0이 안 돼! 6 - 7 = -1이야. while은 '0 초과'만 확인해." },
+                  { "text": "6", "correct": false, "feedback": "6 > 0은 True야! 한 번 더 돌아서 6 - 7 = -1이 돼." }
+                ]
+              }
+            ],
+            "successMessage": "HP 추적 완료! while은 조건만 확인하니까, 값이 딱 떨어지지 않을 수 있어. 실제 게임에서도 이런 거 많아!",
+            "hintMessage": "hp에서 7씩 빼봐. 20, 13, 6, ... 다음은? 0보다 큰지 확인해봐!"
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #5 — 버그 헌터",
+      "content": "무한 루프! 프로그래머의 악몽이야. 이 코드가 왜 영원히 돌아가는지 찾아서 고쳐봐.",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "이 코드는 무한 루프에 빠져! 뭐가 문제인지 찾아서 고쳐봐.",
+        "difficulty": "medium",
+        "code": "count = 10\nwhile count > 0:\n    print(count)\n    count += 1\nprint(\"발사!\")",
+        "solution": "count = 10\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"발사!\")",
+        "bugs": [
+          {
+            "bugText": "count += 1",
+            "fixText": "count -= 1",
+            "line": 4,
+            "hint": "count가 10에서 시작하는데, count > 0인 동안 반복해. 근데 count += 1이면? 10→11→12→... 언제 0 이하가 돼?",
+            "errorType": "SyntaxError",
+            "errorMessage": "infinite loop detected: count grows without bound",
+            "koreanHint": "무한 루프야! count가 계속 커지기만 해서 while 조건이 영원히 True야.",
+            "options": [
+              { "text": "    count -= 1", "correct": true, "feedback": "맞아! -= 1이면 10→9→8→...→0으로 줄어들어서 while이 멈춰. 카운트다운 완성!" },
+              { "text": "    count += 1", "correct": false, "feedback": "지금이랑 같아. += 1이면 10→11→12→... 영원히 0보다 크니까 무한 루프야!" },
+              { "text": "    count = 0", "correct": false, "feedback": "바로 0으로 가면 한 번만 실행되고 끝나. 카운트다운은 하나씩 줄여야지!" }
+            ]
+          }
+        ],
+        "successMessage": "찾았어! += 1이면 계속 커지기만 하니까 영원히 count > 0이야. -= 1로 줄여야 0에 도달하지! 카운트다운: 10, 9, 8, ... 1, 발사!",
+        "hintMessage": "while 조건을 봐. count > 0인데, while 안에서 count가 어떻게 변하고 있어? 조건이 False가 될 수 있어?"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #6 — 버그 헌터 2",
+      "content": "이번 무한 루프는 좀 더 교묘해. 잘 찾아봐!",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "이 코드도 무한 루프야! 어디가 문제일까?",
+        "difficulty": "hard",
+        "code": "password = \"\"\nwhile password != \"exit\":\n    password = input(\"비밀번호: \")\n    if password == \"1234\":\n        print(\"정답!\")",
+        "solution": "password = \"\"\nwhile password != \"exit\":\n    password = input(\"비밀번호: \")\n    if password == \"1234\":\n        print(\"정답!\")\n        break",
+        "bugs": [
+          {
+            "bugText": "        print(\"정답!\")",
+            "fixText": "        print(\"정답!\")\n        break",
+            "line": 6,
+            "hint": "비밀번호를 맞춰도 while 조건은 password != \"exit\"야. \"1234\"를 입력해도 \"exit\"가 아니니까 계속 물어봐! 정답이면 빠져나와야 하지 않아?",
+            "errorType": "SyntaxError",
+            "errorMessage": "infinite loop detected (missing break)",
+            "koreanHint": "정답을 맞춰도 루프를 탈출하는 코드가 없어! 비상 탈출구(break)가 필요해.",
+            "options": [
+              { "text": "    if password == \"1234\":\n        print(\"정답!\")\n        break", "correct": true, "feedback": "맞아! break가 while의 비상 탈출구야. 정답 맞추면 루프를 빠져나와!" },
+              { "text": "    if password == \"1234\":\n        print(\"정답!\")", "correct": false, "feedback": "지금이랑 같아. 정답을 맞춰도 while이 계속 돌아가!" },
+              { "text": "    if password == \"1234\":\n        return", "correct": false, "feedback": "return은 함수 안에서만 쓸 수 있어. 여기는 함수가 아니니까 break를 써야 해!" }
+            ]
+          }
+        ],
+        "successMessage": "맞아! 정답을 맞춰도 루프를 빠져나가는 코드(break)가 없었어. break는 \"이 반복문에서 탈출해!\"라는 뜻이야. while의 비상 탈출구!",
+        "hintMessage": "비밀번호를 \"1234\"로 맞췄을 때 뭐가 일어나? \"정답!\"만 출력하고... 그 다음은? while 조건을 다시 확인해봐."
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 반복 횟수를 바꿔라",
+      "content": "이 코드는 \"Hello!\"를 3번 출력해. <strong>5번</strong> 출력하게 바꾸려면?",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "for i in range(3):\n    print(\"Hello!\")",
+        "question": "3번이 아니라 5번 출력하게 바꾸려면 어떤 줄을 수정해야 할까?",
+        "targetLine": 1,
+        "choices": [
+          { "label": "for i in range(3):", "correct": false, "feedback": "이건 지금이랑 같아. range(3)은 3번이야." },
+          { "label": "for i in range(5):", "correct": true, "feedback": "정답! range(5)는 0, 1, 2, 3, 4 총 5번 반복해. 숫자 하나만 바꿨는데 세계가 달라졌어." },
+          { "label": "for i in range(1, 5):", "correct": false, "feedback": "range(1, 5)는 1, 2, 3, 4 총 4번이야! 5번 하려면 range(5) 또는 range(1, 6)이어야 해." },
+          { "label": "for i in range(6):", "correct": false, "feedback": "range(6)은 0~5 총 6번이야. 5번이 아니라 한 번 더 돌아!" }
+        ]
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — for문의 대상을 바꿔라",
+      "content": "이 코드는 과일 리스트를 출력해. 근데 <strong>음료 리스트</strong>를 출력하게 바꾸려면?",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "fruits = [\"사과\", \"바나나\", \"포도\"]\ndrinks = [\"콜라\", \"사이다\", \"주스\"]\nfor item in fruits:\n    print(item)",
+        "question": "과일 대신 음료를 출력하려면 어떤 줄을 수정해야 할까?",
+        "targetLine": 3,
+        "choices": [
+          { "label": "for item in fruits:", "correct": false, "feedback": "이건 지금이랑 같아. fruits를 돌고 있으니까 과일이 나오는 거야." },
+          { "label": "for item in drinks:", "correct": true, "feedback": "정답! for문이 도는 대상을 바꾸면 돼. 이제 콜라, 사이다, 주스가 나와!" },
+          { "label": "for drink in fruits:", "correct": false, "feedback": "변수 이름만 drink로 바꿨지, 여전히 fruits를 돌고 있어! 대상 리스트를 바꿔야 해." },
+          { "label": "for item in \"drinks\":", "correct": false, "feedback": "따옴표를 붙이면 문자열이야! 변수 drinks가 아니라 글자 d, r, i, n, k, s가 나와. 따옴표 없이 써야 해." }
+        ]
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "여기까지 배운 거 정리해볼까?<br><br>✅ 특징(attribute) — 사물의 모습<br>✅ 행동(method) — 사물이 할 수 있는 것<br>✅ 조건(if) — 상황에 따라 다르게<br>✅ 목록(list/dict) — 여러 개를 묶기<br>✅ 반복(for/while) — 자동화<br><br>이걸 <strong>전부 하나로 묶으면?</strong> 그게 바로 <strong>설계도(class)</strong>야. 레슨 1에서 봤던 자전거의 attribute와 method를 하나의 설계도로 만드는 거야!",
+      "callout": "흩어진 부품들을 하나의 설계도로 묶는다. 그러면 현실 세계의 사물을 코드로 만들 수 있어.",
+      "nextLessonTitle": "레슨 10: Class — 설계도를 만들어라"
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "id": 11,
+  "title": "같이 만들자 — RPG 작은 세계",
+  "subtitle": "지금까지 배운 모든 것으로 네 작은 세계를 만들어보자",
+  "icon": "🌍",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "축하해, 레슨 10에서 설계도(class)까지 배웠어. 이제 현실 세계의 사물을 코드로 만들 수 있어. 마지막으로, 배운 걸 전부 합쳐서 RPG라는 작은 세계를 같이 만들자.",
+      "details": "레슨 1부터 10까지 배운 걸 돌아봐:\n\n✅ Object/Attribute/Method — 세계는 사물로 이루어져 있다\n✅ Data Type (int, str, bool) — 컴퓨터가 이해하는 단어의 종류\n✅ Vocab (영어 단어) — 파이썬 키워드는 영어다\n✅ Attribute (변수 할당) — 사물의 특징을 표현하라\n✅ Method (함수 정의) — 사물의 행동을 정의하라\n✅ 블랙박스/Scope — 상자 안의 세계\n✅ 조건문 (if/else) — 판단하는 행동\n✅ List/Dictionary — 여러 개를 다뤄라\n✅ 반복문 (for/while) — 반복하는 행동\n✅ Class (설계도) — 설계도를 만들어라\n\n이제 이걸 전부 합쳐서 **네 작은 세계를 만들 거야**.\n\n이 세계의 법을 네가 쓰고, 컴퓨터는 그걸 정확히 집행해.",
+      "callout": "관찰 → 분해 → 정의(법 작성) → 판단(조건) → 반복 → 추상화(class). 이게 프로그래밍이야!"
+    },
+    {
+      "type": "concept",
+      "title": "새로운 도구 소개 — RPG 세계를 위한 추가 장비",
+      "content": "RPG 세계를 만들기 전에, 새로운 도구 3개를 먼저 배우자. 다 영어 그대로야.",
+      "details": "<h3>1. .get(key, 기본값) — 딕셔너리에서 안전하게 찾기</h3>\n<p>딕셔너리에서 값을 찾을 때:</p>\n<pre><code>item_effects = {\"포션\": 30, \"엘릭서\": 50}\n\n# 이렇게 하면 없는 키를 찾을 때 에러가 터져\nitem_effects[\"물약\"]  # KeyError!\n\n# .get()은 없으면 기본값을 돌려줘 (에러 안 남)\nitem_effects.get(\"물약\", 0)  # → 0 (없으니까 기본값 0)</code></pre>\n<p><code>get</code>은 영어 그대로 \"가져오다\". 없으면? 기본값을 가져와. 안전하지.</p>\n\n<h3>2. not in — \"이 안에 없으면\"</h3>\n<p>레슨 8에서 <code>in</code>을 봤지? <code>not in</code>은 그 반대야:</p>\n<pre><code>inventory = [\"포션\", \"검\"]\n\n\"포션\" in inventory      # True (있다)\n\"방패\" not in inventory  # True (없다)</code></pre>\n<p><code>not in</code> = 영어 그대로 \"안에 없다\". 아이템이 인벤토리에 없을 때 체크하는 용도로 쓸 거야.</p>\n\n<h3>3. 최대값 제한 패턴 — 안전장치</h3>\n<p>체력이 회복될 때, 최대 HP를 넘으면 안 되잖아:</p>\n<pre><code>hp = 90\nmax_hp = 100\nhp += 30       # 90 + 30 = 120이 돼버린다!\n\n# 안전장치: 최대치를 넘으면 최대치로 맞춰\nif hp > max_hp:\n    hp = max_hp  # 120 → 100으로 제한</code></pre>\n<p>이건 새로운 문법이 아니라 <strong>if문 활용 패턴</strong>이야. \"법에 안전장치를 넣는 것\"이지.</p>",
+      "callout": "새 도구는 이 3개가 끝이야. 전부 영어 그대로, 읽으면 뜻이 보여. 이제 RPG 세계를 만들자!"
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "RPG라는 작은 세계를 만든다고 상상해봐.",
+      "details": "<strong>관찰 (현실 세계):</strong> 게임 캐릭터는 어떤 특징과 행동이 있을까?\n\n<strong>분해 (세계의 구성 요소):</strong>\n- 특징 (attribute): 이름, HP, 레벨, 공격력, 인벤토리\n- 행동 (method): 공격하기, 아이템 사용, 레벨업, 상태 확인\n\n<strong>정의 (법 작성):</strong>\n- 이 세계의 법을 쓰는 거야. \"HP가 0이면 공격 불가\"라는 법\n\n<strong>판단 (조건):</strong>\n- HP가 0이면? 공격 불가 (법에 \"만약\"을 넣는다)\n- 레벨이 오르면? 공격력 증가 (세계의 법)\n- 아이템이 있으면? 사용 가능 (법의 조건)\n\n<strong>반복:</strong>\n- 여러 몬스터를 차례로 공격 (법을 반복 적용)\n- 인벤토리 아이템을 순회\n\n<strong>추상화 (class):</strong>\n- Character라는 설계도로 묶기 (세계의 설계도)",
+      "callout": "이게 바로 세계를 설계하는 과정이야. 코드는 그냥 세계의 법을 쓰는 도구일 뿐!"
+    },
+    {
+      "type": "python",
+      "title": "세계의 법을 짜는 과정",
+      "content": "우리가 만들 작은 세계의 최종 모습을 살짝 보여줄게.",
+      "details": "<pre><code># 세계에 캐릭터 생성 (법 집행)\nhero = Character(\"용사\", hp=100, level=1)\n\n# 세계야, 지금 상태 어때? (print — 세계 → 나)\nhero.show_status()\n# → 용사 HP:100 Lv:1\n\n# 세계야, 이렇게 해봐 (법 집행)\nhero.attack(\"슬라임\")\n# → 용사→슬라임 -10dmg\n\n# 세계에 아이템 추가 (법 집행)\nhero.add_item(\"포션\")\nhero.add_item(\"검\")\n\n# 세계야, 아이템 써봐 (법 집행)\nhero.use_item(\"포션\")\n# → 포션을 사용했다! HP가 30 회복됐다.\n\n# 세계의 상태가 변한다 (법 집행)\nhero.level_up()\n# → 레벨 업! Level 2 | ATK: 15</code></pre>",
+      "callout": "이 코드 한 줄 한 줄이 세계의 법이야. 컴퓨터는 이 법을 정확히 집행해!"
+    },
+    {
+      "type": "practice",
+      "title": "Step 1: Class 설계도 읽기",
+      "content": "완성된 Character class를 한 줄씩 추적해보자!",
+      "exercise": {
+        "exerciseType": "trace",
+        "stepNumber": 1,
+        "prompt": "Character class의 설계도를 읽어봐. 어떤 특징(attribute)과 행동(method)이 있을까?",
+        "code": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10",
+        "questions": [
+          {
+            "type": "multipleChoice",
+            "question": "이 설계도에는 몇 개의 특징(attribute)이 있을까?",
+            "options": [
+              "4개 (name, hp, level, inventory)",
+              "5개 (name, hp, level, inventory, attack)",
+              "6개 (name, hp, max_hp, level, inventory, attack)",
+              "7개 (더 많아)"
+            ],
+            "correct": 2,
+            "explanation": "정답! name, hp, max_hp, level, inventory, attack 총 6개야. 세계의 캐릭터가 가진 특징들이지."
+          },
+          {
+            "type": "multipleChoice",
+            "question": "self.attack = self.level * 10 이 법이 의미하는 건?",
+            "options": [
+              "레벨을 10으로 나눈다",
+              "레벨에 10을 곱해서 공격력을 정한다",
+              "공격력을 10으로 고정한다",
+              "레벨을 공격력으로 바꾼다"
+            ],
+            "correct": 1,
+            "explanation": "맞아! 레벨 1이면 공격력 10, 레벨 2면 20이 되는 거지. 세계의 법이야."
+          }
+        ],
+        "callout": "설계도를 읽는 것도 프로그래밍이야. 세계가 어떻게 만들어질지 이해하는 거지."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "Step 2: 캐릭터 생성 추적",
+      "content": "캐릭터가 생성될 때 세계에서 무슨 일이 일어나는지 추적해보자!",
+      "exercise": {
+        "exerciseType": "trace",
+        "stepNumber": 2,
+        "prompt": "hero = Character(\"용사\", hp=100, level=1) 이 법이 집행될 때 세계는 어떻게 변할까?",
+        "code": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n\n# 이 법이 집행된다\nhero = Character(\"용사\", hp=100, level=1)",
+        "execution": [
+          {
+            "line": 10,
+            "state": {
+              "hero": "생성 중..."
+            },
+            "description": "__init__ 집행 시작"
+          },
+          {
+            "line": 3,
+            "state": {
+              "hero.name": "\"용사\""
+            },
+            "description": "이름이 정해졌다"
+          },
+          {
+            "line": 4,
+            "state": {
+              "hero.name": "\"용사\"",
+              "hero.hp": 100
+            },
+            "description": "HP가 100으로 설정됐다"
+          },
+          {
+            "line": 5,
+            "state": {
+              "hero.name": "\"용사\"",
+              "hero.hp": 100,
+              "hero.max_hp": 100
+            },
+            "description": "최대 HP도 100으로 저장됐다"
+          },
+          {
+            "line": 6,
+            "state": {
+              "hero.name": "\"용사\"",
+              "hero.hp": 100,
+              "hero.max_hp": 100,
+              "hero.level": 1
+            },
+            "description": "레벨이 1로 설정됐다"
+          },
+          {
+            "line": 7,
+            "state": {
+              "hero.name": "\"용사\"",
+              "hero.hp": 100,
+              "hero.max_hp": 100,
+              "hero.level": 1,
+              "hero.inventory": []
+            },
+            "description": "빈 인벤토리가 생성됐다"
+          },
+          {
+            "line": 8,
+            "state": {
+              "hero.name": "\"용사\"",
+              "hero.hp": 100,
+              "hero.max_hp": 100,
+              "hero.level": 1,
+              "hero.inventory": [],
+              "hero.attack": 10
+            },
+            "description": "공격력이 계산됐다 (1 * 10 = 10)"
+          }
+        ],
+        "questions": [
+          {
+            "type": "multipleChoice",
+            "question": "캐릭터가 생성된 후 hero.attack의 값은?",
+            "options": [
+              "1",
+              "10",
+              "100",
+              "0"
+            ],
+            "correct": 1,
+            "explanation": "정답! self.level * 10 = 1 * 10 = 10이야. 법이 정확히 집행됐어."
+          }
+        ],
+        "callout": "이게 바로 세계에 무언가가 생기는 과정이야. 법이 한 줄씩 집행되면서 세계의 상태가 만들어지지."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "Step 3: show_status 결과 예측",
+      "content": "상태를 출력하는 method의 결과를 예측해보자!",
+      "exercise": {
+        "exerciseType": "predict",
+        "stepNumber": 3,
+        "prompt": "hero.show_status()를 실행하면 화면에 뭐가 나올까?",
+        "questions": [
+          {
+            "code": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def show_status(self):\n        print(f\"{self.name} HP:{self.hp} Lv:{self.level}\")\n\nhero = Character(\"용사\", hp=100, level=1)\nhero.show_status()",
+            "description": "hero의 attribute를 __init__에서 추적해봐. name=\"용사\", hp=100, level=1이면 attack은?",
+            "predictions": [
+              {
+                "question": "hero.show_status()가 출력하는 내용은?",
+                "choices": [
+                  { "text": "용사 HP:100 Lv:1", "correct": true, "feedback": "정답! f-string이 각 attribute 값을 넣어줘. name은 \"용사\", hp는 100, level은 1이야. 세계가 나에게 지금 상태를 말해준 거지." },
+                  { "text": "용사 HP:100", "correct": false, "feedback": "f-string을 잘 봐! {self.level}도 포함돼 있어. Lv도 나와야 해!" },
+                  { "text": "용사 100 1", "correct": false, "feedback": "f-string 안의 형식을 봐. HP:와 Lv: 라벨도 같이 출력돼!" }
+                ]
+              }
+            ],
+            "successMessage": "f-string 안의 attribute 값을 정확히 추적했어! print는 '세계 → 나에게 말하기'야.",
+            "hintMessage": "__init__에서 각 attribute에 뭐가 저장되는지 먼저 확인해봐. attack = level * 10이야."
+          }
+        ],
+        "callout": "print는 '세계 → 나에게 말하기'야. 세계야, 지금 상태 어때?"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "Step 4: 조건문 디버깅 — 공격 불가 상황",
+      "content": "HP가 0일 때 공격이 안 되는 버그를 찾아라!",
+      "exercise": {
+        "exerciseType": "debug",
+        "stepNumber": 4,
+        "prompt": "HP가 0인데도 공격이 되는 버그가 있어. 어디가 잘못됐을까?",
+        "brokenCode": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def attack_monster(self, target):\n        # 버그: HP 체크가 없다!\n        # f-string: f\"\" 안에 {변수}를 넣으면 값이 들어감\n        print(f\"{self.name}→{target} -{self.attack}dmg\")\n\nhero = Character(\"용사\", hp=0, level=1)\nhero.attack_monster(\"슬라임\")  # HP가 0인데 공격이 돼버린다!",
+        "questions": [
+          {
+            "type": "multipleChoice",
+            "question": "이 버그를 고치려면 어떤 법을 추가해야 할까?",
+            "options": [
+              "self.hp = 100",
+              "if self.hp <= 0: return",
+              "print('HP가 없다')",
+              "self.attack = 0"
+            ],
+            "correct": 1,
+            "explanation": "정답! if self.hp <= 0: return을 추가하면, HP가 0 이하일 때 법 집행을 멈추는 거야."
+          }
+        ],
+        "fixedCode": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def attack_monster(self, target):\n        # 법에 '만약'을 넣는다 (레슨7: 조건문)\n        if self.hp <= 0:\n            print(\"HP가 없어서 공격할 수 없다!\")\n            return\n        # f-string으로 변수를 문장에 끼워넣기\n        print(f\"{self.name}→{target} -{self.attack}dmg\")\n\nhero = Character(\"용사\", hp=0, level=1)\nhero.attack_monster(\"슬라임\")  # 이제 \"HP가 없어서...\" 메시지가 나와!",
+        "callout": "조건문은 '법에 만약을 넣는 거'야. 세계의 상태에 따라 다르게 집행되는 법이지."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "Step 5: 아이템 추가 추적",
+      "content": "인벤토리에 아이템이 추가되는 과정을 추적해보자!",
+      "exercise": {
+        "exerciseType": "trace",
+        "stepNumber": 5,
+        "prompt": "hero.add_item(\"포션\")을 두 번 실행하면 인벤토리는 어떻게 변할까?",
+        "code": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def add_item(self, item):\n        self.inventory.append(item)   # 레슨8: 리스트에 추가\n        # f-string: f\"\" 안에 {변수}를 넣으면 값이 들어감\n        print(f\"{item}을 획득했다!\")\n\nhero = Character(\"용사\", hp=100, level=1)\nhero.add_item(\"포션\")\nhero.add_item(\"검\")",
+        "execution": [
+          {
+            "line": 14,
+            "state": {
+              "hero.inventory": []
+            },
+            "description": "처음에는 빈 인벤토리"
+          },
+          {
+            "line": 11,
+            "state": {
+              "hero.inventory": ["포션"]
+            },
+            "description": "\"포션\"이 추가됐다"
+          },
+          {
+            "line": 15,
+            "state": {
+              "hero.inventory": ["포션", "검"]
+            },
+            "description": "\"검\"이 추가됐다"
+          }
+        ],
+        "questions": [
+          {
+            "type": "multipleChoice",
+            "question": "최종적으로 hero.inventory의 값은?",
+            "options": [
+              "[\"검\"]",
+              "[\"포션\"]",
+              "[\"포션\", \"검\"]",
+              "[]"
+            ],
+            "correct": 2,
+            "explanation": "정답! 리스트에 append로 하나씩 추가됐어. 세계의 상태가 변한 거야."
+          }
+        ],
+        "callout": "리스트는 '여러 개를 다루는' 도구야. 세계에 여러 개가 한 번에 생길 수 있지."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "Step 6: Dictionary 디버깅 — 아이템 효과",
+      "content": "아이템 효과가 제대로 적용 안 되는 버그를 찾아라!",
+      "exercise": {
+        "exerciseType": "debug",
+        "stepNumber": 6,
+        "prompt": "포션을 써도 HP가 안 회복돼. 어디가 잘못됐을까?",
+        "brokenCode": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def use_item(self, item):\n        # 버그: 아이템 효과 딕셔너리가 없다!\n        self.hp += 30  # 무조건 30 회복\n        print(f\"{item}을 사용했다! HP가 회복됐다.\")\n\nhero = Character(\"용사\", hp=50, level=1)\nhero.use_item(\"엘릭서\")  # 엘릭서는 50 회복인데, 30만 회복돼버린다!",
+        "questions": [
+          {
+            "type": "multipleChoice",
+            "question": "아이템마다 다른 효과를 주려면?",
+            "options": [
+              "if문으로 아이템 이름 체크",
+              "딕셔너리로 {\"포션\": 30, \"엘릭서\": 50} 정의",
+              "아이템마다 메서드 만들기",
+              "리스트로 [30, 50] 저장"
+            ],
+            "correct": 1,
+            "explanation": "정답! 딕셔너리는 '이름표가 붙은 목록'이야. 아이템 이름으로 효과를 찾는 거지."
+          }
+        ],
+        "fixedCode": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def use_item(self, item):\n        # 아이템 효과를 딕셔너리로 정의 (레슨8: 이름표가 붙은 목록)\n        item_effects = {\"포션\": 30, \"엘릭서\": 50}\n        # .get(key, 기본값) — 없으면 0을 돌려줘 (에러 안 남!)\n        heal = item_effects.get(item, 0)\n        self.hp += heal\n        # f-string: f\"\" 안에 {변수}를 넣으면 값이 들어감\n        print(f\"{item}을 사용했다! HP가 {heal} 회복됐다.\")\n\nhero = Character(\"용사\", hp=50, level=1)\nhero.use_item(\"엘릭서\")  # 이제 50 회복!",
+        "callout": "딕셔너리는 '이름으로 찾는' 도구야. 세계의 데이터를 체계적으로 관리하는 법이지."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "Step 7: 레벨업 추적",
+      "content": "레벨업 시 공격력이 자동으로 재계산되는 과정을 추적해보자!",
+      "exercise": {
+        "exerciseType": "trace",
+        "stepNumber": 7,
+        "prompt": "hero.level_up()을 실행하면 세계는 어떻게 변할까?",
+        "code": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def level_up(self):\n        self.level += 1\n        self.attack = self.level * 10\n        # f-string: f\"\" 안에 {변수}를 넣으면 값이 들어감\n        print(f\"레벨 업! Level {self.level} | ATK: {self.attack}\")\n\nhero = Character(\"용사\", hp=100, level=1)\nprint(f\"레벨업 전: Level {hero.level}, ATK {hero.attack}\")\nhero.level_up()\nprint(f\"레벨업 후: Level {hero.level}, ATK {hero.attack}\")",
+        "execution": [
+          {
+            "line": 15,
+            "state": {
+              "hero.level": 1,
+              "hero.attack": 10
+            },
+            "description": "레벨업 전 상태"
+          },
+          {
+            "line": 11,
+            "state": {
+              "hero.level": 2,
+              "hero.attack": 10
+            },
+            "description": "레벨이 2로 증가"
+          },
+          {
+            "line": 12,
+            "state": {
+              "hero.level": 2,
+              "hero.attack": 20
+            },
+            "description": "공격력이 재계산됨 (2 * 10 = 20)"
+          }
+        ],
+        "questions": [
+          {
+            "type": "multipleChoice",
+            "question": "레벨업 후 hero.attack의 값은?",
+            "options": [
+              "10 (변하지 않는다)",
+              "11 (1 증가)",
+              "20 (2 * 10)",
+              "30 (1 * 10 + 2 * 10)"
+            ],
+            "correct": 2,
+            "explanation": "정답! self.attack = self.level * 10 법이 다시 집행돼서 2 * 10 = 20이 된 거야."
+          }
+        ],
+        "callout": "세계의 법은 필요할 때마다 다시 집행될 수 있어. 상태가 계속 변하는 거지."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "Step 8: 반복문 추적 — 여러 몬스터 공격",
+      "content": "for 반복문으로 여러 몬스터를 공격하는 과정을 추적해보자!",
+      "exercise": {
+        "exerciseType": "trace",
+        "stepNumber": 8,
+        "prompt": "for문이 몬스터 3마리를 어떻게 처리할까?",
+        "code": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []\n        self.attack = self.level * 10\n    \n    def attack_monster(self, target):\n        # f-string: f\"\" 안에 {변수}를 넣으면 값이 들어감\n        print(f\"{self.name}→{target} -{self.attack}dmg\")\n\nhero = Character(\"용사\", hp=100, level=1)\nmonsters = [\"슬라임\", \"고블린\", \"오크\"]  # 레슨8: 리스트\n\n# 레슨9: for — 각각에 대해 반복\nfor monster in monsters:\n    hero.attack_monster(monster)",
+        "execution": [
+          {
+            "line": 16,
+            "state": {
+              "monster": "슬라임",
+              "loopCount": "1/3"
+            },
+            "description": "1번째 반복 시작"
+          },
+          {
+            "line": 17,
+            "state": {
+              "monster": "슬라임",
+              "output": "용사→슬라임 -10dmg"
+            },
+            "description": "슬라임 공격 완료"
+          },
+          {
+            "line": 16,
+            "state": {
+              "monster": "고블린",
+              "loopCount": "2/3"
+            },
+            "description": "2번째 반복 시작"
+          },
+          {
+            "line": 17,
+            "state": {
+              "monster": "고블린",
+              "output": "용사→고블린 -10dmg"
+            },
+            "description": "고블린 공격 완료"
+          },
+          {
+            "line": 16,
+            "state": {
+              "monster": "오크",
+              "loopCount": "3/3"
+            },
+            "description": "3번째 반복 시작"
+          },
+          {
+            "line": 17,
+            "state": {
+              "monster": "오크",
+              "output": "용사→오크 -10dmg"
+            },
+            "description": "오크 공격 완료"
+          }
+        ],
+        "questions": [
+          {
+            "type": "multipleChoice",
+            "question": "for문이 총 몇 번 반복될까?",
+            "options": [
+              "1번",
+              "2번",
+              "3번",
+              "무한 반복"
+            ],
+            "correct": 2,
+            "explanation": "정답! 리스트에 3개가 있으니 3번 반복되는 거야. 법이 3번 적용되는 거지."
+          }
+        ],
+        "callout": "반복문은 '법을 반복 적용'하는 도구야. 같은 일을 여러 번 할 때 쓰는 거지."
+      }
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐 — 네가 만든 세계",
+      "content": "축하해! 이제 완성된 작은 세계를 처음부터 끝까지 실행해볼 거야!",
+      "fullCode": "# === Character 설계도 (레슨10: class) ===\nclass Character:\n    # __init__: 처음 만들어질 때 (레슨10)\n    def __init__(self, name, hp, level):\n        # attribute 정의 (레슨4: 사물의 특징)\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.inventory = []           # 빈 리스트 (레슨8)\n        self.attack = self.level * 10 # 계산으로 값 정하기\n    \n    # method: 상태 출력 (레슨5: 사물의 행동)\n    def show_status(self):\n        # f-string: f\"\" 안에 {변수}를 넣으면 값이 들어감\n        print(f\"{self.name} HP:{self.hp} Lv:{self.level}\")\n    \n    # method: 몬스터 공격 (레슨5 + 레슨7: 조건문)\n    def attack_monster(self, target):\n        if self.hp <= 0:              # 레슨7: 만약 HP가 0 이하면\n            print(\"HP가 없어서 공격할 수 없다!\")\n            return                    # 레슨5: 여기서 멈춤\n        print(f\"{self.name}→{target} -{self.attack}dmg\")\n    \n    # method: 아이템 추가 (레슨8: 리스트 append)\n    def add_item(self, item):\n        self.inventory.append(item)   # 레슨8: 리스트에 추가\n        print(f\"{item}을 획득했다!\")\n    \n    # method: 아이템 사용 (여러 개념 조합!)\n    def use_item(self, item):\n        # 딕셔너리로 아이템별 효과 정의 (레슨8)\n        item_effects = {\"포션\": 30, \"엘릭서\": 50}\n        \n        # not in: \"이 안에 없으면\" (in의 반대)\n        if item not in self.inventory:\n            print(\"아이템이 없다!\")\n            return\n        \n        self.inventory.remove(item)   # 레슨8: 리스트에서 제거\n        # .get(key, 기본값): 없으면 0을 돌려줌 (에러 안 남)\n        heal = item_effects.get(item, 0)\n        self.hp += heal\n        \n        # 최대값 제한 패턴: 안전장치 (레슨7: if문 활용)\n        if self.hp > self.max_hp:\n            self.hp = self.max_hp\n        \n        print(f\"{item}을 사용했다! HP가 {heal} 회복됐다.\")\n    \n    # method: 레벨업\n    def level_up(self):\n        self.level += 1               # 레벨 증가\n        self.attack = self.level * 10 # 공격력 재계산\n        print(f\"레벨 업! Level {self.level} | ATK: {self.attack}\")\n\n# === 게임 시작 ===\nprint(\"=== RPG 작은 세계 ===\")\nprint()\n\n# 캐릭터 생성 — 설계도로 세계에 object 생성 (레슨10)\nhero = Character(\"용사\", hp=100, level=1)\nprint(\"캐릭터가 생성됐다!\")\n\n# print: 세계 → 나에게 말하기 (레슨3)\nhero.show_status()\nprint()\n\n# 아이템 획득 — 리스트에 추가 (레슨8)\nprint(\"--- 아이템 획득 ---\")\nhero.add_item(\"포션\")\nhero.add_item(\"검\")\nprint(f\"현재 인벤토리: {hero.inventory}\")\nprint()\n\n# 반복문으로 여러 몬스터 공격 (레슨9: for)\nprint(\"--- 전투 시작 ---\")\nmonsters = [\"슬라임\", \"고블린\", \"오크\"]\nfor monster in monsters:\n    hero.attack_monster(monster)\nprint()\n\n# 레벨업\nprint(\"--- 레벨업 ---\")\nhero.level_up()\nhero.show_status()\nprint()\n\n# HP 감소 시뮬레이션\nprint(\"--- HP 감소 ---\")\nhero.hp = 50\nprint(f\"전투 중 데미지를 입었다! HP: {hero.hp}\")\nprint()\n\n# 아이템 사용 — 여러 개념 조합\nprint(\"--- 아이템 사용 ---\")\nhero.use_item(\"포션\")\nhero.show_status()\nprint()\n\n# 최종 상태\nprint(\"--- 최종 상태 ---\")\nhero.show_status()\nprint(f\"인벤토리: {hero.inventory}\")\nprint()\nprint(\"게임 종료!\")",
+      "visualizeComplete": true,
+      "callout": "코드 한 줄 한 줄이 이 세계의 법이야. 컴퓨터는 그 법을 위에서 아래로, 한 줄씩, 정확하게 집행했어."
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 캐릭터 스탯을 수정해라",
+      "content": "용사의 HP가 100인데 너무 약해. <strong>HP 200</strong>의 탱커를 만들려면?",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "class Character:\n    def __init__(self, name, hp, level):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n        self.level = level\n        self.attack = self.level * 10\n\nhero = Character(\"용사\", hp=100, level=1)\nhero.show_status()",
+        "question": "HP 200짜리 캐릭터를 만들려면 어떤 줄을 수정해야 할까?",
+        "targetLine": 9,
+        "choices": [
+          { "label": "hero = Character(\"용사\", hp=100, level=1)", "correct": false, "feedback": "이건 지금이랑 같아. HP 100이야." },
+          { "label": "hero = Character(\"용사\", hp=200, level=1)", "correct": true, "feedback": "정답! hp 파라미터만 바꾸면 돼. __init__이 self.hp = 200, self.max_hp = 200으로 알아서 세팅해줘." },
+          { "label": "hero = Character(\"탱커\", hp=100, level=2)", "correct": false, "feedback": "이름이 바뀌고 레벨이 올라갔지만 HP는 여전히 100이야! hp 값을 바꿔야 해." },
+          { "label": "hero = Character(\"용사\", hp=200, level=10)", "correct": false, "feedback": "HP는 맞는데 레벨이 10이 돼버렸어! 문제는 HP만 바꾸라고 했어." }
+        ]
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 아이템 효과를 바꿔라",
+      "content": "포션이 30만큼 회복하는데, 더 강한 <strong>고급 포션(회복량 80)</strong>을 만들려면?",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "def use_item(self, item):\n    item_effects = {\"포션\": 30, \"엘릭서\": 50}\n    heal = item_effects.get(item, 0)\n    self.hp += heal\n    print(f\"{item} 사용! HP +{heal}\")",
+        "question": "포션의 회복량을 80으로 바꾸려면 어떤 줄을 수정해야 할까?",
+        "targetLine": 2,
+        "choices": [
+          { "label": "item_effects = {\"포션\": 30, \"엘릭서\": 50}", "correct": false, "feedback": "이건 지금이랑 같아. 포션이 여전히 30이야." },
+          { "label": "item_effects = {\"포션\": 80, \"엘릭서\": 50}", "correct": true, "feedback": "정답! 딕셔너리에서 \"포션\"의 value만 30→80으로 바꾸면 끝. 세계의 아이템 효과가 달라졌어!" },
+          { "label": "item_effects = {\"고급포션\": 80, \"엘릭서\": 50}", "correct": false, "feedback": "key를 \"고급포션\"으로 바꾸면 기존 \"포션\"이 사라져! 이름이 아니라 효과(value)를 바꾸는 거야." },
+          { "label": "item_effects = {\"포션\": 80}", "correct": false, "feedback": "포션은 80이 됐지만 엘릭서가 사라졌어! 다른 아이템은 건드리지 말고 포션 값만 바꿔야 해." }
+        ]
+      }
+    },
+    {
+      "type": "complete",
+      "title": "이게 네가 만든 작은 세계야!",
+      "content": "축하해! 레슨 1부터 10까지 배운 모든 것을 조합해서 네 작은 세계를 만들었어!",
+      "details": "<div class='completion-summary'><h3>🌍 네가 만든 세계</h3><p><strong>이게 네가 만든 작은 세계야.</strong><br>이 세계의 법을 네가 쓴 거고, 컴퓨터는 그걸 정확히 집행했어.</p><h3>💬 네가 만든 세계와 대화하기</h3><ul><li><strong>print</strong> = 세계 → 나에게 말하기. \"세계야, 지금 상태 어때?\"</li><li><strong>input</strong> = 나 → 세계에 말하기. \"세계야, 이렇게 해봐\"</li></ul><h3>✅ 사용한 개념 체크리스트</h3><ul><li>Object/Attribute/Method 개념 — 세계는 사물로 이루어져 있다</li><li>Data Type (int, str, bool, list, dict) — 컴퓨터가 이해하는 단어의 종류</li><li>변수 할당 (attribute) — 사물의 특징</li><li>함수 정의 (method) — 사물의 행동</li><li>블랙박스/Scope — 상자 안의 세계</li><li>조건문 (if/else) — 법에 \"만약\"을 넣는다</li><li>반복문 (for) — 법을 반복 적용</li><li>Class 설계 — 세계의 설계도</li><li>List 조작 (append, remove) — 여러 개를 다루다</li><li>Dictionary 활용 — 이름표가 붙은 목록</li><li>f-string — 문장 안에 변수를 끼워넣기</li><li>.get(key, 기본값) — 딕셔너리에서 안전하게 찾기</li><li>not in — \"이 안에 없으면\"</li><li>최대값 제한 패턴 — if문으로 안전장치 넣기</li></ul><h3>🎯 레슨 1~10이 RPG 세계에서 쓰인 곳</h3><ul><li>레슨1 (Object): 캐릭터 = object, 이름/HP = attribute, 공격/회복 = method</li><li>레슨2 (Data Type): HP는 int, 이름은 str, 잠금 여부는 bool</li><li>레슨3 (Vocab): print, if, for, def, return, self — 전부 영어 그대로</li><li>레슨4 (Attribute): self.name, self.hp 등 변수 할당</li><li>레슨5 (Method): attack_monster, use_item 등 함수 정의</li><li>레슨6 (블랙박스/Scope): 함수 안의 변수는 밖에서 안 보여</li><li>레슨7 (조건문): HP가 0이면 공격 불가, 최대값 제한 등</li><li>레슨8 (리스트/딕셔너리): inventory 리스트, item_effects 딕셔너리</li><li>레슨9 (반복문): for monster in monsters로 여러 몬스터 공격</li><li>레슨10 (Class): Character 설계도로 캐릭터 생성</li></ul><h3>🔍 디버깅과 추적</h3><ul><li>코드를 읽는 것도 프로그래밍이야</li><li>법이 어떻게 집행되는지 추적하는 게 중요해</li><li>버그를 찾고 고치는 과정에서 세계를 이해하게 돼</li></ul></div>",
+      "callout": "코딩이 아니라 세계를 설계한 거야. 이게 프로그래밍이야!",
+      "celebration": true
+    }
+  ]
+}

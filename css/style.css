@@ -1,0 +1,5890 @@
+/* ============================================
+   Code Escape — Global Styles
+   터미널 느낌의 다크 테마
+   ============================================ */
+
+/* --- CSS Variables --- */
+:root {
+  /* 배경 */
+  --bg-primary: #0a0e17;
+  --bg-secondary: #111827;
+  --bg-surface: #1a2233;
+  --bg-hover: #243044;
+
+  /* 텍스트 */
+  --text-primary: #e2e8f0;
+  --text-secondary: #b0bec5;
+  --text-muted: #8494a7;
+
+  /* 액센트 */
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+  --accent-glow: rgba(34, 211, 238, 0.15);
+
+  /* 시맨틱 컬러 */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #f87171;
+
+  /* 코드 하이라이트 */
+  --code-bg: #0f1729;
+  --code-line-highlight: rgba(34, 211, 238, 0.08);
+  --code-line-active: rgba(34, 211, 238, 0.18);
+
+  /* Egg Carton 데이터 타입 컬러 */
+  --egg-int: #60a5fa;
+  --egg-int-bg: rgba(96, 165, 250, 0.12);
+  --egg-int-border: rgba(96, 165, 250, 0.35);
+  --egg-str: #4ade80;
+  --egg-str-bg: rgba(74, 222, 128, 0.12);
+  --egg-str-border: rgba(74, 222, 128, 0.35);
+  --egg-bool: #fbbf24;
+  --egg-bool-bg: rgba(251, 191, 36, 0.12);
+  --egg-bool-border: rgba(251, 191, 36, 0.35);
+  --egg-float: #c084fc;
+  --egg-float-bg: rgba(192, 132, 252, 0.12);
+  --egg-float-border: rgba(192, 132, 252, 0.35);
+  --egg-list: #fb923c;
+  --egg-list-bg: rgba(251, 146, 60, 0.12);
+  --egg-list-border: rgba(251, 146, 60, 0.35);
+  --egg-dict: #f472b6;
+  --egg-dict-bg: rgba(244, 114, 182, 0.12);
+  --egg-dict-border: rgba(244, 114, 182, 0.35);
+  --egg-default: #94a3b8;
+  --egg-default-bg: rgba(148, 163, 184, 0.12);
+  --egg-default-border: rgba(148, 163, 184, 0.35);
+
+  /* 간격 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* 둥글기 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 트랜지션 */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* 폰트 */
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-variant-ligatures: none;
+  -webkit-font-variant-ligatures: none;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  /* iOS safe area */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* --- Scrollbar (터미널 느낌) --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* --- App Container --- */
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+.header {
+  text-align: center;
+  padding: var(--space-2xl) 0 var(--space-xl);
+  border-bottom: 1px solid var(--bg-hover);
+  margin-bottom: var(--space-xl);
+}
+
+.header__title {
+  font-size: var(--font-size-2xl);
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.header__subtitle {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-sm);
+  letter-spacing: 1px;
+}
+
+/* --- Main --- */
+.main {
+  padding: var(--space-md) 0;
+}
+
+/* --- Two-Column Layout --- */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.workspace__right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Selection --- */
+::selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* ============================================
+   Code Panel — 코드 표시 + 줄 하이라이트
+   ============================================ */
+
+.code-panel {
+  background: var(--code-bg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+}
+
+.code-panel__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.code-panel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.code-panel__dot--red { background: #f87171; }
+.code-panel__dot--yellow { background: #fbbf24; }
+.code-panel__dot--green { background: #4ade80; }
+
+.code-panel__filename {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-left: var(--space-sm);
+}
+
+.code-panel__label {
+  margin-left: auto;
+  font-size: 0.65rem;
+  color: var(--warning);
+  background: rgba(251, 191, 36, 0.08);
+  padding: 1px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.code-panel__body {
+  overflow-x: auto;
+  padding: var(--space-md) 0;
+}
+
+.code-panel__line {
+  display: flex;
+  padding: 1px var(--space-md) 1px 0;
+  transition: background var(--transition-normal),
+              box-shadow var(--transition-normal);
+  position: relative;
+}
+
+.code-panel__line--active {
+  background: var(--code-line-active);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.code-panel__line-number {
+  display: inline-block;
+  width: 3em;
+  min-width: 3em;
+  text-align: right;
+  padding-right: var(--space-md);
+  color: var(--text-muted);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.code-panel__line--active .code-panel__line-number {
+  color: var(--accent);
+}
+
+.code-panel__line-content {
+  white-space: pre;
+  flex: 1;
+}
+
+/* --- Syntax Highlighting --- */
+.syn-keyword {
+  color: #c084fc;
+  font-weight: 600;
+}
+
+.syn-builtin {
+  color: #22d3ee;
+}
+
+.syn-string {
+  color: #4ade80;
+}
+
+.syn-number {
+  color: #fbbf24;
+}
+
+.syn-comment {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.syn-operator {
+  color: #f87171;
+}
+
+.syn-self {
+  color: #fb923c;
+  font-style: italic;
+}
+
+.syn-decorator {
+  color: #fbbf24;
+}
+
+.syn-bool {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+/* --- Execution Controls --- */
+.execution-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.exec-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+.exec-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.exec-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.exec-btn--secondary {
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+.exec-btn--accent {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.35);
+  color: var(--accent);
+}
+
+.exec-btn--accent:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: var(--accent);
+}
+
+.exec-btn--playing {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: var(--warning);
+}
+
+.exec-btn--playing:hover:not(:disabled) {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: var(--warning);
+}
+
+.exec-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--bg-hover);
+  margin: 0 var(--space-xs);
+}
+
+.exec-indicator {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0 var(--space-sm);
+}
+
+/* --- 키보드 힌트 --- */
+.keyboard-hints {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) 0;
+}
+
+.keyboard-hints span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* ============================================
+   완료 오버레이
+   ============================================ */
+
+.complete-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 23, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  /* iOS safe area — 노치/다이나믹 아일랜드 대응 */
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.complete-overlay--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.complete-overlay__content {
+  text-align: center;
+  padding: var(--space-2xl);
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  max-width: 420px;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.complete-overlay--visible .complete-overlay__content {
+  transform: translateY(0) scale(1);
+}
+
+.complete-overlay__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--success);
+  border: 2px solid var(--success);
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.08);
+  animation: overlay-icon-pop 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes overlay-icon-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.complete-overlay__title {
+  font-size: var(--font-size-xl);
+  color: var(--success);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 1px;
+}
+
+.complete-overlay__message {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.complete-overlay__btn {
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-xl);
+}
+
+/* ============================================
+   Egg Carton — 달걀판 메모리 시각화
+   ============================================ */
+
+.egg-carton {
+  background: linear-gradient(145deg, #1e2030, #1a1c2e);
+  border: 2px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.egg-carton__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-md);
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.egg-carton__title {
+  font-size: var(--font-size-sm);
+  color: var(--warning);
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.egg-carton__count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.egg-carton__body {
+  padding: var(--space-sm);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  min-height: 80px;
+}
+
+.egg-carton__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1 / -1;
+  min-height: 80px;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+}
+
+/* --- Egg Cell (변수 한 칸 = 계란판 오목 홈) --- */
+.egg-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 2px solid var(--egg-default-border);
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(255,255,255,0.06) 0%, transparent 60%),
+    var(--egg-default-bg);
+  box-shadow:
+    inset 0 4px 14px rgba(0, 0, 0, 0.5),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.03),
+    0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: border-color var(--transition-normal),
+              background var(--transition-normal),
+              box-shadow var(--transition-normal);
+  position: relative;
+  padding: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.egg-cell__label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.egg-cell__value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.2;
+  position: relative;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.egg-cell__type-badge {
+  font-size: 0.65rem;
+  padding: 0px 4px;
+  border-radius: 3px;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- 타입별 색상 (오목 그라디언트 포함) --- */
+.egg-cell--int {
+  border-color: var(--egg-int-border);
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(96,165,250,0.08) 0%, transparent 60%),
+    var(--egg-int-bg);
+}
+.egg-cell--int .egg-cell__value { color: var(--egg-int); }
+.egg-cell--int .egg-cell__type-badge { background: var(--egg-int-bg); color: var(--egg-int); }
+
+.egg-cell--str {
+  border-color: var(--egg-str-border);
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(74,222,128,0.08) 0%, transparent 60%),
+    var(--egg-str-bg);
+}
+.egg-cell--str .egg-cell__value { color: var(--egg-str); }
+.egg-cell--str .egg-cell__type-badge { background: var(--egg-str-bg); color: var(--egg-str); }
+
+.egg-cell--bool {
+  border-color: var(--egg-bool-border);
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(251,191,36,0.08) 0%, transparent 60%),
+    var(--egg-bool-bg);
+}
+.egg-cell--bool .egg-cell__value { color: var(--egg-bool); }
+.egg-cell--bool .egg-cell__type-badge { background: var(--egg-bool-bg); color: var(--egg-bool); }
+
+.egg-cell--float {
+  border-color: var(--egg-float-border);
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(192,132,252,0.08) 0%, transparent 60%),
+    var(--egg-float-bg);
+}
+.egg-cell--float .egg-cell__value { color: var(--egg-float); }
+.egg-cell--float .egg-cell__type-badge { background: var(--egg-float-bg); color: var(--egg-float); }
+
+.egg-cell--list {
+  border-color: var(--egg-list-border);
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(251,146,60,0.08) 0%, transparent 60%),
+    var(--egg-list-bg);
+}
+.egg-cell--list .egg-cell__value { color: var(--egg-list); }
+.egg-cell--list .egg-cell__type-badge { background: var(--egg-list-bg); color: var(--egg-list); }
+
+.egg-cell--dict {
+  border-color: var(--egg-dict-border);
+  background:
+    radial-gradient(ellipse at 35% 30%, rgba(244,114,182,0.08) 0%, transparent 60%),
+    var(--egg-dict-bg);
+}
+.egg-cell--dict .egg-cell__value { color: var(--egg-dict); }
+.egg-cell--dict .egg-cell__type-badge { background: var(--egg-dict-bg); color: var(--egg-dict); }
+
+/* --- 애니메이션 --- */
+
+/* 새 변수 등장 */
+@keyframes egg-appear {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.egg-cell--entering {
+  animation: egg-appear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 값 변경 플래시 */
+@keyframes egg-flash {
+  0% {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.03);
+  }
+  100% {
+    background: transparent;
+    transform: scale(1);
+  }
+}
+
+.egg-cell__value--changing {
+  animation: egg-flash 0.5s ease-out;
+}
+
+/* 변수 삭제 */
+@keyframes egg-remove {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.9);
+  }
+}
+
+.egg-cell--leaving {
+  animation: egg-remove 0.35s ease-in forwards;
+  pointer-events: none;
+}
+
+/* 전체 초기화 */
+@keyframes egg-clear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.egg-cell--clearing {
+  animation: egg-clear 0.25s ease-in forwards;
+  pointer-events: none;
+}
+
+/* ============================================
+   Loop Stack — 반복문 시각화
+   ============================================ */
+
+.loop-stack {
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  margin-top: var(--space-md);
+}
+
+.loop-stack__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.loop-stack__title {
+  font-size: var(--font-size-sm);
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.loop-stack__depth {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.loop-stack__body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 80px;
+}
+
+.loop-stack__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+}
+
+/* --- Loop Frame (스택의 각 층) --- */
+.loop-frame {
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: rgba(34, 211, 238, 0.06);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* 중첩 시 들여쓰기 + 색상 차이 */
+.loop-frame[data-depth="1"] {
+  border-color: rgba(192, 132, 252, 0.25);
+  background: rgba(192, 132, 252, 0.06);
+  margin-left: var(--space-md);
+}
+
+.loop-frame[data-depth="2"] {
+  border-color: rgba(251, 191, 36, 0.25);
+  background: rgba(251, 191, 36, 0.06);
+  margin-left: calc(var(--space-md) * 2);
+}
+
+.loop-frame__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.loop-frame__type {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.15);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.loop-frame[data-depth="1"] .loop-frame__type {
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.15);
+}
+
+.loop-frame[data-depth="2"] .loop-frame__type {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.15);
+}
+
+.loop-frame__label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 현재 변수 값 표시 */
+.loop-frame__var {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-sm);
+}
+
+.loop-frame__var-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.loop-frame[data-depth="1"] .loop-frame__var-name {
+  color: #c084fc;
+}
+
+.loop-frame[data-depth="2"] .loop-frame__var-name {
+  color: #fbbf24;
+}
+
+.loop-frame__var-eq {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.loop-frame__var-value {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* 프로그레스 바 */
+.loop-frame__progress-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 0 var(--space-sm);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loop-frame__progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.loop-frame[data-depth="1"] .loop-frame__progress-fill {
+  background: #c084fc;
+}
+
+.loop-frame[data-depth="2"] .loop-frame__progress-fill {
+  background: #fbbf24;
+}
+
+/* 반복 카운터 */
+.loop-frame__counter {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: right;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* 반복 아이템 목록 */
+.loop-frame__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: var(--space-xs) var(--space-sm) var(--space-sm);
+}
+
+.loop-item {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.loop-item--active {
+  background: rgba(34, 211, 238, 0.2);
+  color: var(--accent);
+  border-color: rgba(34, 211, 238, 0.4);
+  font-weight: 700;
+  transform: scale(1.08);
+}
+
+.loop-frame[data-depth="1"] .loop-item--active {
+  background: rgba(192, 132, 252, 0.2);
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.4);
+}
+
+.loop-frame[data-depth="2"] .loop-item--active {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.loop-item--done {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+/* --- Loop Stack 애니메이션 --- */
+
+/* 새 루프 프레임 등장 */
+@keyframes loop-frame-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.loop-frame--entering {
+  animation: loop-frame-enter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 루프 프레임 종료 */
+@keyframes loop-frame-leave {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.9);
+  }
+}
+
+.loop-frame--leaving {
+  animation: loop-frame-leave 0.35s ease-in forwards;
+  pointer-events: none;
+}
+
+/* 전체 초기화 */
+@keyframes loop-frame-clear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.loop-frame--clearing {
+  animation: loop-frame-clear 0.25s ease-in forwards;
+  pointer-events: none;
+}
+
+/* 변수 값 변경 플래시 */
+@keyframes loop-value-flash {
+  0% {
+    background: rgba(34, 211, 238, 0.3);
+    transform: scale(1.1);
+  }
+  100% {
+    background: transparent;
+    transform: scale(1);
+  }
+}
+
+.loop-frame__var-value--changing {
+  animation: loop-value-flash 0.4s ease-out;
+  border-radius: 3px;
+}
+
+/* ============================================
+   Prediction Panel — 실행 따라가기 예측
+   ============================================ */
+
+.prediction-panel {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  margin-top: var(--space-md);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.05);
+}
+
+.prediction-panel--hidden {
+  display: none;
+}
+
+.prediction-panel--entering {
+  animation: prediction-enter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes prediction-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.prediction-panel__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(251, 191, 36, 0.08);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.15);
+}
+
+.prediction-panel__icon {
+  font-size: 1.1rem;
+}
+
+.prediction-panel__title {
+  font-size: var(--font-size-sm);
+  color: var(--warning);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.prediction-panel__stats {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.prediction-panel__body {
+  padding: var(--space-md);
+}
+
+.prediction-panel__question {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* 코드 미리보기 */
+.prediction-panel__code-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--code-bg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.prediction-panel__code-line-num {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  min-width: 2em;
+  text-align: right;
+}
+
+.prediction-panel__code-preview code {
+  color: var(--accent);
+  white-space: pre;
+}
+
+/* 루프 힌트 */
+.prediction-panel__loop-hint {
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.08);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-sm);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+/* 선택지 */
+.prediction-panel__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.prediction-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.prediction-choice:hover:not(.prediction-choice--disabled) {
+  background: var(--bg-hover);
+  border-color: var(--warning);
+  transform: translateX(4px);
+}
+
+.prediction-choice__marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.prediction-choice__text {
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* 선택 후 상태 */
+.prediction-choice--disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.prediction-choice--disabled:hover {
+  transform: none;
+}
+
+.prediction-choice--correct {
+  opacity: 1 !important;
+  background: rgba(74, 222, 128, 0.15);
+  border-color: var(--success);
+}
+
+.prediction-choice--correct .prediction-choice__marker {
+  background: var(--success);
+  color: var(--bg-primary);
+}
+
+.prediction-choice--wrong {
+  opacity: 1 !important;
+  background: rgba(248, 113, 113, 0.15);
+  border-color: var(--error);
+}
+
+.prediction-choice--wrong .prediction-choice__marker {
+  background: var(--error);
+  color: var(--bg-primary);
+}
+
+.prediction-choice--answer:not(.prediction-choice--correct) {
+  opacity: 1 !important;
+  border-color: rgba(74, 222, 128, 0.4);
+  border-style: dashed;
+}
+
+/* 피드백 */
+.prediction-panel__feedback {
+  margin-top: var(--space-md);
+}
+
+.prediction-panel__feedback--hidden {
+  display: none;
+}
+
+.prediction-panel__feedback--correct,
+.prediction-panel__feedback--wrong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  animation: feedback-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes feedback-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.prediction-panel__feedback--correct {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--success);
+}
+
+.prediction-panel__feedback--wrong {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--error);
+}
+
+.prediction-panel__feedback-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.prediction-panel__feedback-msg {
+  line-height: 1.5;
+}
+
+.prediction-panel__explanation {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  animation: feedback-pop 0.3s 0.1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* 확인 버튼 */
+.prediction-panel__confirm {
+  margin-top: var(--space-md);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-sm);
+  animation: feedback-pop 0.3s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.prediction-panel__confirm--hidden {
+  display: none;
+}
+
+/* 모드 토글 버튼 (헤더) */
+.header__modes {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.header__mode-btn {
+  font-size: var(--font-size-sm);
+  padding: var(--space-xs) var(--space-lg);
+}
+
+/* 완료 오버레이 — 연습 스탯 */
+.complete-overlay__stats {
+  color: var(--warning);
+  font-size: var(--font-size-base);
+}
+
+.complete-overlay__stats strong {
+  color: var(--accent);
+  font-size: var(--font-size-lg);
+}
+
+/* ============================================
+   Code Editor — 코드 입력 에디터
+   textarea + 신택스 하이라이팅 오버레이
+   ============================================ */
+
+.code-editor {
+  background: var(--code-bg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  transition: border-color var(--transition-normal);
+}
+
+.code-editor:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.code-editor__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.code-editor__label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-left: var(--space-sm);
+}
+
+.code-editor__hint {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+.code-editor__body {
+  display: flex;
+  position: relative;
+  min-height: 120px;
+}
+
+/* 줄 번호 */
+.code-editor__line-numbers {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) 0;
+  min-width: 3em;
+  text-align: right;
+  user-select: none;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.15);
+  border-right: 1px solid var(--bg-hover);
+}
+
+.code-editor__line-numbers span {
+  display: block;
+  padding: 0 var(--space-sm);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* 입력 영역 컨테이너 */
+.code-editor__input-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 하이라이팅 오버레이 */
+.code-editor__highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-md);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+  pointer-events: none;
+}
+
+.code-editor__highlight code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* textarea (투명하게 — 하이라이팅 위에 올라감) */
+.code-editor__textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  padding: var(--space-md);
+  margin: 0;
+  border: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  resize: vertical;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+  -webkit-text-fill-color: transparent;
+}
+
+.code-editor__textarea::placeholder {
+  -webkit-text-fill-color: var(--text-muted);
+  color: var(--text-muted);
+  font-style: italic;
+  opacity: 0.5;
+}
+
+.code-editor__textarea:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.code-editor__textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   Editor Feedback — 검증 피드백 영역
+   ============================================ */
+
+.editor-feedback {
+  margin-top: var(--space-md);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  animation: feedback-slide-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes feedback-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editor-feedback--hidden {
+  display: none;
+}
+
+.editor-feedback__content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.editor-feedback__icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.editor-feedback__text {
+  flex: 1;
+}
+
+.editor-feedback__message {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: var(--space-xs);
+}
+
+.editor-feedback__hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding-top: var(--space-xs);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.editor-feedback__hint::before {
+  content: '💡 ';
+}
+
+/* 진행 상태 바 (어디까지 맞았는지) */
+.editor-feedback__progress {
+  display: flex;
+  gap: 3px;
+  padding: var(--space-sm) var(--space-md);
+  padding-top: 0;
+}
+
+.editor-feedback__progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background var(--transition-fast);
+}
+
+.editor-feedback__progress-dot--matched {
+  background: var(--success);
+  box-shadow: 0 0 4px rgba(74, 222, 128, 0.4);
+}
+
+/* ============================================
+   Submit Button — 제출 버튼
+   ============================================ */
+
+.editor-submit-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.editor-submit-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-xl);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--accent);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.editor-submit-btn:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 12px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.editor-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.editor-submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 성공 시 버튼 스타일 전환 */
+.editor-submit-btn--success {
+  background: rgba(74, 222, 128, 0.2);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.editor-submit-btn--success:hover:not(:disabled) {
+  background: rgba(74, 222, 128, 0.3);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.2);
+}
+
+/* 제출 횟수 표시 */
+.editor-attempts {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Success Animation — 정답 성공 연출
+   ============================================ */
+
+@keyframes editor-success-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(74, 222, 128, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+.code-editor--success {
+  border-color: var(--success) !important;
+  animation: editor-success-flash 0.8s ease-out;
+}
+
+/* 성공 파티클 (confetti-like) */
+@keyframes editor-particle {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0);
+  }
+}
+
+/* 오답 시 흔들기 */
+@keyframes editor-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.code-editor--shake {
+  animation: editor-shake 0.4s ease;
+}
+
+/* ============================================
+   Editor Exercise Container — 연습 문제 래퍼
+   ============================================ */
+
+.editor-exercise {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--bg-hover);
+}
+
+.editor-exercise--hidden {
+  display: none;
+}
+
+.editor-exercise__prompt {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+  padding: var(--space-md);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent);
+}
+
+.editor-exercise__prompt strong {
+  color: var(--text-primary);
+}
+
+.editor-exercise__prompt code {
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--accent);
+  font-size: 0.85em;
+}
+
+/* ============================================
+   Screen System — 화면 전환
+   ============================================ */
+
+.screen {
+  display: none;
+  opacity: 0;
+}
+
+.screen--active {
+  display: block;
+  animation: screen-fade-in 0.35s ease forwards;
+}
+
+.screen--exiting {
+  display: block;
+  animation: screen-fade-out 0.2s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes screen-fade-in {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes screen-fade-out {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ============================================
+   Lesson List — 레슨 목록 화면
+   ============================================ */
+
+.lesson-list__header {
+  text-align: center;
+  padding: var(--space-2xl) 0 var(--space-xl);
+}
+
+/* Hero 영역 — 따뜻한 집 꾸미기 느낌 */
+.lesson-list__hero {
+  margin-bottom: var(--space-lg);
+}
+
+.lesson-list__hero-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-sm);
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.3));
+}
+
+.lesson-list__title {
+  font-size: var(--font-size-2xl);
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.lesson-list__subtitle {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-sm);
+  letter-spacing: 1px;
+}
+
+/* 여정 영역 — 진행 상태 + 멘트 */
+.lesson-list__journey {
+  max-width: 420px;
+  margin: 0 auto var(--space-md);
+}
+
+.lesson-list__journey-msg {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: var(--space-sm);
+  letter-spacing: 0.5px;
+}
+
+/* 전체 진행률 바 */
+.lesson-list__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 400px;
+  margin: var(--space-lg) auto 0;
+}
+
+.lesson-list__progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-hover);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.lesson-list__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lesson-list__progress-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 카드 그리드 */
+.lesson-list__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 700px;
+  margin: var(--space-lg) auto 0;
+  padding: 0 var(--space-md);
+}
+
+/* --- Lesson Card --- */
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-mono);
+  text-align: left;
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.lesson-card:hover:not(.lesson-card--locked) {
+  background: var(--bg-surface);
+  border-color: var(--accent);
+  transform: translateX(4px);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.lesson-card--completed {
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.lesson-card--completed:hover {
+  border-color: var(--success) !important;
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.15) !important;
+}
+
+.lesson-card--locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lesson-card__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--accent);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* 터치 타겟 확장 (최소 44x44px) */
+.lesson-card__number::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+
+.lesson-card--completed .lesson-card__number {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+  color: var(--success);
+}
+
+.lesson-card__icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.lesson-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-card__title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-card__subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.lesson-card__journey-hint {
+  font-size: 0.65rem;
+  color: var(--warning);
+  margin-top: 3px;
+  opacity: 0.7;
+  font-style: italic;
+  letter-spacing: 0.3px;
+}
+
+.lesson-card--locked .lesson-card__journey-hint {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.lesson-card--completed .lesson-card__journey-hint {
+  color: var(--success);
+  opacity: 0.6;
+}
+
+.lesson-card__status {
+  flex-shrink: 0;
+}
+
+.lesson-card__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--success);
+  font-weight: 700;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+/* 터치 타겟 확장 (최소 44x44px) */
+.lesson-card__check::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+
+.lesson-card__check::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.3) 0%, transparent 70%);
+  animation: check-shimmer 3s ease-in-out infinite;
+  animation-play-state: paused;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.lesson-card__check.is-visible::after {
+  animation-play-state: running;
+}
+
+@keyframes check-shimmer {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.lesson-card__lock {
+  font-size: 1rem;
+  opacity: 0.5;
+  position: relative;
+}
+
+/* 터치 타겟 확장 (최소 44x44px) */
+.lesson-card__lock::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+
+.lesson-card__arrow {
+  color: var(--accent);
+  font-size: 1.1rem;
+  transition: transform var(--transition-fast);
+}
+
+.lesson-card:hover:not(.lesson-card--locked) .lesson-card__arrow {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   Lesson View — 레슨 학습 화면
+   ============================================ */
+
+#lesson-view-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+/* 상단 네비게이션 */
+.lesson-view__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.lesson-view__back {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.lesson-view__back:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lesson-view__lesson-title {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Step Indicator (진행 점) --- */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: var(--space-xl);
+}
+
+.step-indicator__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-hover);
+  border: 2px solid var(--bg-hover);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* 터치 타겟 확장 (최소 44x44px) — 시각적 크기 유지 */
+.step-indicator__dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+
+.step-indicator__dot:hover {
+  border-color: var(--accent);
+  transform: scale(1.3);
+}
+
+.step-indicator__dot--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transform: scale(1.2);
+}
+
+.step-indicator__dot--done {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+/* bridge, complete, concept 타입 dot */
+.step-indicator__dot--bridge {
+  border-style: dashed;
+}
+.step-indicator__dot--bridge.step-indicator__dot--active {
+  background: var(--warning);
+  border-color: var(--warning);
+  border-style: solid;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
+}
+
+.step-indicator__dot--complete.step-indicator__dot--active {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.3);
+}
+
+.step-indicator__dot--concept {
+  border-style: dashed;
+}
+.step-indicator__dot--concept.step-indicator__dot--active {
+  background: #a78bfa;
+  border-color: #a78bfa;
+  border-style: solid;
+  box-shadow: 0 0 8px rgba(167, 139, 250, 0.3);
+}
+
+.step-indicator__line {
+  width: 32px;
+  height: 2px;
+  background: var(--bg-hover);
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.step-indicator__line--done {
+  background: var(--success);
+}
+
+/* --- Lesson Step (콘텐츠 카드) --- */
+.lesson-step {
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lesson-step--enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lesson-step__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.lesson-step__icon {
+  font-size: 1.2rem;
+}
+
+.lesson-step__label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.lesson-step__counter {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.lesson-step__body {
+  padding: var(--space-lg);
+}
+
+/* 단계 타입별 테두리 색상 */
+.lesson-step--why { border-left: 3px solid var(--error); }
+.lesson-step--think { border-left: 3px solid var(--warning); }
+.lesson-step--english { border-left: 3px solid var(--accent); }
+.lesson-step--python { border-left: 3px solid #c084fc; }
+.lesson-step--watch { border-left: 3px solid var(--egg-str); }
+.lesson-step--practice { border-left: 3px solid var(--success); }
+.lesson-step--bridge { border-left: 3px solid #fb923c; }
+.lesson-step--concept { border-left: 3px solid #facc15; }
+.lesson-step--complete { border-left: 3px solid var(--success); }
+.lesson-step--applying { border-left: 3px solid #60a5fa; }
+.lesson-step--bugHunter { border-left: 3px solid #f87171; }
+.lesson-step--predict { border-left: 3px solid #a78bfa; }
+
+/* 콘텐츠 텍스트 */
+.lesson-step__content {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+}
+
+.lesson-step__content strong {
+  color: var(--accent);
+}
+
+.lesson-step__details {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  padding: var(--space-md);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  white-space: pre-line;
+}
+
+.lesson-step__details strong {
+  color: var(--accent);
+}
+
+.lesson-step__callout {
+  font-size: var(--font-size-sm);
+  color: var(--warning);
+  padding: var(--space-md);
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--warning);
+  line-height: 1.6;
+}
+
+/* 코드 블록 (python 단계) */
+.lesson-step__code-block {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  padding: var(--space-md);
+  background: var(--code-bg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  white-space: pre-line;
+}
+
+.lesson-step__code-block pre {
+  margin: 0;
+}
+
+.lesson-step__code-block code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: var(--font-size-sm);
+  white-space: pre;
+}
+
+/* --- Watch Examples (눈으로 봐) --- */
+.watch-examples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.watch-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  transition: border-color var(--transition-fast);
+}
+
+.watch-card:hover {
+  border-color: rgba(34, 211, 238, 0.3);
+}
+
+.watch-card__title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.watch-card__section {
+  margin-top: var(--space-sm);
+}
+
+.watch-card__label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-bottom: var(--space-xs);
+}
+
+.watch-card__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.watch-card__list li {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bg-hover);
+}
+
+/* 코드 번역 카드 (lesson 3) */
+.watch-card__code {
+  padding: var(--space-sm);
+  background: var(--code-bg);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.watch-card__code code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: var(--font-size-sm);
+}
+
+.watch-card__arrow {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 2px 0;
+}
+
+.watch-card__english {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.watch-card__korean {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* --- Watch Visualization (인라인 stepEngine 시각화) --- */
+.watch-visualization {
+  margin-top: var(--space-md);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.watch-viz__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--bg-hover);
+  min-height: 220px;
+}
+
+.watch-viz__code {
+  background: var(--bg-surface);
+  padding: var(--space-sm);
+  overflow: auto;
+}
+
+.watch-viz__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--bg-hover);
+}
+
+.watch-viz__egg {
+  background: var(--bg-surface);
+  padding: var(--space-sm);
+  overflow: auto;
+  flex: 1;
+}
+
+.watch-viz__loop {
+  background: var(--bg-surface);
+  padding: var(--space-sm);
+  overflow: auto;
+  border-top: 1px solid var(--bg-hover);
+}
+
+.watch-viz__narration {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 8px var(--space-md);
+  min-height: 1.6em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.watch-viz__narration--visible {
+  opacity: 1;
+}
+
+.watch-viz__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--bg-hover);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.watch-viz__btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.watch-viz__btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.05);
+}
+
+.watch-viz__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.watch-viz__btn--next:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: watchBtnPulse 2s ease-in-out infinite;
+}
+
+@keyframes watchBtnPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.3); }
+  50% { box-shadow: 0 0 8px 2px rgba(34, 211, 238, 0.15); }
+}
+
+.watch-viz__step-info {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  min-width: 60px;
+  text-align: center;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  .watch-viz__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- fullCode 전체 코드 뷰 (watch 타입) --- */
+.watch-fullcode {
+  margin-top: var(--space-md);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.watch-fullcode--complete {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.1);
+}
+
+.watch-fullcode__badge {
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px var(--space-md);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.watch-fullcode__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px var(--space-md);
+  border-bottom: 1px solid var(--bg-hover);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.watch-fullcode__filename {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.watch-fullcode__lines {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.watch-fullcode__body {
+  display: flex;
+  overflow-x: auto;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.watch-fullcode__numbers {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: var(--space-sm) var(--space-sm);
+  text-align: right;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.1);
+  user-select: none;
+  border-right: 1px solid var(--bg-hover);
+  margin: 0;
+}
+
+.watch-fullcode__code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--text-primary);
+  margin: 0;
+  flex: 1;
+  white-space: pre;
+}
+
+.watch-fullcode__kw {
+  color: #c792ea;
+  font-weight: 600;
+}
+
+.watch-fullcode__comment {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.watch-fullcode__str {
+  color: #c3e88d;
+}
+
+.watch-fullcode__num {
+  color: #f78c6c;
+}
+
+@media (max-width: 600px) {
+  .watch-fullcode__body {
+    max-height: 360px;
+  }
+  .watch-fullcode__code,
+  .watch-fullcode__numbers {
+    font-size: 0.7rem;
+  }
+}
+
+/* --- 하단 컨트롤 (이전/다음) --- */
+.lesson-view__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+}
+
+.lesson-view__btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-xl);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.lesson-view__btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.lesson-view__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.lesson-view__btn--next {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.35);
+  color: var(--accent);
+}
+
+.lesson-view__btn--next:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: var(--accent);
+}
+
+.lesson-view__btn--glow {
+  position: relative;
+}
+
+.lesson-view__btn--glow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--accent-glow);
+  opacity: 0;
+  filter: blur(8px);
+  animation: btn-glow 1s ease infinite;
+  will-change: opacity;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes btn-glow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shake-btn {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.lesson-view__btn--shake {
+  animation: shake-btn 0.4s ease;
+}
+
+/* ============================================
+   Practice Exercises — 인터랙티브 연습
+   ============================================ */
+
+.lesson-practice {
+  margin-top: var(--space-md);
+}
+
+.lesson-practice__prompt {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--success);
+}
+
+.lesson-practice__hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(34, 211, 238, 0.05);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+.lesson-practice__success {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--success);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  animation: feedback-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.lesson-practice__success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--bg-primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* --- Classify Exercise (분류 연습) --- */
+.classify-categories {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.classify-category {
+  flex: 1;
+  padding: var(--space-md);
+  background: var(--bg-surface);
+  border: 2px dashed var(--bg-hover);
+  border-radius: var(--radius-md);
+  min-height: 80px;
+  transition: border-color var(--transition-fast);
+}
+
+.classify-category:hover {
+  border-color: var(--accent);
+}
+
+.classify-category__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.classify-category__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.classify-category__badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  animation: feedback-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.classify-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.classify-item {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.classify-item:hover:not([data-solved]) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.classify-item--selected {
+  background: rgba(34, 211, 238, 0.15) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.classify-item--correct {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: var(--success);
+  color: var(--success);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.classify-item--wrong {
+  animation: shake-btn 0.4s ease;
+  border-color: var(--error) !important;
+  background: rgba(248, 113, 113, 0.1) !important;
+}
+
+/* --- Match Exercise (매칭 연습) --- */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.match-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.match-item {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.match-item:hover:not([data-matched]) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.match-item--left {
+  border-left: 3px solid var(--accent);
+}
+
+.match-item--right {
+  border-right: 3px solid var(--warning);
+}
+
+.match-item--selected {
+  background: rgba(34, 211, 238, 0.15) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.match-item--matched {
+  background: rgba(74, 222, 128, 0.1) !important;
+  border-color: var(--success) !important;
+  color: var(--success);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.match-item--wrong {
+  animation: shake-btn 0.4s ease;
+  border-color: var(--error) !important;
+  background: rgba(248, 113, 113, 0.1) !important;
+}
+
+/* Matching Quiz (코드↔뜻 객관식) */
+.matching-quiz__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.matching-quiz__progress-text {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.matching-quiz__progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-hover);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.matching-quiz__progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.matching-quiz__card {
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.matching-quiz__type-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: rgba(34, 211, 238, 0.1);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+.matching-quiz__question {
+  text-align: center;
+  margin: var(--space-sm) 0;
+}
+
+.matching-quiz__code {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-lg);
+  color: var(--accent);
+  background: var(--code-bg);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+}
+
+.matching-quiz__code--multi {
+  text-align: left;
+  font-size: var(--font-size-base);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.matching-quiz__meaning {
+  font-size: var(--font-size-lg);
+  color: var(--warning);
+  font-style: italic;
+}
+
+.matching-quiz__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 400px;
+}
+
+.matching-quiz__choice {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.matching-quiz__choice:hover:not([data-disabled]) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.matching-quiz__choice code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.matching-quiz__choice--correct {
+  background: rgba(74, 222, 128, 0.15) !important;
+  border-color: var(--success) !important;
+  color: var(--success);
+}
+
+.matching-quiz__choice--wrong {
+  animation: shake-btn 0.4s ease;
+  border-color: var(--error) !important;
+  background: rgba(248, 113, 113, 0.1) !important;
+}
+
+.matching-quiz__feedback {
+  min-height: 1.5em;
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin-top: var(--space-sm);
+  transition: all var(--transition-fast);
+}
+
+.matching-quiz__feedback--correct {
+  color: var(--success);
+}
+
+.matching-quiz__feedback--wrong {
+  color: var(--error);
+}
+
+/* ============================================
+   Header (Updated for visualizer screen)
+   ============================================ */
+
+.header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.header__top > div {
+  text-align: center;
+}
+
+.header__back-btn {
+  font-size: 0.8rem;
+  padding: var(--space-xs) var(--space-md);
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+/* ============================================
+   Code Puzzle — 코드 블록 드래그 앤 드롭 퍼즐
+   ============================================ */
+
+.puzzle-container {
+  margin-top: var(--space-md);
+}
+
+.puzzle-instruction {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(34, 211, 238, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+/* --- 퍼즐 영역: 드롭 존 --- */
+.puzzle-drop-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 60px;
+  padding: var(--space-md);
+  background: var(--bg-surface);
+  border: 2px dashed var(--bg-hover);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-fast),
+              background var(--transition-fast);
+}
+
+.puzzle-drop-zone--over {
+  border-color: var(--accent);
+  background: rgba(34, 211, 238, 0.04);
+}
+
+/* --- 코드 블록 아이템 --- */
+.puzzle-block {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--code-bg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  cursor: grab;
+  user-select: none;
+  transition: transform var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              opacity var(--transition-fast);
+  position: relative;
+  touch-action: none;
+}
+
+.puzzle-block:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transform: translateX(2px);
+}
+
+.puzzle-block:active {
+  cursor: grabbing;
+}
+
+.puzzle-block__handle {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  opacity: 0.5;
+  line-height: 1;
+}
+
+.puzzle-block__code {
+  flex: 1;
+  white-space: pre;
+}
+
+/* 인덴트 표시 */
+.puzzle-block__indent {
+  display: inline-block;
+  width: 16px;
+  border-left: 2px solid rgba(34, 211, 238, 0.2);
+  margin-right: 4px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* 드래그 중인 블록 */
+.puzzle-block--dragging {
+  opacity: 0.4;
+  border-style: dashed;
+  transform: scale(0.98);
+}
+
+/* 드래그 고스트 (터치용 커스텀) */
+.puzzle-block--ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.9;
+  transform: rotate(1deg) scale(1.03);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4),
+              0 0 12px var(--accent-glow);
+  border-color: var(--accent);
+  background: var(--bg-secondary);
+}
+
+/* 드롭 자리 표시자 */
+.puzzle-placeholder {
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 2px 0;
+  opacity: 0;
+  transition: opacity var(--transition-fast),
+              height var(--transition-fast);
+}
+
+.puzzle-placeholder--visible {
+  opacity: 1;
+  height: 4px;
+}
+
+/* --- 함정 블록 --- */
+.puzzle-block--trap {
+  border-left: 3px solid var(--error);
+}
+
+.puzzle-block--trap-selected {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: var(--error);
+}
+
+/* --- 정답/오답 상태 --- */
+.puzzle-block--correct {
+  border-color: var(--success);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.puzzle-block--correct .puzzle-block__handle {
+  color: var(--success);
+  opacity: 1;
+}
+
+.puzzle-block--wrong {
+  border-color: var(--error);
+  background: rgba(248, 113, 113, 0.08);
+  animation: editor-shake 0.4s ease;
+}
+
+/* --- 제출 버튼 --- */
+.puzzle-submit-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.puzzle-submit-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-xl);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--accent);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.puzzle-submit-btn:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 12px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.puzzle-submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.puzzle-hint-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.puzzle-hint-btn:hover {
+  color: var(--warning);
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+/* --- 피드백 --- */
+.puzzle-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  animation: feedback-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.puzzle-feedback--hidden {
+  display: none;
+}
+
+.puzzle-feedback--error {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--error);
+}
+
+.puzzle-feedback--success {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--success);
+}
+
+.puzzle-feedback--trap {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--warning);
+}
+
+.puzzle-feedback__icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* --- 성공 애니메이션 --- */
+@keyframes puzzle-success-cascade {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.puzzle-block--success-anim {
+  animation: puzzle-success-cascade 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  .puzzle-block {
+    font-size: 0.8rem;
+    padding: var(--space-sm);
+  }
+
+  .puzzle-drop-zone {
+    padding: var(--space-sm);
+  }
+
+  .puzzle-submit-area {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ============================================
+   Bug Hunter — 코드에서 버그 찾기 연습
+   ============================================ */
+
+.bughunter-container {
+  margin-top: var(--space-md);
+}
+
+/* --- 난이도 배지 --- */
+.bughunter-difficulty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.bughunter-difficulty__icon {
+  font-size: 1.1rem;
+}
+
+.bughunter-difficulty__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.bughunter-difficulty__label--easy {
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.bughunter-difficulty__label--medium {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--warning);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.bughunter-difficulty__label--hard {
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--error);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.bughunter-difficulty__count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.bughunter-difficulty__count strong {
+  color: var(--accent);
+}
+
+/* --- 안내 텍스트 --- */
+.bughunter-instruction {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(34, 211, 238, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+/* --- 코드 영역 (편집 가능 에디터) --- */
+.bughunter-code {
+  background: var(--code-bg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bughunter-code--solved {
+  border-color: var(--success);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.15);
+}
+
+.bughunter-code__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.bughunter-code__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.bughunter-code__dot--red { background: #f87171; }
+.bughunter-code__dot--yellow { background: #fbbf24; }
+.bughunter-code__dot--green { background: #4ade80; }
+
+.bughunter-code__dot-label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-left: var(--space-sm);
+}
+
+.bughunter-code__body {
+  padding: var(--space-md) 0;
+}
+
+.bughunter-code__line {
+  display: flex;
+  padding: 2px var(--space-md) 2px 0;
+  position: relative;
+  transition: background 0.2s ease, border-left-color 0.2s ease;
+}
+
+.bughunter-code__line-number {
+  display: inline-block;
+  width: 3em;
+  min-width: 3em;
+  text-align: right;
+  padding-right: var(--space-md);
+  color: var(--text-muted);
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.bughunter-code__line-content {
+  flex: 1;
+  white-space: pre;
+  outline: none;
+  caret-color: var(--accent);
+  border-radius: 2px;
+  padding: 0 2px;
+  transition: background 0.15s ease;
+}
+
+.bughunter-code__line-content[contenteditable="true"]:focus {
+  background: rgba(34, 211, 238, 0.06);
+}
+
+.bughunter-code__line-content[contenteditable="true"]:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bughunter-code__line-content[contenteditable="false"] {
+  cursor: default;
+}
+
+/* --- 힌트 버튼 --- */
+.bughunter-hint-area {
+  margin-top: var(--space-sm);
+}
+
+.bughunter-hint-area--hidden {
+  display: none;
+}
+
+.bughunter-hint-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.bughunter-hint-btn:hover {
+  color: var(--warning);
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+/* --- 피드백 --- */
+.bughunter-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  animation: feedback-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.bughunter-feedback--hidden {
+  display: none;
+}
+
+.bughunter-feedback--success {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--success);
+}
+
+.bughunter-feedback--error {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--error);
+}
+
+.bughunter-feedback--complete {
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.bughunter-feedback--hint {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--warning);
+}
+
+.bughunter-feedback__icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* --- 실행 버튼 --- */
+.bughunter-run-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.bughunter-run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--success);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.bughunter-run-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(74, 222, 128, 0.08), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.bughunter-run-btn:hover:not(:disabled) {
+  background: rgba(74, 222, 128, 0.18);
+  border-color: var(--success);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.15);
+}
+
+.bughunter-run-btn:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.bughunter-run-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.bughunter-run-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bughunter-run-btn__icon {
+  font-size: 0.9rem;
+  transition: transform var(--transition-fast);
+}
+
+.bughunter-run-btn:hover:not(:disabled) .bughunter-run-btn__icon {
+  transform: scale(1.15);
+}
+
+/* 실행 중 상태 */
+.bughunter-run-btn--running {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: var(--warning);
+  pointer-events: none;
+}
+
+.bughunter-run-btn--running .bughunter-run-btn__icon {
+  animation: bughunter-spin 0.8s linear infinite;
+}
+
+@keyframes bughunter-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 실행 상태 텍스트 */
+.bughunter-run-status {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* --- 결과 패널 (에러/성공) --- */
+.bughunter-result {
+  margin-top: var(--space-md);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  animation: bughunter-result-enter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes bughunter-result-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 결과 패널 — 숨김 상태 */
+.bughunter-result--hidden {
+  display: none;
+}
+
+/* 결과 패널 헤더 */
+.bughunter-result__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- 에러 상태 --- */
+.bughunter-result--error {
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  background: rgba(248, 113, 113, 0.04);
+}
+
+.bughunter-result--error .bughunter-result__header {
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--error);
+  border-bottom: 1px solid rgba(248, 113, 113, 0.15);
+}
+
+.bughunter-result__body {
+  padding: var(--space-md);
+}
+
+/* Traceback 영역 (파이썬 스타일) */
+.bughunter-result__traceback {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--error);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(248, 113, 113, 0.06);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(248, 113, 113, 0.15);
+  margin-bottom: var(--space-md);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* 한글 번역 + 세계관 설명 (큰 폰트, 메인) */
+.bughunter-result__translated {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--text-primary);
+  padding: var(--space-sm) 0;
+}
+
+.bughunter-result__translated strong {
+  color: var(--error);
+  font-weight: 700;
+}
+
+/* 세계관 메시지 (유머 톤) */
+.bughunter-result__flavor {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-style: italic;
+}
+
+/* --- 성공 상태 --- */
+.bughunter-result--success {
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.04);
+}
+
+.bughunter-result--success .bughunter-result__header {
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--success);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.15);
+}
+
+.bughunter-result--success .bughunter-result__translated {
+  color: var(--success);
+}
+
+/* 성공 시 출력 결과 */
+.bughunter-result__output {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  color: var(--text-primary);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--code-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bg-hover);
+  margin-top: var(--space-sm);
+  white-space: pre-wrap;
+}
+
+.bughunter-result__output::before {
+  content: '>>> ';
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* --- 에러 줄 하이라이트 --- */
+.bughunter-code__line--error {
+  background: rgba(248, 113, 113, 0.06);
+  border-left: 3px solid var(--error);
+  margin-left: -1px;
+}
+
+.bughunter-code__line--error .bughunter-code__line-number {
+  color: var(--error);
+}
+
+/* 수정 후 에러 해제 — 페이드 아웃 */
+.bughunter-code__line--error-clearing {
+  transition: background 0.4s ease, border-color 0.4s ease;
+  background: transparent;
+  border-left-color: transparent;
+}
+
+/* --- 객관식 수정 후 줄 하이라이트 --- */
+.bughunter-code__line--fixed {
+  background: rgba(74, 222, 128, 0.08);
+  border-left: 3px solid var(--success);
+  margin-left: -1px;
+  transition: background 0.4s ease;
+}
+.bughunter-code__line--fixed .bughunter-code__line-content {
+  color: var(--success);
+}
+.bughunter-code__line--added {
+  background: rgba(74, 222, 128, 0.06);
+  animation: fadeInLine 0.3s ease;
+}
+@keyframes fadeInLine {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 객관식 선택지 패널 --- */
+.bughunter-options {
+  padding: 12px 16px 12px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeInOptions 0.3s ease;
+}
+@keyframes fadeInOptions {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.bughunter-options__label {
+  font-size: var(--font-size-sm);
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+.bughunter-options__btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  white-space: pre-wrap;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.bughunter-options__btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+.bughunter-options__btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.bughunter-options__btn--correct {
+  background: rgba(74, 222, 128, 0.1) !important;
+  border-color: var(--success) !important;
+  color: var(--success) !important;
+}
+.bughunter-options__btn--wrong {
+  background: rgba(248, 113, 113, 0.08) !important;
+  border-color: var(--error) !important;
+  color: var(--error) !important;
+  text-decoration: line-through;
+}
+
+/* 선택지 인라인 피드백 */
+.bughunter-options__feedback {
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  animation: feedback-slide-in 0.3s ease forwards;
+}
+
+.bughunter-options__feedback--error {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--error);
+}
+
+.bughunter-options__feedback--success {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--success);
+}
+
+/* --- 실행 중 → 결과 전환 애니메이션 --- */
+
+/* 실행 중 로딩 바 */
+.bughunter-result--loading {
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  background: var(--bg-surface);
+}
+
+.bughunter-result--loading .bughunter-result__header {
+  background: rgba(251, 191, 36, 0.08);
+  color: var(--warning);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+}
+
+.bughunter-result__loader {
+  height: 2px;
+  background: var(--bg-hover);
+  border-radius: 1px;
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+
+.bughunter-result__loader-bar {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, var(--warning), var(--accent));
+  border-radius: 1px;
+  animation: bughunter-loader-slide 1s ease-in-out infinite;
+}
+
+@keyframes bughunter-loader-slide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(200%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* 결과 교체 시 페이드 전환 */
+.bughunter-result__body--fade-in {
+  animation: bughunter-body-fade 0.3s ease forwards;
+}
+
+@keyframes bughunter-body-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 모바일 대응 --- */
+@media (max-width: 600px) {
+  .bughunter-code {
+    font-size: 0.8rem;
+  }
+
+  .bughunter-run-area {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bughunter-run-btn {
+    justify-content: center;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .bughunter-run-status {
+    text-align: center;
+  }
+
+  .bughunter-result__body {
+    padding: var(--space-sm);
+  }
+
+  .bughunter-result__traceback {
+    font-size: 0.65rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .bughunter-result__translated {
+    font-size: var(--font-size-sm);
+  }
+
+  .bughunter-result__output {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .bughunter-run-btn {
+    font-size: 0.8rem;
+    padding: 6px var(--space-md);
+  }
+
+  .bughunter-result__header {
+    font-size: 0.65rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .bughunter-result__traceback {
+    font-size: 0.6rem;
+  }
+
+  .bughunter-result__translated {
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================================
+   Complete Step & Celebration
+   ============================================================ */
+
+.lesson-step--complete .lesson-step__content {
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.lesson-step--celebration {
+  position: relative;
+}
+
+.lesson-step--celebration::before {
+  content: '🎉';
+  display: block;
+  font-size: 3rem;
+  text-align: center;
+  padding-top: var(--space-lg);
+  pointer-events: none;
+  animation: celebration-bounce 1s ease-out;
+}
+
+@keyframes celebration-bounce {
+  0% {
+    transform: translateY(-30px) scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(5px) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 레슨 완료 카드 글로우 효과 */
+.lesson-step--celebration .lesson-step__header {
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.12), rgba(34, 211, 238, 0.12));
+  border-bottom-color: rgba(74, 222, 128, 0.3);
+}
+
+.lesson-step--celebration .lesson-step__label {
+  color: var(--success);
+}
+
+/* 완료 카드 글로우 펄스 */
+.lesson-step--celebration {
+  border-color: rgba(74, 222, 128, 0.4);
+  position: relative;
+}
+
+.lesson-step--celebration::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(34, 211, 238, 0.06));
+  filter: blur(12px);
+  animation: lesson-complete-glow 2s ease-in-out infinite;
+  will-change: opacity;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes lesson-complete-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ============================================================
+   Bridge Step — 다음 레슨 예고
+   ============================================================ */
+
+.lesson-step__bridge {
+  text-align: center;
+  padding: var(--space-lg) 0;
+}
+
+.lesson-step__bridge .lesson-step__content {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+}
+
+.lesson-step__bridge .lesson-step__details {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+.lesson-step__callout--bridge {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: rgba(99, 102, 241, 0.25);
+  border-left-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.lesson-step__next-hint {
+  margin-top: var(--space-lg);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+/* ============================================
+   Codex — 코드 도감 화면
+   ============================================ */
+
+#codex-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+/* --- 도감 헤더 --- */
+.codex__header {
+  text-align: center;
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--bg-hover);
+  margin-bottom: var(--space-lg);
+}
+
+.codex__top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.codex__back-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.codex__back-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.codex__counter {
+  font-size: var(--font-size-sm);
+  color: var(--accent);
+  font-weight: 700;
+  background: rgba(34, 211, 238, 0.1);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.codex__title {
+  font-size: var(--font-size-xl);
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.codex__subtitle {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-xs);
+}
+
+/* --- 도감 수집률 바 --- */
+.codex__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 400px;
+  margin: var(--space-md) auto 0;
+}
+
+.codex__progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-hover);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.codex__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #c084fc, var(--success));
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
+}
+
+.codex__progress-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* --- 레슨 맵 (진행률 도트) --- */
+.codex__lesson-map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.codex__lesson-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--bg-hover);
+  background: var(--bg-surface);
+  min-width: 48px;
+  transition: all var(--transition-fast);
+}
+
+.codex__lesson-dot--completed {
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.codex__lesson-dot--in-progress {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.codex__lesson-dot--locked {
+  opacity: 0.35;
+}
+
+.codex__lesson-dot-num {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.codex__lesson-dot--completed .codex__lesson-dot-num {
+  color: var(--success);
+}
+
+.codex__lesson-dot--in-progress .codex__lesson-dot-num {
+  color: var(--warning);
+}
+
+.codex__lesson-dot-icon {
+  font-size: 1rem;
+}
+
+/* --- 카테고리 필터 --- */
+.codex__filters {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.codex__filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.codex__filter-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.codex__filter-btn--active {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.4);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- 카드 그리드 --- */
+.codex__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.codex__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-2xl);
+  font-style: italic;
+}
+
+/* --- 도감 카드 --- */
+.codex-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  transition: all var(--transition-fast);
+  animation: codex-card-appear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes codex-card-appear {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 해금된 카드 */
+.codex-card--unlocked {
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-hover);
+}
+
+.codex-card--unlocked:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(34, 211, 238, 0.1);
+}
+
+/* 잠긴 카드 */
+.codex-card--locked {
+  background: var(--bg-surface);
+  border: 1px dashed var(--bg-hover);
+  opacity: 0.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  text-align: center;
+}
+
+.codex-card--locked:hover {
+  opacity: 0.6;
+}
+
+/* 카드 내부 */
+.codex-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.codex-card__category {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.codex-card__lesson {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.codex-card__keyword {
+  padding: var(--space-sm) var(--space-md) var(--space-xs);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.codex-card__english {
+  padding: 0 var(--space-md) var(--space-sm);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.codex-card__meaning {
+  padding: 0 var(--space-md) var(--space-sm);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.codex-card__example {
+  padding: var(--space-xs) var(--space-md) var(--space-sm);
+  margin: 0 var(--space-sm) var(--space-sm);
+  background: var(--code-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bg-hover);
+}
+
+.codex-card__example code {
+  font-size: 0.75rem;
+  color: var(--success);
+}
+
+/* 잠긴 카드 내부 */
+.codex-card__locked-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.codex-card__locked-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* --- 해금 알림 오버레이 --- */
+.codex-unlock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 23, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  /* iOS safe area — 노치/다이나믹 아일랜드 대응 */
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.codex-unlock-overlay--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.codex-unlock-overlay__content {
+  text-align: center;
+  padding: var(--space-2xl);
+  background: var(--bg-secondary);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: var(--radius-lg);
+  max-width: 400px;
+  width: 90%;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.15);
+}
+
+.codex-unlock-overlay--visible .codex-unlock-overlay__content {
+  transform: translateY(0) scale(1);
+}
+
+.codex-unlock-overlay__icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+  animation: overlay-icon-pop 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.codex-unlock-overlay__title {
+  font-size: var(--font-size-lg);
+  color: var(--accent);
+  margin-bottom: var(--space-xs);
+  letter-spacing: 1px;
+}
+
+.codex-unlock-overlay__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+.codex-unlock-overlay__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.codex-unlock-overlay__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+  border-radius: var(--radius-md);
+  animation: codex-card-appear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.codex-unlock-overlay__item:nth-child(1) { animation-delay: 0.1s; }
+.codex-unlock-overlay__item:nth-child(2) { animation-delay: 0.15s; }
+.codex-unlock-overlay__item:nth-child(3) { animation-delay: 0.2s; }
+.codex-unlock-overlay__item:nth-child(4) { animation-delay: 0.25s; }
+.codex-unlock-overlay__item:nth-child(5) { animation-delay: 0.3s; }
+
+.codex-unlock-overlay__item-icon {
+  font-size: 0.9rem;
+}
+
+.codex-unlock-overlay__item-keyword {
+  font-size: var(--font-size-sm);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.codex-unlock-overlay__btn {
+  padding: var(--space-sm) var(--space-xl);
+}
+
+/* --- 레슨 목록 도감 버튼 --- */
+.lesson-list__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.lesson-list__codex-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(192, 132, 252, 0.1);
+  color: #c084fc;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.lesson-list__codex-btn:hover {
+  background: rgba(192, 132, 252, 0.2);
+  border-color: #c084fc;
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.15);
+}
+
+.lesson-list__codex-count {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.lesson-list__sound-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.lesson-list__sound-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .codex__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .codex__lesson-map {
+    gap: var(--space-xs);
+  }
+
+  .codex__lesson-dot {
+    min-width: 36px;
+    padding: 2px;
+  }
+
+  .codex__lesson-dot-icon {
+    font-size: 0.8rem;
+  }
+
+  .codex-card__keyword {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ============================================
+   Comprehensive Responsive — 전체 반응형
+   ============================================ */
+
+/* --- 태블릿 (768px 이하) --- */
+@media (max-width: 768px) {
+  #app {
+    padding: var(--space-md);
+  }
+
+  .lesson-list__header {
+    padding: var(--space-lg) 0 var(--space-md);
+  }
+
+  .lesson-list__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .lesson-list__hero-icon {
+    font-size: 2rem;
+  }
+
+  .lesson-list__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lesson-list__grid {
+    padding: 0 var(--space-xs);
+  }
+
+  .lesson-card {
+    padding: var(--space-sm) var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .lesson-card__icon {
+    font-size: 1.2rem;
+  }
+
+  .lesson-card__title {
+    font-size: 0.8rem;
+  }
+
+  .lesson-card__subtitle {
+    font-size: 0.65rem;
+  }
+
+  .lesson-card__journey-hint {
+    font-size: 0.65rem;
+  }
+
+  #lesson-view-container {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .lesson-view__nav {
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .lesson-step__body {
+    padding: var(--space-md);
+  }
+
+  .lesson-step__content {
+    font-size: var(--font-size-sm);
+  }
+
+  .step-indicator {
+    margin-bottom: var(--space-md);
+  }
+
+  .step-indicator__line {
+    width: 20px;
+  }
+
+  .lesson-view__controls {
+    gap: var(--space-sm);
+  }
+
+  .lesson-view__btn {
+    padding: var(--space-sm) var(--space-md);
+    font-size: 0.8rem;
+  }
+
+  /* Classify & Match */
+  .classify-categories {
+    flex-direction: column;
+  }
+
+  .match-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .matching-quiz__card {
+    padding: var(--space-md);
+    min-height: 160px;
+  }
+
+  .matching-quiz__choices {
+    max-width: 100%;
+  }
+
+  /* Watch cards */
+  .watch-card {
+    padding: var(--space-sm);
+  }
+
+  /* Header modes */
+  .header__modes {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* --- 모바일 (480px 이하) --- */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  #app {
+    padding: var(--space-sm);
+  }
+
+  .lesson-list__title {
+    font-size: var(--font-size-lg);
+    letter-spacing: 1px;
+  }
+
+  .lesson-list__subtitle {
+    font-size: 0.75rem;
+  }
+
+  .lesson-list__hero-icon {
+    font-size: 1.8rem;
+  }
+
+  .lesson-list__journey-msg {
+    font-size: 0.7rem;
+  }
+
+  .lesson-list__progress {
+    max-width: 100%;
+  }
+
+  .lesson-card__number {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+
+  .lesson-card__icon {
+    font-size: 1rem;
+  }
+
+  .lesson-view__back {
+    font-size: 0.75rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .lesson-view__lesson-title {
+    font-size: 0.75rem;
+  }
+
+  .step-indicator__dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .step-indicator__line {
+    width: 14px;
+  }
+
+  .lesson-step__header {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .lesson-step__label {
+    font-size: 0.75rem;
+  }
+
+  .lesson-step__body {
+    padding: var(--space-sm);
+  }
+
+  .lesson-step__details {
+    font-size: 0.8rem;
+    padding: var(--space-sm);
+  }
+
+  .lesson-step__code-block {
+    font-size: 0.75rem;
+    padding: var(--space-sm);
+  }
+
+  .lesson-step__callout {
+    font-size: 0.8rem;
+    padding: var(--space-sm);
+  }
+
+  /* Codex */
+  .codex__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .codex__filters {
+    gap: 4px;
+  }
+
+  .codex__filter-btn {
+    font-size: 0.65rem;
+    padding: 3px 6px;
+  }
+
+  /* Visualizer */
+  .header__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .header__subtitle {
+    font-size: 0.7rem;
+  }
+
+  .header__top {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .header__back-btn {
+    align-self: flex-start;
+  }
+
+  .execution-controls {
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .exec-btn {
+    font-size: 0.75rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .keyboard-hints {
+    display: none; /* 모바일에서 키보드 힌트 숨기기 */
+  }
+
+  /* Egg Carton & Loop Stack */
+  .egg-cell__label {
+    min-width: 50px;
+    font-size: 0.65rem;
+  }
+
+  .egg-cell__value {
+    font-size: 0.8rem;
+  }
+
+  .egg-cell__type-badge {
+    font-size: 0.55rem;
+  }
+
+  .loop-frame__var-name,
+  .loop-frame__var-value {
+    font-size: 0.8rem;
+  }
+
+  .loop-item {
+    font-size: 0.6rem;
+    padding: 1px 4px;
+  }
+
+  /* Editor */
+  .editor-exercise__prompt {
+    font-size: 0.8rem;
+    padding: var(--space-sm);
+  }
+
+  .editor-submit-area {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Complete overlay */
+  .complete-overlay__content {
+    padding: var(--space-lg);
+    margin: var(--space-md);
+  }
+
+  .complete-overlay__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+  }
+
+  .complete-overlay__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .complete-overlay__message {
+    font-size: 0.8rem;
+  }
+}
+
+/* --- 아주 작은 화면 (360px 이하) --- */
+@media (max-width: 360px) {
+  html {
+    font-size: 13px;
+  }
+
+  .lesson-card {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .lesson-card__icon {
+    display: none;
+  }
+
+  .step-indicator__line {
+    width: 10px;
+  }
+
+  .lesson-list__actions {
+    gap: var(--space-xs);
+  }
+
+  .lesson-list__codex-btn,
+  .lesson-list__sound-btn {
+    font-size: 0.75rem;
+    padding: var(--space-xs) var(--space-md);
+  }
+}
+
+/* ============================================
+   Micro-interactions & Polish
+   ============================================ */
+
+/* 레슨 카드 stagger 등장 */
+.lesson-card {
+  opacity: 0;
+  animation: lesson-card-enter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes lesson-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lesson-card:nth-child(1) { animation-delay: 0.05s; }
+.lesson-card:nth-child(2) { animation-delay: 0.1s; }
+.lesson-card:nth-child(3) { animation-delay: 0.15s; }
+.lesson-card:nth-child(4) { animation-delay: 0.2s; }
+.lesson-card:nth-child(5) { animation-delay: 0.25s; }
+.lesson-card:nth-child(6) { animation-delay: 0.3s; }
+.lesson-card:nth-child(7) { animation-delay: 0.35s; }
+.lesson-card:nth-child(8) { animation-delay: 0.4s; }
+.lesson-card:nth-child(9) { animation-delay: 0.45s; }
+.lesson-card:nth-child(10) { animation-delay: 0.5s; }
+
+/* 버튼 전체 active 상태 통일 */
+.exec-btn:active:not(:disabled),
+.lesson-view__btn:active:not(:disabled),
+.editor-submit-btn:active:not(:disabled),
+.puzzle-submit-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  transition-duration: 50ms;
+}
+
+/* 코드 패널 라인 호버 (시각화 모드) */
+.code-panel__line:hover:not(.code-panel__line--active) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* 달걀판 빈 상태 애니메이션 */
+.egg-carton__empty {
+  animation: empty-state-float 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes empty-state-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* 루프 스택 빈 상태도 */
+.loop-stack__empty {
+  animation: empty-state-float 3s ease-in-out infinite;
+  animation-delay: 1s;
+  will-change: transform;
+}
+
+/* 스크롤바 트랜지션 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 포커스 링 일관성 */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+/* 진행률 바 애니메이션 가속 */
+.lesson-list__progress-fill,
+.codex__progress-fill {
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 완료 오버레이 배경 블러 강화 */
+.complete-overlay--visible {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.codex-unlock-overlay--visible {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* 레슨 스텝 전환 시 이전 콘텐츠 부드럽게 */
+.lesson-step {
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 텍스트 선택 색상 통일 */
+.code-panel ::selection,
+.code-editor ::selection,
+.bughunter-code ::selection {
+  background: rgba(34, 211, 238, 0.4);
+  color: var(--text-primary);
+}
+
+/* --- touch 디바이스 hover 비활성화 --- */
+@media (hover: none) {
+  .lesson-card:hover:not(.lesson-card--locked) {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .prediction-choice:hover:not(.prediction-choice--disabled) {
+    transform: none;
+  }
+
+  .puzzle-block:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .codex-card--unlocked:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* --- active 상태 (터치 피드백) --- */
+@media (hover: none) {
+  .lesson-card:active:not(.lesson-card--locked) {
+    transform: scale(0.98);
+    background: var(--bg-surface);
+  }
+
+  .exec-btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .lesson-view__btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .prediction-choice:active:not(.prediction-choice--disabled) {
+    transform: scale(0.98);
+    background: var(--bg-hover);
+  }
+}
+
+/* --- 가로 모드 / 짧은 높이 --- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lesson-list__header {
+    padding: var(--space-sm) 0;
+  }
+
+  .lesson-list__progress {
+    margin-top: var(--space-sm);
+  }
+
+  .step-indicator {
+    margin-bottom: var(--space-sm);
+  }
+}
+
+/* --- 모션 축소 (접근성) --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* 떠다니는 무한 애니메이션 완전 제거 */
+  .egg-carton__empty,
+  .loop-stack__empty {
+    animation: none;
+  }
+
+  /* 레슨 스텝 전환도 즉시 */
+  .lesson-step {
+    transition: none;
+  }
+
+  /* 프로그레스 바 즉시 채우기 */
+  .lesson-list__progress-fill,
+  .codex__progress-fill {
+    transition: none;
+  }
+}
+
+/* ============================================
+   Code Applying — 코드 수정형 연습
+   기존 코드에서 특정 부분만 수정하는 연습
+   ============================================ */
+
+.applying-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.applying-instruction {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(34, 211, 238, 0.06);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* --- 코드 영역 --- */
+.applying-code {
+  background: var(--code-bg);
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.applying-code:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.applying-code--solved {
+  border-color: var(--success);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.15);
+}
+
+.applying-code__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--bg-hover);
+}
+
+.applying-code__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.applying-code__dot--red { background: #f87171; }
+.applying-code__dot--yellow { background: #fbbf24; }
+.applying-code__dot--green { background: #4ade80; }
+
+.applying-code__dot-label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-left: var(--space-sm);
+}
+
+.applying-code__body {
+  padding: var(--space-md) 0;
+}
+
+/* --- 코드 줄 --- */
+.applying-line {
+  display: flex;
+  align-items: stretch;
+  padding: 2px var(--space-md) 2px 0;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.applying-line__number {
+  display: inline-block;
+  width: 3em;
+  min-width: 3em;
+  text-align: right;
+  padding-right: var(--space-md);
+  color: var(--text-muted);
+  user-select: none;
+  flex-shrink: 0;
+  line-height: 1.7;
+}
+
+.applying-line__content {
+  flex: 1;
+  white-space: pre;
+  min-height: 1.7em;
+}
+
+/* --- 읽기 전용 줄 (약간 어둡게) --- */
+.applying-line--readonly {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.applying-line--readonly .applying-line__content {
+  user-select: none;
+}
+
+/* --- 수정 가능 줄 (하이라이트) --- */
+.applying-line--editable {
+  background: rgba(34, 211, 238, 0.06);
+  border-left: 3px solid var(--accent);
+}
+
+.applying-line--editable .applying-line__number {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.applying-line--editable:hover {
+  background: rgba(34, 211, 238, 0.1);
+}
+
+/* --- 수정 가능 줄의 입력 필드 --- */
+.applying-line__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  caret-color: var(--accent);
+  padding: 0;
+}
+
+.applying-line__input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.4;
+  font-style: italic;
+}
+
+.applying-line__input:focus {
+  background: rgba(34, 211, 238, 0.04);
+}
+
+/* --- 수정 줄 상태 표시 --- */
+.applying-line--correct {
+  background: rgba(74, 222, 128, 0.1);
+  border-left-color: var(--success);
+}
+
+.applying-line--correct .applying-line__number {
+  color: var(--success);
+}
+
+.applying-line--correct .applying-line__input {
+  color: var(--success);
+}
+
+.applying-line--wrong {
+  background: rgba(248, 113, 113, 0.1);
+  border-left-color: var(--error);
+  animation: applying-shake 0.4s ease;
+}
+
+.applying-line--wrong .applying-line__number {
+  color: var(--error);
+}
+
+@keyframes applying-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+/* --- 제출 영역 --- */
+.applying-submit-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+.applying-submit-btn {
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.applying-submit-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 211, 238, 0.25);
+}
+
+.applying-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.applying-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.applying-submit-btn--shake {
+  animation: applying-shake 0.4s ease;
+}
+
+.applying-attempts {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* --- 힌트 --- */
+.applying-hint-area {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.applying-hint-btn {
+  background: none;
+  border: 1px solid var(--bg-hover);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.applying-hint-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* --- 피드백 --- */
+.applying-feedback {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  animation: feedback-slide-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.applying-feedback--hidden {
+  display: none;
+}
+
+.applying-feedback--success {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--success);
+}
+
+.applying-feedback--error {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--error);
+}
+
+.applying-feedback--complete {
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.applying-feedback--hint {
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--accent);
+}
+
+.applying-feedback__icon {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* --- 객관식 모드 (choices) --- */
+.applying-line--target {
+  background: rgba(34, 211, 238, 0.08);
+  border-left: 3px solid var(--accent);
+}
+
+.applying-line--target .applying-line__number {
+  color: var(--accent);
+}
+
+.applying-line--correct {
+  background: rgba(74, 222, 128, 0.08);
+  border-left: 3px solid var(--success);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.applying-line--correct .applying-line__content {
+  color: var(--success);
+}
+
+.applying-question {
+  padding: var(--space-md) 0 var(--space-sm);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.applying-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: var(--space-sm);
+}
+
+.applying-choice-btn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast),
+              background var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.applying-choice-btn:hover:not([data-disabled]) {
+  border-color: var(--accent);
+  background: rgba(34, 211, 238, 0.06);
+  transform: translateX(4px);
+}
+
+.applying-choice-btn--correct {
+  background: rgba(74, 222, 128, 0.1) !important;
+  border-color: var(--success) !important;
+  color: var(--success);
+}
+
+.applying-choice-btn--wrong {
+  background: rgba(248, 113, 113, 0.08) !important;
+  border-color: var(--error) !important;
+  color: var(--error);
+  animation: applying-shake 0.4s ease;
+}
+
+.applying-choice-btn--used {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+/* --- 모바일 대응 (360px) --- */
+@media (max-width: 480px) {
+  .applying-code {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .applying-line__number {
+    width: 2.2em;
+    min-width: 2.2em;
+    font-size: 0.7rem;
+  }
+
+  .applying-line__input {
+    font-size: 0.8rem;
+  }
+
+  .applying-instruction {
+    font-size: 0.8rem;
+  }
+
+  .applying-submit-btn {
+    padding: var(--space-sm) var(--space-md);
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================
+   Predict Exercise — 타입 예측 연습
+   ============================================ */
+
+.predict-cards + .lesson-practice__hint {
+  margin-top: var(--space-md);
+}
+
+/* 코드 블록 하단 간격 */
+.lesson-practice .bughunter-code {
+  margin-bottom: var(--space-md);
+}
+
+/* 진행률 */
+.predict-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.predict-progress__bar {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-hover);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.predict-progress__fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.predict-progress__text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 카드 리스트 */
+.predict-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.predict-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  transition: border-color 0.3s, opacity 0.3s;
+}
+
+.predict-card--solved {
+  border-color: var(--success);
+  opacity: 0.7;
+}
+
+.predict-card__variable {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-sm);
+  color: var(--text-primary);
+}
+
+.predict-card__variable code {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.predict-card__options {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.predict-card__btn {
+  padding: var(--space-xs) var(--space-md);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.predict-card__btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.predict-card__btn--correct {
+  background: rgba(74, 222, 128, 0.15);
+  border-color: var(--success);
+  color: var(--success);
+  pointer-events: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.predict-card__btn--wrong {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: var(--error);
+  color: var(--error);
+  animation: shake 0.4s ease;
+}
+
+/* Predict Quiz — 객관식 형태 */
+.predict-quiz {
+  margin-bottom: var(--space-md);
+}
+
+.predict-quiz .bughunter-code {
+  margin-bottom: var(--space-md);
+}
+
+.predict-quiz__question {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+}
+
+.predict-quiz__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.predict-quiz__choices .predict-card__btn {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.predict-quiz__feedback {
+  min-height: 1.5em;
+  font-size: 0.85rem;
+  margin-top: var(--space-sm);
+  transition: all 0.3s;
+}
+
+.predict-quiz__feedback--correct {
+  color: var(--success);
+}
+
+.predict-quiz__feedback--wrong {
+  color: var(--error);
+}
+
+/* ============================================
+   Trace Exercise — 실행 추적 퀴즈
+   ============================================ */
+
+.trace-card {
+  margin-bottom: var(--space-md);
+}
+
+.trace-card .bughunter-code {
+  margin-bottom: var(--space-md);
+}
+
+.trace-card__description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.trace-steps {
+  margin-top: var(--space-md);
+}
+
+.trace-step__label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-glow);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-mono);
+}
+
+/* ============================================
+   Vocab List — 어휘 목록 (레슨 JSON details 내부)
+   ============================================ */
+.vocab-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.vocab-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent);
+  line-height: 1.6;
+}
+
+.vocab-en {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.vocab-ko {
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.vocab-ko::before {
+  content: "= ";
+  color: var(--text-muted);
+}
+
+.vocab-desc {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  flex-basis: 100%;
+}
+
+.vocab-desc::before {
+  content: "— ";
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Callout — 콜아웃 박스 (레슨 JSON 내부)
+   ============================================ */
+.callout {
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+  border-radius: var(--radius-md);
+  line-height: 1.7;
+  font-size: var(--font-size-sm);
+  background: var(--bg-surface);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-left: 3px solid var(--text-muted);
+  color: var(--text-secondary);
+}
+
+.callout strong {
+  color: var(--text-primary);
+}
+
+.callout code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--accent);
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.callout--info {
+  background: rgba(34, 211, 238, 0.06);
+  border-color: rgba(34, 211, 238, 0.2);
+  border-left-color: var(--accent);
+  color: var(--text-secondary);
+}
+
+.callout--info strong {
+  color: var(--accent);
+}
+
+/* ============================================
+   Op Chart — 연산자 차트 테이블 (레슨 7, 9)
+   ============================================ */
+.op-chart {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-md) 0;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+}
+
+.op-chart th {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.06);
+}
+
+.op-chart td {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.op-chart tr:hover td {
+  background: var(--bg-hover);
+}
+
+.op-chart td:first-child {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* ============================================
+   Completion Summary — RPG 완성 요약 (레슨 11)
+   ============================================ */
+.completion-summary {
+  padding: var(--space-lg);
+  margin: var(--space-md) 0;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+.completion-summary h3 {
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  margin: var(--space-lg) 0 var(--space-sm) 0;
+}
+
+.completion-summary h3:first-child {
+  margin-top: 0;
+}
+
+.completion-summary p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.completion-summary p strong {
+  color: var(--accent);
+}
+
+.completion-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.completion-summary li {
+  color: var(--text-secondary);
+  padding: var(--space-xs) var(--space-sm);
+  padding-left: var(--space-md);
+  position: relative;
+  line-height: 1.6;
+  font-size: var(--font-size-sm);
+}
+
+.completion-summary li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.completion-summary li strong {
+  color: var(--text-primary);
+}

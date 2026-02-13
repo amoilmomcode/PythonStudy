@@ -1,0 +1,108 @@
+/**
+ * 레슨 인덱스 — 전체 레슨 목록 메타데이터
+ * JSON을 따로 fetch하지 않고, 목록 렌더링에 필요한 최소 정보만 담는다.
+ */
+
+const LESSON_INDEX = [
+  {
+    id: 1,
+    title: 'Object — 세계는 사물로 이루어져 있다',
+    subtitle: '작은 세계를 만들려면, 먼저 현실 세계를 관찰해야 해',
+    icon: '🧊',
+    file: 'lesson1.json',
+    totalSteps: 7,
+    locked: false,
+  },
+  {
+    id: 2,
+    title: 'Data Type — 컴퓨터가 이해하는 단어의 종류',
+    subtitle: '네 작은 세계를 만들려면, 값의 종류를 구분해야 해',
+    icon: '🏷️',
+    file: 'lesson2.json',
+    totalSteps: 8,
+    locked: true,
+  },
+  {
+    id: 3,
+    title: 'Vocab — 파이썬 키워드는 영어 단어다',
+    subtitle: '새로운 언어가 아니라, 이미 아는 영어에 불과하다',
+    icon: '📖',
+    file: 'lesson3.json',
+    totalSteps: 8,
+    locked: true,
+  },
+  {
+    id: 4,
+    title: 'Attribute — 사물의 특징을 표현하라',
+    subtitle: '변수와 할당, 달걀판의 시작',
+    icon: '🥚',
+    file: 'lesson4.json',
+    totalSteps: 11,
+    locked: true,
+  },
+  {
+    id: 5,
+    title: 'Method — 사물의 행동을 정의하라',
+    subtitle: '함수, 파라미터, return',
+    icon: '⚙️',
+    file: 'lesson5.json',
+    totalSteps: 15,
+    locked: true,
+  },
+  {
+    id: 6,
+    title: '상자 안의 세계 — 블랙박스와 Scope',
+    subtitle: '함수는 상자다. 안에서 만든 건 밖에서 못 본다.',
+    icon: '📦',
+    file: 'lesson6.json',
+    totalSteps: 14,
+    locked: true,
+  },
+  {
+    id: 7,
+    title: '판단하는 행동 — 조건문',
+    subtitle: 'if / else / elif',
+    icon: '🔀',
+    file: 'lesson7.json',
+    totalSteps: 16,
+    locked: true,
+  },
+  {
+    id: 8,
+    title: '리스트와 딕셔너리 — 여러 개를 다뤄라',
+    subtitle: '여러 개를 한 묶음으로 다뤄라',
+    icon: '📋',
+    file: 'lesson8.json',
+    totalSteps: 14,
+    locked: true,
+  },
+  {
+    id: 9,
+    title: '반복하는 행동 — 반복문',
+    subtitle: 'for / while, Loop Stack 시각화',
+    icon: '🔁',
+    file: 'lesson9.json',
+    totalSteps: 14,
+    locked: true,
+  },
+  {
+    id: 10,
+    title: 'Class — 설계도를 만들어라',
+    subtitle: 'class, __init__, self',
+    icon: '📐',
+    file: 'lesson10.json',
+    totalSteps: 13,
+    locked: true,
+  },
+  {
+    id: 11,
+    title: '같이 만들자 — RPG 작은 세계',
+    subtitle: '지금까지 배운 모든 것으로 네 작은 세계를 만들어보자',
+    icon: '🌍',
+    file: 'lesson11.json',
+    totalSteps: 16,
+    locked: false,
+  },
+];
+
+export default LESSON_INDEX;

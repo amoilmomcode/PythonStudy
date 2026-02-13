@@ -1,0 +1,133 @@
+{
+  "id": 2,
+  "title": "Data Type — 컴퓨터가 이해하는 단어의 종류",
+  "subtitle": "네 작은 세계를 만들려면, 값의 종류를 구분해야 해",
+  "icon": "🏷️",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "레슨 1에서 세계가 object로 이루어져 있다는 걸 봤지? 자전거의 색깔은 \"빨간색\", 바퀴는 2개였어. 이제 그 값들의 <strong>종류</strong>를 배울 차례야.",
+      "details": "코드는 네 세계의 <strong>규칙(법)</strong>이야. \"자전거는 빨간색이다\", \"바퀴는 2개다\" — 이런 규칙을 쓸 때, 컴퓨터는 값의 종류를 정확히 구분해야 해. 사람은 문맥으로 알지만, 컴퓨터는 명시해줘야 하거든.",
+      "callout": "코드 = 네 작은 세계의 법. 그 법을 쓸 때 값에 종류를 붙여줘야 해. 이걸 Data Type이라고 해."
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "레슨 1에서 자전거의 attribute를 봤지? 그 특징들을 코드로 쓸 때 값의 종류를 구분해.",
+      "details": "자전거.color = <strong>\"빨간색\"</strong> → 글자\n자전거.wheels = <strong>2</strong> → 숫자\n자전거.is_moving = <strong>True</strong> → 참/거짓\n자전거.weight = <strong>12.5</strong> → 소수점 숫자\n\n이렇게 4가지 종류가 있어!",
+      "callout": "코드를 쓸 때, 이 값들을 구분해서 써야 해. 그래야 네 세계가 정확히 돌아가거든."
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "Data Type = 코드에서 쓰는 값의 종류. 전부 영어 줄임말이야.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>int</span><span class='vocab-ko'>integer의 줄임말</span><span class='vocab-desc'>정수 (1, 25, -3)</span></div><div class='vocab-item'><span class='vocab-en'>str</span><span class='vocab-ko'>string의 줄임말</span><span class='vocab-desc'>문자열 (\"hello\", \"김\")</span></div><div class='vocab-item'><span class='vocab-en'>bool</span><span class='vocab-ko'>boolean의 줄임말</span><span class='vocab-desc'>참/거짓 (True, False)</span></div><div class='vocab-item'><span class='vocab-en'>float</span><span class='vocab-ko'>floating point</span><span class='vocab-desc'>소수 (3.14, 0.5)</span></div></div>",
+      "callout": "str은 왜 string(끈)이냐면, 글자를 한 줄로 쭉 엮어놓은 거라서!"
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "코드에서는 따옴표가 있으면 str, 없으면 숫자야.",
+      "details": "<pre><code>25        → int  (따옴표 없는 정수)\n\"25\"      → str  (따옴표 있으면 글자!)\n3.14      → float (소수점이 있으면)\nTrue      → bool (대문자 T로 시작)\nFalse     → bool (대문자 F로 시작)</code></pre>",
+      "callout": "핵심: 따옴표가 있으면 str, 없고 소수점 있으면 float, 정수면 int!"
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "일상 속 데이터의 타입을 살펴보자!",
+      "examples": [
+        {
+          "object": "사람 프로필",
+          "attributes": ["이름: \"김철수\" → str", "나이: 25 → int", "키: 175.3 → float", "학생인가: True → bool"]
+        },
+        {
+          "object": "쇼핑 아이템",
+          "attributes": ["상품명: \"운동화\" → str", "가격: 89000 → int", "할인율: 0.15 → float", "재고있음: False → bool"]
+        }
+      ]
+    },
+    {
+      "type": "bugHunter",
+      "title": "버그 헌터 — 잘못된 타입을 찾아라",
+      "content": "초보 개발자가 쓴 코드야. 타입을 잘못 썼어. 어디가 문제일까?",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "초보 개발자가 쓴 코드에서 타입 실수를 찾아 고쳐봐! 버그 3개가 숨어있어.",
+        "difficulty": "easy",
+        "code": "name = Kim\nage = \"25\"\nheight = 175.5\nis_student = true",
+        "solution": "name = \"Kim\"\nage = 25\nheight = 175.5\nis_student = True",
+        "bugs": [
+          {
+            "bugText": "Kim",
+            "fixText": "\"Kim\"",
+            "line": 1,
+            "hint": "문자열은 따옴표로 감싸야 해! Kim은 변수명처럼 보여.",
+            "errorType": "NameError",
+            "errorMessage": "name 'Kim' is not defined",
+            "koreanHint": "Kim이라는 변수는 이 세계에 없어. 문자열로 쓰려면 따옴표를 붙여!",
+            "options": [
+              { "text": "name = \"Kim\"", "correct": true, "feedback": "맞아! 문자열은 따옴표로 감싸야 해. Kim은 변수가 아니라 이름(글자)이니까!" },
+              { "text": "name = Kim()", "correct": false, "feedback": "Kim()은 함수 호출이야. 이름을 저장하려면 따옴표로 감싸야 해!" },
+              { "text": "name = 'Kim", "correct": false, "feedback": "따옴표가 한쪽만 있어! 양쪽 다 있어야 문자열이야. \"Kim\" 또는 'Kim'." }
+            ]
+          },
+          {
+            "bugText": "\"25\"",
+            "fixText": "25",
+            "line": 2,
+            "hint": "나이는 숫자여야 해! 따옴표를 붙이면 문자열이 돼버려.",
+            "errorType": "TypeError",
+            "errorMessage": "can't compare str and int",
+            "koreanHint": "따옴표를 붙이면 문자열이야. 나이는 숫자로 써야 하지 않아?",
+            "options": [
+              { "text": "age = 25", "correct": true, "feedback": "맞아! 나이는 숫자(int)야. 따옴표를 빼면 정수로 인식돼!" },
+              { "text": "age = \"twenty five\"", "correct": false, "feedback": "따옴표가 여전히 있으면 문자열이야! 숫자로 쓰려면 따옴표 없이 25." },
+              { "text": "age = 25.0", "correct": false, "feedback": "25.0은 float(소수)야. 나이는 정수니까 그냥 25가 맞아!" }
+            ]
+          },
+          {
+            "bugText": "true",
+            "fixText": "True",
+            "line": 4,
+            "hint": "파이썬에서 bool은 대문자로 시작해! True / False.",
+            "errorType": "NameError",
+            "errorMessage": "name 'true' is not defined. Did you mean: 'True'?",
+            "koreanHint": "true는 이 세계에 없어. 파이썬에서 bool은 True/False야. 대문자!",
+            "options": [
+              { "text": "is_student = True", "correct": true, "feedback": "정답! 파이썬에서 bool은 대문자 T로 시작해. True / False!" },
+              { "text": "is_student = \"true\"", "correct": false, "feedback": "따옴표를 붙이면 문자열이야! bool은 따옴표 없이 True/False." },
+              { "text": "is_student = TRUE", "correct": false, "feedback": "전부 대문자는 안 돼! 파이썬에서는 첫 글자만 대문자야. True." }
+            ]
+          }
+        ],
+        "successMessage": "정확해! 타입 버그를 찾아냈어 🐛",
+        "hintMessage": "str은 따옴표, 숫자는 따옴표 없이, bool은 대문자!"
+      }
+    },
+    {
+      "type": "predict",
+      "title": "예측하기 — 이 값의 타입은?",
+      "content": "코드를 읽고, 각 변수의 타입을 예측해봐.",
+      "exercise": {
+        "exerciseType": "predict",
+        "code": "product = \"운동화\"\nprice = 89000\ndiscount = 0.15\nin_stock = False",
+        "predictions": [
+          { "variable": "product", "type": "str" },
+          { "variable": "price", "type": "int" },
+          { "variable": "discount", "type": "float" },
+          { "variable": "in_stock", "type": "bool" }
+        ],
+        "successMessage": "완벽해! 이제 코드를 읽는 눈이 생겼어 👀",
+        "hintMessage": "따옴표 있으면 str, 소수점 있으면 float, 정수면 int, True/False면 bool!"
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "자전거 색깔이 <code>\"red\"</code>(str)이고, 바퀴가 <code>2</code>(int)라는 걸 알았지?<br><br>이제 이걸 코드로 쓸 때 사용하는 <strong>단어들</strong>을 배울 거야. <code>print</code>, <code>if</code>, <code>for</code>... 전부 영어 단어야.<br><br>새로운 언어가 아니라, 이미 아는 영어에 불과하다는 걸 알게 될 거야.",
+      "callout": "파이썬 키워드는 전부 영어 단어야. 새로운 걸 배우는 게 아니라, 이미 아는 걸 컴퓨터 형식으로 쓰는 거야.",
+      "nextLessonTitle": "레슨 3: Vocab — 파이썬 키워드는 영어 단어다"
+    }
+  ]
+}

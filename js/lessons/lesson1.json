@@ -1,0 +1,85 @@
+{
+  "id": 1,
+  "title": "Object — 세계는 사물로 이루어져 있다",
+  "subtitle": "작은 세계를 만들려면, 먼저 현실 세계를 관찰해야 해",
+  "icon": "🧊",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "주변을 둘러봐. 의자, 핸드폰, 컵... 전부 <strong>사물(object)</strong>이야.",
+      "details": "프로그래밍은 이 사물들을 컴퓨터에게 설명하는 거야. 근데 컴퓨터는 눈이 없으니까, 우리가 말로 알려줘야 해. <strong>그러면 코드를 쓸 수 있고, 내 작은 세계를 만들 수 있어.</strong>",
+      "callout": "프로그래밍의 시작은 코드가 아니라, 현실 세계를 관찰하는 것부터야."
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "자전거를 떠올려봐. 이걸 컴퓨터에게 어떻게 설명할까?",
+      "details": "자전거는...\n\n<strong>특징(attribute):</strong> 빨간색이고, 바퀴가 2개고, 기어가 7단이야.\n<strong>행동(method):</strong> 달릴 수 있고, 멈출 수 있고, 벨을 울릴 수 있어.",
+      "callout": "모든 사물을 이렇게 분석하는 게 <strong>세계를 설계하는 첫걸음</strong>이야."
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "사실 이 개념들은 전부 영어 단어야.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>Object</span><span class='vocab-ko'>사물</span><span class='vocab-desc'>세계의 모든 것</span></div><div class='vocab-item'><span class='vocab-en'>Attribute</span><span class='vocab-ko'>속성/특징</span><span class='vocab-desc'>사물이 가진 특징</span></div><div class='vocab-item'><span class='vocab-en'>Method</span><span class='vocab-ko'>방법/행동</span><span class='vocab-desc'>사물이 할 수 있는 것</span></div></div>",
+      "callout": "파이썬은 영어에 불과해. 새로운 언어가 아니야."
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "아직 코드를 쓰진 않을 거야. 하지만 미리 보여줄게.",
+      "details": "<strong>네 작은 세계에서 자전거 덩어리는 이렇게 생겼어:</strong>\n\n<pre><code>class Bicycle:                # 자전거 덩어리\n    color = \"빨간색\"           # ↙ attribute\n    wheels = 2                # ↙ attribute\n\n    def ride(self):           # ↙ method\n        print(\"달린다!\")\n\n    def stop(self):           # ↙ method\n        print(\"멈춘다!\")</code></pre>\n\n<div class='callout callout--info'><strong>안쪽으로 밀린 거 보이지?</strong>\n\n<code>class Bicycle:</code> 아래 코드들이 전부 오른쪽으로 밀려있어. \"이건 전부 자전거 <strong>덩어리 안</strong>에 있는 거야!\"라는 뜻이야.\n\n\"빨간색\", \"바퀴 2개\"가 따로 굴러다니면 뭔지 모르잖아. 이걸 \"자전거\"라는 하나의 덩어리로 묶으니까 의미가 생기는 거야.\n\n지금은 문법을 몰라도 돼. <strong>안쪽으로 밀린 코드 = 그 덩어리에 속한다</strong>는 것만 기억해!</div>",
+      "callout": "점(.)은 \"~의\"라는 뜻이야. 자전거.color = 네 작은 세계에서 자전거의 색깔."
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "현실 세계의 사물을 object로 분석해보자! 나중에 이걸 코드로 옮기면 네 작은 세계가 돼.",
+      "examples": [
+        {
+          "object": "커피",
+          "attributes": ["온도: 뜨거움", "종류: 아메리카노", "사이즈: Grande"],
+          "methods": ["식는다()", "마신다()", "리필한다()"]
+        },
+        {
+          "object": "스마트폰",
+          "attributes": ["배터리: 78%", "브랜드: Samsung", "화면크기: 6.1인치"],
+          "methods": ["전화한다()", "사진찍는다()", "충전한다()"]
+        },
+        {
+          "object": "문",
+          "attributes": ["색깔: 갈색", "재질: 나무", "잠김: True"],
+          "methods": ["열다()", "닫다()", "잠그다()"]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐",
+      "content": "아래 사물을 attribute와 method로 분류해봐!",
+      "exercise": {
+        "exerciseType": "classify",
+        "prompt": "🐶 강아지를 Object로 분석해보자!",
+        "categories": ["attribute", "method"],
+        "items": [
+          { "text": "이름: 멍멍이", "answer": "attribute" },
+          { "text": "짖는다()", "answer": "method" },
+          { "text": "나이: 3", "answer": "attribute" },
+          { "text": "앉는다()", "answer": "method" },
+          { "text": "품종: 시바이누", "answer": "attribute" },
+          { "text": "먹는다()", "answer": "method" }
+        ],
+        "successMessage": "완벽해! 이제 세계가 object로 보이기 시작할 거야 👀",
+        "hintMessage": "특징은 attribute, 행동은 method야!"
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "object에 attribute가 있다고 했지? 자전거 색깔이 <strong>\"빨간색\"</strong>이고, 바퀴가 <strong>2개</strong>라고.<br><br>근데 \"빨간색\"은 글자고, 2는 숫자야. 컴퓨터는 이 <strong>종류</strong>를 구분해야 해.<br><br>다음에 그걸 배울 거야. 컴퓨터가 이해하는 값의 종류, <strong>Data Type</strong>.",
+      "callout": "숫자, 글자, 참/거짓... attribute의 값에는 종류가 있어. 그 종류를 알아야 세계의 법을 쓸 수 있거든.",
+      "nextLessonTitle": "레슨 2: Data Type — 컴퓨터가 이해하는 단어의 종류"
+    }
+  ]
+}

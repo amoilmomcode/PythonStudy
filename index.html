@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="description" content="파이썬은 영어에 불과하다 — 프로그래밍적 사고를 배우는 인터랙티브 웹앱">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Code Escape — 파이썬 탈출 게임</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============================================
+         화면 1: 레슨 목록
+         ============================================ -->
+    <div id="lesson-list-screen" class="screen screen--active" role="region" aria-label="레슨 목록">
+      <div id="lesson-list-container"></div>
+    </div>
+
+    <!-- ============================================
+         화면 2: 레슨 학습
+         ============================================ -->
+    <div id="lesson-view-screen" class="screen" role="region" aria-label="레슨 학습">
+      <div id="lesson-view-container"></div>
+    </div>
+
+    <!-- ============================================
+         화면 4: 코드 도감
+         ============================================ -->
+    <div id="codex-screen" class="screen" role="region" aria-label="코드 도감">
+      <div id="codex-container"></div>
+    </div>
+
+    <!-- ============================================
+         화면 3: 실행 시각화 (기존)
+         ============================================ -->
+    <div id="visualizer-screen" class="screen" role="region" aria-label="법 집행 시각화">
+      <header class="header">
+        <div class="header__top">
+          <button id="btn-back-to-list" class="exec-btn header__back-btn">← 목록으로</button>
+          <div>
+            <h1 class="header__title">Code Escape</h1>
+            <p class="header__subtitle">법을 쓰고, 세계를 만들고, 실행하라</p>
+          </div>
+          <div></div>
+        </div>
+        <div class="header__modes">
+          <button id="btn-mode-toggle" class="exec-btn exec-btn--accent header__mode-btn">
+            🎯 연습 모드
+          </button>
+          <button id="btn-editor-toggle" class="exec-btn exec-btn--accent header__mode-btn">
+            ✏️ 코딩 모드
+          </button>
+        </div>
+      </header>
+      <main class="main">
+        <div class="workspace">
+          <!-- 왼쪽: 코드 패널 -->
+          <div class="workspace__left">
+            <div id="code-panel-container"></div>
+
+            <!-- 예측 패널 (연습 모드) -->
+            <div id="prediction-panel-container"></div>
+
+            <!-- 코드 에디터 연습 영역 -->
+            <div id="editor-exercise-container" class="editor-exercise editor-exercise--hidden">
+              <div class="editor-exercise__prompt" id="editor-prompt"></div>
+              <div id="code-editor-container"></div>
+              <div class="editor-submit-area">
+                <button id="btn-submit-code" class="editor-submit-btn">▶ 실행</button>
+                <span id="editor-attempts" class="editor-attempts"></span>
+              </div>
+              <div id="editor-feedback" class="editor-feedback editor-feedback--hidden"></div>
+            </div>
+
+            <!-- 실행 컨트롤 -->
+            <div class="execution-controls">
+              <button id="btn-prev" class="exec-btn" disabled>← 되감기</button>
+              <span id="line-indicator" class="exec-indicator">법 집행: -</span>
+              <button id="btn-next" class="exec-btn exec-btn--accent">⚖️ 다음 법 집행</button>
+              <div class="exec-divider"></div>
+              <button id="btn-autoplay" class="exec-btn exec-btn--accent">▶ 자동 집행</button>
+              <button id="btn-speed" class="exec-btn exec-btn--secondary" aria-label="집행 속도 조절">1x</button>
+              <button id="btn-reset" class="exec-btn exec-btn--secondary">세계 초기화</button>
+            </div>
+
+            <!-- 키보드 단축키 힌트 -->
+            <div class="keyboard-hints" role="note" aria-label="키보드 단축키 안내">
+              <span>← → 법 이동</span>
+              <span>Space 다음 법</span>
+              <span>P 자동 집행</span>
+              <span>R 세계 초기화</span>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 달걀판 + 루프 스택 시각화 -->
+          <div class="workspace__right">
+            <div id="egg-carton-container" role="region" aria-label="세계의 현재 상태 (변수 시각화)"></div>
+            <div id="loop-stack-container" role="region" aria-label="법 반복 적용 (루프 스택)"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 실행 완료 오버레이 -->
+  <div id="complete-overlay" class="complete-overlay" role="dialog" aria-label="실행 완료">
+    <div class="complete-overlay__content">
+      <div class="complete-overlay__icon">⚖️</div>
+      <h2 class="complete-overlay__title">법 집행 완료!</h2>
+      <p class="complete-overlay__message">모든 법이 집행됐어. 컴퓨터는 한 줄도 빠뜨리지 않고 정확히 집행했지.</p>
+      <button id="overlay-restart" class="exec-btn exec-btn--accent complete-overlay__btn">
+        세계를 처음부터 다시 만들기
+      </button>
+    </div>
+  </div>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

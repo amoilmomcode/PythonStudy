@@ -1,0 +1,416 @@
+{
+  "id": 10,
+  "title": "Class — 설계도를 만들어라",
+  "subtitle": "class 정의, __init__, self, object 생성",
+  "icon": "📐",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "잠깐, 여기까지 뭘 배웠는지 한번 봐.",
+      "details": "레슨 4에서 변수를 만들었지?\n<code>color = \"red\"</code>\n<code>speed = 0</code>\n\n레슨 5에서 함수도 만들었고?\n<code>def ride(): ...</code>\n<code>def stop(): ...</code>\n\n근데 이것들이 전부 <strong>따로 굴러다니고 있어.</strong>\n\n<code>color</code>가 누구의 색깔인지 모르잖아. 자전거? 자동차? 문?\n<code>ride()</code>가 누구의 행동인지도 모르고.\n\n<strong>레슨 1에서 뭘 봤는지 기억나?</strong> 자전거는 하나의 사물(object)이고, 색깔(attribute)과 달리기(method)가 그 안에 있었잖아.\n\n그걸 코드로 하나의 덩어리로 묶는 게 바로 <strong>class</strong>야. 드디어 레슨 1에서 본 걸 코드로 만든다!",
+      "callout": "변수 따로, 함수 따로 → 하나의 덩어리로 묶기. 그게 class야!"
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "레슨 1의 자전거를 다시 가져와보자.",
+      "details": "<strong>레슨 1에서 본 자전거:</strong>\n\n<strong>특징(attribute):</strong>\n- 색깔: 빨간색\n- 바퀴: 2개\n- 속도: 0\n\n<strong>행동(method):</strong>\n- 달린다()\n- 멈춘다()\n- 벨을 울린다()\n\n이걸 코드로 묶지 않으면?\n<code>color = \"red\"</code> ← 누구 색깔?\n<code>wheels = 2</code> ← 누구 바퀴?\n<code>def ride(): ...</code> ← 누가 달려?\n\n전부 흩어져 있으면 나중에 자동차도 만들 때 <code>color</code>가 자전거 건지 자동차 건지 알 수가 없어.\n\n<strong>이걸 \"자전거\"라는 설계도로 묶으면?</strong>\n자전거.color = \"red\" ← 아, 자전거의 색깔!\n자전거.ride() ← 아, 자전거가 달리는 거!\n\n이 설계도가 class야.",
+      "callout": "class = 설계도. attribute와 method를 하나의 사물로 묶는 틀이야."
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "Class 관련 키워드는 전부 영어 단어야.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>class Bicycle:</span><span class='vocab-ko'>자전거 설계도</span><span class='vocab-desc'>자전거 종류(class)를 정의한다</span></div><div class='vocab-item'><span class='vocab-en'>def __init__(self):</span><span class='vocab-ko'>처음 만들어질 때 (초기화)</span><span class='vocab-desc'>initialize = 초기화하다. object가 태어날 때 자동 실행</span></div><div class='vocab-item'><span class='vocab-en'>self</span><span class='vocab-ko'>자기 자신</span><span class='vocab-desc'>\"내 색깔\", \"내 속도\" — 만들어진 object 자기 자신</span></div><div class='vocab-item'><span class='vocab-en'>self.color = \"red\"</span><span class='vocab-ko'>내 색깔은 빨간색이다</span><span class='vocab-desc'>self(나).color(색깔) = \"red\"(빨간색)</span></div><div class='vocab-item'><span class='vocab-en'>my_bike = Bicycle()</span><span class='vocab-ko'>내 자전거를 만들어!</span><span class='vocab-desc'>설계도(class)로 실제 object(instance)를 만든다</span></div></div>\n\n<div class='callout callout--info'><strong>__init__이 뭐야? 이름이 왜 이렇게 이상해?</strong>\n\n<code>__init__</code>은 <strong>initialize(초기화)</strong>의 줄임말이야.\n\n양쪽에 붙은 <code>__</code>(더블 언더스코어)는 파이썬이 <strong>\"이건 특별한 method야!\"</strong>라고 표시하는 방법이야. 프로그래머들은 이걸 <strong>\"던더(dunder)\"</strong>라고 불러. (double underscore → dunder)\n\n왜 특별하냐면? 네가 직접 호출하지 않아도 <strong>object가 만들어질 때 자동으로 실행</strong>되거든.\n<code>my_bike = Bicycle()</code> ← 이 순간 <code>__init__</code>이 자동으로 실행돼!</div>",
+      "callout": "class = 분류/종류, __init__ = 초기화(자동 실행), self = 자기 자신!"
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "레슨 1의 자전거를 드디어 코드로 만들어보자!",
+      "details": "<pre><code># 자전거 설계도 (class)\nclass Bicycle:\n    # object가 태어날 때 실행 (초기화)\n    def __init__(self, color, wheels=2):\n        self.color = color       # 내 색깔\n        self.wheels = wheels     # 내 바퀴 수\n        self.speed = 0           # 내 속도 (처음엔 0)\n    \n    # 행동: 달리기\n    def ride(self):\n        self.speed = 10\n        return \"달린다!\"\n    \n    # 행동: 멈추기\n    def stop(self):\n        self.speed = 0\n        return \"멈춘다!\"\n\n# 설계도로 실제 자전거 만들기!\nmy_bike = Bicycle(\"red\")         # 빨간 자전거\nfriend_bike = Bicycle(\"blue\")    # 파란 자전거\n\nprint(my_bike.color)       # \"red\"\nprint(friend_bike.color)   # \"blue\"\nmy_bike.ride()             # 내 자전거가 달린다!</code></pre>\n\n<div class='callout callout--info'><strong>self가 왜 필요해?</strong>\n\n설계도(class) 하나로 자전거를 <strong>여러 대</strong> 만들 수 있잖아.\n<code>my_bike = Bicycle(\"red\")</code> ← 내 자전거\n<code>friend_bike = Bicycle(\"blue\")</code> ← 친구 자전거\n\n둘 다 <code>color</code>가 있는데, 누구 색깔인지 어떻게 구분해?\n<code>self.color</code> = \"<strong>내</strong> 색깔\"이야.\n\n<code>my_bike</code>에서 <code>self</code>는 my_bike 자신을 가리키고,\n<code>friend_bike</code>에서 <code>self</code>는 friend_bike 자신을 가리켜.\n\n같은 설계도인데, 각자 <strong>\"내 것\"</strong>을 가지려면 self가 필요한 거야!</div>\n\n<div class='callout callout--info'><strong>class vs instance</strong>\n\n<code>Bicycle</code> = <strong>설계도</strong> (class). 자전거를 어떻게 만들지 정의한 것.\n<code>my_bike = Bicycle(\"red\")</code> = <strong>실제 자전거</strong> (instance/object). 설계도로 만든 진짜 사물.\n\n설계도는 하나인데, 실제 자전거는 여러 대 만들 수 있어.\n마치 붕어빵 틀(class)로 붕어빵(instance)을 여러 개 찍어내는 것처럼!</div>",
+      "callout": "class = 설계도, instance = 설계도로 찍어낸 실제 사물. self = 각자 \"내 것\"을 구분하는 역할!"
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "\"다음 줄\" 버튼을 눌러봐. 설계도(class)에서 object 2개가 만들어지면서 달걀판에 각각의 attribute가 생기는 걸 확인해!",
+      "visualization": {
+        "code": [
+          "class Bicycle:",
+          "    def __init__(self, color):",
+          "        self.color = color",
+          "        self.speed = 0",
+          "",
+          "my_bike = Bicycle(\"red\")",
+          "friend_bike = Bicycle(\"blue\")",
+          "my_bike.speed = 10",
+          "print(my_bike.color)",
+          "print(friend_bike.color)"
+        ],
+        "filename": "class_bicycle.py",
+        "steps": [
+          {
+            "line": 1,
+            "description": "Bicycle 설계도를 정의한다. 아직 자전거는 없어.",
+            "effects": []
+          },
+          {
+            "line": 6,
+            "description": "설계도로 빨간 자전거를 만든다! __init__이 자동 실행!",
+            "effects": []
+          },
+          {
+            "line": 2,
+            "description": "__init__ 진입. self = my_bike, color = \"red\"",
+            "effects": []
+          },
+          {
+            "line": 3,
+            "description": "my_bike의 색깔을 \"red\"로 설정",
+            "effects": [
+              { "action": "assign", "variable": "my_bike.color", "value": "red", "type": "str" }
+            ]
+          },
+          {
+            "line": 4,
+            "description": "my_bike의 속도를 0으로 설정",
+            "effects": [
+              { "action": "assign", "variable": "my_bike.speed", "value": 0, "type": "int" }
+            ]
+          },
+          {
+            "line": 7,
+            "description": "이번엔 파란 자전거를 만든다! __init__이 또 실행!",
+            "effects": []
+          },
+          {
+            "line": 2,
+            "description": "__init__ 진입. 이번엔 self = friend_bike, color = \"blue\"",
+            "effects": []
+          },
+          {
+            "line": 3,
+            "description": "friend_bike의 색깔을 \"blue\"로 설정",
+            "effects": [
+              { "action": "assign", "variable": "friend_bike.color", "value": "blue", "type": "str" }
+            ]
+          },
+          {
+            "line": 4,
+            "description": "friend_bike의 속도를 0으로 설정",
+            "effects": [
+              { "action": "assign", "variable": "friend_bike.speed", "value": 0, "type": "int" }
+            ]
+          },
+          {
+            "line": 8,
+            "description": "내 자전거만 속도를 10으로! 친구 자전거는 그대로 0.",
+            "effects": [
+              { "action": "assign", "variable": "my_bike.speed", "value": 10, "type": "int" }
+            ]
+          },
+          {
+            "line": 9,
+            "description": "세계가 나에게 \"red\"라고 말함 — 내 자전거의 색깔",
+            "effects": [
+              { "action": "print", "value": "red" }
+            ]
+          },
+          {
+            "line": 10,
+            "description": "세계가 나에게 \"blue\"라고 말함 — 친구 자전거의 색깔",
+            "effects": [
+              { "action": "print", "value": "blue" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #1 — 코드 읽기",
+      "content": "Class 코드를 읽고 개념을 맞춰봐! 설계도를 읽는 눈이 중요해.",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "Class 코드를 읽고 의미를 골라봐! 4문제 전부 맞춰야 해~",
+        "questions": [
+          {
+            "direction": "code-to-meaning",
+            "question": "my_bike = Bicycle(\"red\")",
+            "choices": [
+              { "text": "__init__이 실행됨", "correct": true, "feedback": "정답! Bicycle(\"red\")를 쓰는 순간 __init__이 자동으로 실행돼. 설계도로 실제 자전거를 만드는 거야!" },
+              { "text": "ride가 실행됨", "correct": false, "feedback": "ride는 my_bike.ride()라고 해야 실행돼. 만드는 건 __init__의 역할이야!" },
+              { "text": "stop이 실행됨", "correct": false, "feedback": "stop은 따로 호출해야 해. object를 '만들 때'는 __init__만 실행돼!" }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "self.color = color",
+            "choices": [
+              { "text": "만들어질 object에 color 값을 저장해", "correct": true, "feedback": "완벽! self는 '만들어질 나 자신'이야. object의 attribute에 값을 넣는 거지." },
+              { "text": "color 값을 비교해", "correct": false, "feedback": "비교는 ==야! =는 저장(할당)이지 비교가 아니야." },
+              { "text": "class 자체의 색깔을 바꿔", "correct": false, "feedback": "self는 class가 아니라 '만들어질 object'를 가리켜! 설계도 자체가 아니라 설계도로 만든 실제 물건이야." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "자전거의 색깔은 빨간색이다",
+            "choices": [
+              { "text": "self.color = \"red\"", "correct": true, "feedback": "정답! self.color는 '자기 자신의 색깔', = \"red\"는 '빨간색이다'. 영어랑 똑같지?" },
+              { "text": "color == \"red\"", "correct": false, "feedback": "==는 비교야! '빨간색인가?'를 물어보는 거지 '빨간색이다'라고 정하는 게 아니야." },
+              { "text": "def color(\"red\"):", "correct": false, "feedback": "def는 행동(method)을 만들 때 써. 색깔은 attribute니까 self.변수 = 값 형태야!" }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "class Bicycle:\n    def __init__(self):\n        self.speed = 0",
+            "choices": [
+              { "text": "Bicycle object가 만들어지면 속도는 0", "correct": true, "feedback": "맞아! __init__에서 speed = 0으로 설정하니까, 자전거는 태어날 때 멈춰있는 거야. 🚲" },
+              { "text": "Bicycle이라는 변수에 0을 저장함", "correct": false, "feedback": "Bicycle은 class(설계도)야! 변수가 아니야. self.speed에 0을 넣는 거지." },
+              { "text": "Bicycle이 멈추면 0을 말함", "correct": false, "feedback": "말하는 건 print가 할 일이야. 여기서는 attribute의 초기값을 설정하는 거야!" }
+            ]
+          }
+        ],
+        "successMessage": "4/4 전부 맞췄어! 📐✨ Class 설계도를 읽는 눈이 생겼어!",
+        "hintMessage": "self = 나 자신(만들어질 object), __init__ = 처음 만들어질 때, class = 설계도야!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #2 — 결과 예측",
+      "content": "코드를 읽고 결과를 예측해봐! class를 '사용하는' 눈을 키우자.",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "class 코드가 실행되면 어떤 결과가 나올까?",
+        "questions": [
+          {
+            "code": "class Cat:\n    def __init__(self, name):\n        self.name = name\n        self.hungry = True\n\nmy_cat = Cat(\"나비\")\nprint(my_cat.name)",
+            "description": "Cat 설계도에 \"나비\"를 넣어서 object를 만들었어. __init__에서 뭐가 저장될까?",
+            "predictions": [
+              {
+                "question": "print(my_cat.name)의 결과는?",
+                "choices": [
+                  { "text": "나비", "correct": true, "feedback": "정답! Cat(\"나비\")로 만들 때 self.name = \"나비\"가 저장돼. print가 그걸 말해주는 거야!" },
+                  { "text": "True", "correct": false, "feedback": "True는 hungry의 값이야. print(my_cat.name)이니까 name을 말해!" },
+                  { "text": "Cat", "correct": false, "feedback": "Cat은 설계도 이름이야. my_cat.name은 만들어진 object의 이름 attribute야!" }
+                ]
+              }
+            ],
+            "successMessage": "__init__에서 저장된 attribute를 정확히 읽었어!",
+            "hintMessage": "Cat(\"나비\")를 호출하면 __init__이 실행돼. self.name = name에서 name은 \"나비\"야."
+          },
+          {
+            "code": "class Counter:\n    def __init__(self):\n        self.count = 0\n    def increase(self):\n        self.count += 1\n\nc = Counter()\nc.increase()\nc.increase()\nc.increase()\nprint(c.count)",
+            "description": "Counter object를 만들고 increase()를 3번 호출했어. count가 어떻게 변할까?",
+            "predictions": [
+              {
+                "question": "print(c.count)의 결과는?",
+                "choices": [
+                  { "text": "3", "correct": true, "feedback": "완벽! count가 0에서 시작해서 increase()를 3번 호출했으니 0→1→2→3이야!" },
+                  { "text": "0", "correct": false, "feedback": "__init__에서 0으로 시작하지만, increase()가 3번 실행돼서 1씩 올라가!" },
+                  { "text": "1", "correct": false, "feedback": "increase()가 3번 호출됐어! 한 번만 호출했으면 1이겠지만, 3번이니까 3이야." }
+                ]
+              }
+            ],
+            "successMessage": "method 호출 횟수를 정확히 추적했어!",
+            "hintMessage": "count = 0에서 시작. increase()가 한 번 호출될 때마다 count += 1. 3번이면?"
+          },
+          {
+            "code": "class Light:\n    def __init__(self):\n        self.on = False\n    def switch(self):\n        if self.on:\n            self.on = False\n        else:\n            self.on = True\n\nlamp = Light()\nlamp.switch()\nprint(lamp.on)",
+            "description": "Light를 만들면 on = False(꺼짐). switch()를 한 번 누르면?",
+            "predictions": [
+              {
+                "question": "print(lamp.on)의 결과는?",
+                "choices": [
+                  { "text": "True", "correct": true, "feedback": "정답! 처음에 on = False(꺼짐). switch()를 호출하면 else로 가서 on = True(켜짐)가 돼!" },
+                  { "text": "False", "correct": false, "feedback": "처음엔 False지만, switch()를 한 번 했잖아! False→True로 바뀌어." },
+                  { "text": "에러", "correct": false, "feedback": "에러 없어! Light()로 만들고, switch()로 상태를 바꾸고, print로 확인. 완벽한 코드야." }
+                ]
+              }
+            ],
+            "successMessage": "조건문 + method 추적 완벽! switch의 if-else 흐름을 정확히 읽었어.",
+            "hintMessage": "switch() 안의 if self.on을 봐. 지금 on이 False니까... if? else?"
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #3 — __init__ 추적",
+      "content": "이번엔 __init__이 실행되는 과정을 직접 추적해봐! 달걀판에 뭐가 생기는지 예측하는 거야.",
+      "exercise": {
+        "exerciseType": "trace",
+        "prompt": "__init__이 한 줄씩 실행될 때 달걀판(세계)이 어떻게 채워지는지 추적해봐!",
+        "questions": [
+          {
+            "code": "class Phone:\n    def __init__(self, brand):\n        self.brand = brand\n        self.battery = 100\n        self.on = True\n\nmy_phone = Phone(\"Samsung\")",
+            "description": "Phone(\"Samsung\")을 호출하면 __init__이 실행돼. 한 줄씩 따라가봐!",
+            "steps": [
+              {
+                "label": "self.brand = brand",
+                "question": "__init__ 첫 줄 실행 후, 달걀판에 뭐가 생겼을까?",
+                "choices": [
+                  { "text": "my_phone.brand = \"Samsung\"", "correct": true, "feedback": "맞아! brand 파라미터로 \"Samsung\"이 들어왔으니까, self.brand에 \"Samsung\"이 저장돼!" },
+                  { "text": "아직 아무것도 없음", "correct": false, "feedback": "self.brand = brand가 실행됐잖아! 달걀판에 brand 칸이 생겼어." }
+                ]
+              },
+              {
+                "label": "self.battery = 100",
+                "question": "두 번째 줄 실행 후, 추가된 건?",
+                "choices": [
+                  { "text": "my_phone.battery = 100", "correct": true, "feedback": "정답! 파라미터가 아니라 기본값 100이 들어간 거야." },
+                  { "text": "my_phone.battery = \"Samsung\"", "correct": false, "feedback": "self.battery = 100이야. 100이 들어가지, brand 값이 아니야!" }
+                ]
+              },
+              {
+                "label": "self.on = True",
+                "question": "세 번째 줄까지 끝! 달걀판에 총 몇 개의 attribute가 있을까?",
+                "choices": [
+                  { "text": "3개 (brand, battery, on)", "correct": true, "feedback": "완벽! __init__이 3줄을 실행해서 attribute 3개가 세계에 생겼어!" },
+                  { "text": "1개 (brand만)", "correct": false, "feedback": "__init__ 안에 3줄이 있잖아! 전부 실행돼서 3개 다 생겨." }
+                ]
+              }
+            ],
+            "successMessage": "__init__이 달걀판을 한 칸씩 채우는 과정을 정확히 추적했어!",
+            "hintMessage": "__init__ 안의 self.변수 = 값이 한 줄씩 실행될 때마다 달걀판에 칸이 추가돼."
+          },
+          {
+            "code": "class Bicycle:\n    def __init__(self, color):\n        self.color = color\n        self.speed = 0\n\nbike_a = Bicycle(\"red\")\nbike_b = Bicycle(\"blue\")\nbike_a.speed = 15",
+            "description": "같은 설계도로 자전거 2대를 만들고, bike_a의 속도만 바꿨어.",
+            "steps": [
+              {
+                "label": "bike_a = Bicycle(\"red\")",
+                "question": "bike_a 생성 후, bike_a.color와 bike_a.speed는?",
+                "choices": [
+                  { "text": "color=\"red\", speed=0", "correct": true, "feedback": "맞아! __init__에서 color=\"red\", speed=0으로 세팅돼." },
+                  { "text": "color=\"red\"만 있음", "correct": false, "feedback": "__init__에 self.speed = 0도 있잖아! 둘 다 생겨." }
+                ]
+              },
+              {
+                "label": "bike_b = Bicycle(\"blue\")",
+                "question": "bike_b 생성 후, bike_b.color는?",
+                "choices": [
+                  { "text": "\"blue\"", "correct": true, "feedback": "정답! Bicycle(\"blue\")로 만들었으니까 bike_b.color = \"blue\"야. bike_a랑 별개!" },
+                  { "text": "\"red\"", "correct": false, "feedback": "bike_a가 \"red\"이지, bike_b는 \"blue\"로 만들었잖아! 각 object는 독립적이야." }
+                ]
+              },
+              {
+                "label": "bike_a.speed = 15",
+                "question": "bike_a.speed = 15 실행 후, bike_b.speed는?",
+                "choices": [
+                  { "text": "0 — bike_b는 건드리지 않았으니까", "correct": true, "feedback": "정확해! bike_a.speed만 바꿨어. 각 object는 self 덕분에 독립적이야!" },
+                  { "text": "15 — 같은 class니까 같이 바뀜", "correct": false, "feedback": "같은 설계도지만 각 object는 독립적이야! bike_a를 바꿔도 bike_b는 안 바뀌어." }
+                ]
+              }
+            ],
+            "successMessage": "각 object가 독립적이라는 걸 추적으로 확인했어! self의 역할이 바로 이거야.",
+            "hintMessage": "같은 class로 만들어도 각 object는 자기만의 attribute를 가져. bike_a와 bike_b는 별개야!"
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #4 — 버그 헌터",
+      "content": "Class 코드에서 버그를 찾아서 수정해봐! self 실수, __init__ 오타는 진짜 자주 나오는 버그야.",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "이 자전거 class에서 self를 빠뜨린 곳이 있어. 어디일까?",
+        "difficulty": "medium",
+        "code": "class Bicycle:\n    def __init__(self, color):\n        self.color = color\n        speed = 0\n\n    def ride(self):\n        self.speed = 10\n\nmy_bike = Bicycle(\"red\")\nmy_bike.ride()",
+        "solution": "class Bicycle:\n    def __init__(self, color):\n        self.color = color\n        self.speed = 0\n\n    def ride(self):\n        self.speed = 10\n\nmy_bike = Bicycle(\"red\")\nmy_bike.ride()",
+        "bugs": [
+          {
+            "bugText": "speed = 0",
+            "fixText": "self.speed = 0",
+            "line": 4,
+            "hint": "self 없이 speed = 0이면 그냥 __init__ 안의 지역 변수야. object의 attribute가 안 돼!",
+            "errorType": "AttributeError",
+            "errorMessage": "'Bicycle' object has no attribute 'speed'",
+            "koreanHint": "self를 안 붙이면 object의 attribute가 안 돼. 그냥 사라지는 변수야!",
+            "options": [
+              { "text": "        self.speed = 0", "correct": true, "feedback": "맞아! self.을 붙여야 object의 attribute가 돼. 안 붙이면 __init__ 끝나면 사라지는 지역 변수야!" },
+              { "text": "        speed = 0", "correct": false, "feedback": "지금이랑 같아. self 없이는 object에 저장이 안 돼!" },
+              { "text": "        Bicycle.speed = 0", "correct": false, "feedback": "Bicycle은 class(설계도) 자체야. self가 만들어질 object 자기 자신을 가리키는 거야!" }
+            ]
+          }
+        ],
+        "successMessage": "찾았어! self를 빠뜨리면 attribute가 아니라 그냥 사라지는 변수가 돼. 진짜 자주 하는 실수야!",
+        "hintMessage": "__init__ 안에서 object의 attribute를 만들려면 반드시 self.을 붙여야 해!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #5 — 버그 헌터 2",
+      "content": "이번엔 __init__ 관련 버그야! 더블 언더스코어를 잘 확인해봐.",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "이 코드에서 object를 만들면 에러가 나. 뭐가 문제일까?",
+        "difficulty": "easy",
+        "code": "class Cat:\n    def _init_(self, name):\n        self.name = name\n        self.hungry = True\n\nmy_cat = Cat(\"나비\")",
+        "solution": "class Cat:\n    def __init__(self, name):\n        self.name = name\n        self.hungry = True\n\nmy_cat = Cat(\"나비\")",
+        "bugs": [
+          {
+            "bugText": "_init_",
+            "fixText": "__init__",
+            "line": 2,
+            "hint": "언더스코어가 하나야! __init__은 양쪽에 언더스코어가 2개씩이야. 던더(dunder)!",
+            "errorType": "TypeError",
+            "errorMessage": "Cat() takes no arguments",
+            "koreanHint": "생성자 이름이 틀려서 파이썬이 못 알아봤어. _init_이 아니라 __init__이야!",
+            "options": [
+              { "text": "    def __init__(self, name):", "correct": true, "feedback": "맞아! 양쪽에 언더스코어 2개씩! __init__. 던더(dunder)라고 불러. 이거 진짜 흔한 오타야!" },
+              { "text": "    def _init_(self, name):", "correct": false, "feedback": "지금이랑 같아. 언더스코어가 한 개씩이면 파이썬이 생성자로 인식 못 해!" },
+              { "text": "    def init(self, name):", "correct": false, "feedback": "언더스코어가 아예 없으면 그냥 일반 method야. 특별한 생성자가 아니야!" }
+            ]
+          }
+        ],
+        "successMessage": "찾았어! _init_이 아니라 __init__이야. 양쪽에 언더스코어 2개씩! 이거 진짜 흔한 오타야.",
+        "hintMessage": "__init__의 언더스코어 개수를 잘 세봐. 양쪽에 몇 개씩이지?"
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — __init__ 속성값을 바꿔라",
+      "content": "이 고양이 class에서 초기 배고픔 상태가 True(배고픔)로 되어 있어. 방금 밥을 먹은 고양이를 만들려면?",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "class Cat:\n    def __init__(self, name):\n        self.name = name\n        self.hungry = True\n\nmy_cat = Cat(\"나비\")\nprint(my_cat.hungry)",
+        "question": "밥 먹은 고양이를 만들려면 어떤 줄을 수정해야 할까?",
+        "targetLine": 4,
+        "choices": [
+          { "label": "self.hungry = True", "correct": false, "feedback": "이건 지금이랑 같아. True면 배고픈 거야. 밥 먹었으면?" },
+          { "label": "self.hungry = False", "correct": true, "feedback": "정답! False = 배고프지 않다. attribute 값 하나 바꿨을 뿐인데 세계의 고양이가 배부르게 태어났어." },
+          { "label": "self.hungry = \"밥\"", "correct": false, "feedback": "hungry는 배고픈지 아닌지니까 True/False(bool)가 맞아. 문자열은 어울리지 않아." },
+          { "label": "self.name = False", "correct": false, "feedback": "name은 이름이야! hungry를 바꿔야지, 이름을 False로 바꾸면 안 돼 ㅋㄱㅋㄱㅋ" }
+        ]
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — method의 동작을 바꿔라",
+      "content": "이 전등 class의 switch() method는 켜기만 해. <strong>끄기</strong>도 되게 바꾸려면?",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "class Light:\n    def __init__(self):\n        self.on = False\n    def switch(self):\n        self.on = True\n\nlamp = Light()\nlamp.switch()\nprint(lamp.on)",
+        "question": "지금은 항상 켜지기만 해. 누를 때마다 켜짐/꺼짐이 토글되게 하려면 5번째 줄을 뭘로 바꿔야 할까?",
+        "targetLine": 5,
+        "choices": [
+          { "label": "self.on = True", "correct": false, "feedback": "이건 지금이랑 같아. 무조건 켜지기만 하지, 끌 수가 없어." },
+          { "label": "self.on = not self.on", "correct": true, "feedback": "천재야! not은 True↔False를 뒤집어. 켜져있으면 끄고, 꺼져있으면 켜는 토글이 한 줄로 끝!" },
+          { "label": "self.on = False", "correct": false, "feedback": "이러면 무조건 꺼지기만 해. 토글이 아니라 '끄기 전용'이 돼버려." },
+          { "label": "self.on = self.on", "correct": false, "feedback": "자기 자신을 자기에게 넣으면? 아무것도 안 변해. 의미 없는 법이야." }
+        ]
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "축하해, 이제 현실 세계의 사물을 코드로 만들 수 있어.<br><br>레슨 1에서 자전거를 관찰했지? attribute와 method. 이제 그걸 <code>class Bicycle:</code>로 묶을 수 있게 됐어.<br><br>마지막으로, <strong>배운 걸 전부 합쳐서 RPG라는 작은 세계를 만들자.</strong> 네가 세계의 법을 쓰고, 컴퓨터가 그걸 집행해.",
+      "callout": "관찰 → 분해 → 정의 → 판단 → 반복 → 추상화. 이 전부를 합치는 마지막 여정!",
+      "nextLessonTitle": "레슨 11: 같이 만들자 — RPG 작은 세계"
+    }
+  ]
+}

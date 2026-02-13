@@ -1,0 +1,158 @@
+{
+  "id": 3,
+  "title": "Vocab — 파이썬 키워드는 영어 단어다",
+  "subtitle": "새로운 언어가 아니라, 이미 아는 영어에 불과하다",
+  "icon": "📖",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "레슨 2에서 값의 종류(int, str, bool, float)를 배웠지? 이제 그 값들을 가지고 세계의 법을 쓸 때 필요한 <strong>단어</strong>들을 배울 거야.",
+      "details": "근데 사실 파이썬 키워드는 전부 영어 단어야. print, if, for, while... 전부 이미 아는 단어들이야.",
+      "callout": "파이썬을 배우는 게 아니라, 영어를 컴퓨터가 좋아하는 형식으로 쓰는 걸 배우는 거야."
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "\"출력해\", \"만약\", \"반복해\" — 이걸 영어로 하면?",
+      "details": "출력해 = <strong>print</strong>\n만약 = <strong>if</strong>\n반복해 = <strong>for</strong>\n~하는 동안 = <strong>while</strong>\n정의해 = <strong>def</strong>(define)\n돌려줘 = <strong>return</strong>\n\n...이미 알고 있잖아?",
+      "callout": "파이썬 코드를 읽는다 = 영어 문장을 읽는다. 그 이상도 이하도 아니야."
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "파이썬의 핵심 키워드를 전부 영어로 번역해보자.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>print</span><span class='vocab-ko'>세계가 나에게 말하다</span><span class='vocab-desc'>세계가 나에게 말해줘 (세계 → 나)</span></div><div class='vocab-item'><span class='vocab-en'>input</span><span class='vocab-ko'>내가 세계에 말하다</span><span class='vocab-desc'>내가 세계에 말해 (나 → 세계)</span></div><div class='vocab-item'><span class='vocab-en'>len</span><span class='vocab-ko'>length (길이)</span><span class='vocab-desc'>몇 개인지, 얼마나 긴지 세줘</span></div><div class='vocab-item'><span class='vocab-en'>if</span><span class='vocab-ko'>만약</span><span class='vocab-desc'>조건을 확인해</span></div><div class='vocab-item'><span class='vocab-en'>else</span><span class='vocab-ko'>아니면</span><span class='vocab-desc'>if가 아닐 때</span></div><div class='vocab-item'><span class='vocab-en'>for</span><span class='vocab-ko'>~에 대해 각각</span><span class='vocab-desc'>하나씩 반복</span></div><div class='vocab-item'><span class='vocab-en'>while</span><span class='vocab-ko'>~하는 동안</span><span class='vocab-desc'>조건이 참인 동안 반복</span></div><div class='vocab-item'><span class='vocab-en'>def</span><span class='vocab-ko'>define (정의하다)</span><span class='vocab-desc'>함수를 만들어</span></div><div class='vocab-item'><span class='vocab-en'>return</span><span class='vocab-ko'>돌려주다</span><span class='vocab-desc'>결과를 되돌려줘</span></div><div class='vocab-item'><span class='vocab-en'>class</span><span class='vocab-ko'>분류/설계도</span><span class='vocab-desc'>object의 틀</span></div><div class='vocab-item'><span class='vocab-en'>self</span><span class='vocab-ko'>자기 자신</span><span class='vocab-desc'>object가 자기를 가리킬 때</span></div><div class='vocab-item'><span class='vocab-en'>True / False</span><span class='vocab-ko'>참 / 거짓</span><span class='vocab-desc'>맞다 / 아니다</span></div></div>",
+      "callout": "이것들만 알면 파이썬 코드의 80%를 읽을 수 있어. print/input은 '세계와 대화하는 법', len은 '세계에 뭐가 몇 개인지 세는 법'이야!"
+    },
+    {
+      "type": "think",
+      "title": "() = \"해!\"",
+      "content": "키워드를 알았으니 하나만 더. 파이썬에서 <strong>가장 많이 보이는 기호</strong>가 있어.",
+      "details": "<code>print</code>은 \"출력하다\"라는 행동의 <strong>이름</strong>이야.\n그 자체로는 아무 일도 안 일어나. 이름일 뿐이니까.\n\n그럼 이 행동을 실행시키려면? <strong><code>()</code></strong>를 붙이면 돼.\n\n<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>()</span><span class='vocab-ko'>\"해!\"</span><span class='vocab-desc'>행동을 실행시키는 신호. 이름 뒤에 붙이면 그 행동이 실행돼.</span></div></div>\n\n<pre><code>print       ← 이름만. 아무 일도 안 일어남.\nprint()     ← \"출력해!\" 실행됨!\nprint(\"hello\")  ← \"hello를 출력해!\"</code></pre>\n\n<code>()</code> 안에 뭔가 넣으면 <strong>\"이걸 가지고 해!\"</strong>라는 뜻이야.\n\n<pre><code>len(\"hello\")    ← \"hello의 길이를 알려줘!\"\ninput(\"이름: \")  ← \"이름: 이라고 물어봐!\"</code></pre>\n\n정리하면:\n<strong>이름</strong> = 행동이 뭔지\n<strong>()</strong> = 그 행동을 실행해!\n<strong>() 안의 값</strong> = 이걸 가지고 해!",
+      "callout": "() = \"해!\". 이름 뒤에 ()를 붙이면 그 행동이 실행돼. 앞으로 파이썬 코드에서 가장 많이 보게 될 기호야."
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "영어 문장이 파이썬 코드로 어떻게 바뀌는지 봐봐.",
+      "details": "<pre><code># 영어: print \"Hello\" to the screen\nprint(\"Hello\")\n\n# 영어: length of \"hello\" → 5\nlen(\"hello\")\n\n# 영어: if age is 25, print \"young\"\n# (== 는 나중에 배워! 지금은 \"같으면\"이라고 읽어)\nif age == 25:\n    print(\"young\")\n\n# 영어: for each item in the menu, print it\nfor item in menu:\n    print(item)\n\n# 영어: define a function called greet\ndef greet(name):\n    return \"Hello, \" + name</code></pre>",
+      "callout": "영어 주석이랑 아래 파이썬 코드가... 거의 같지 않아?"
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "파이썬 코드를 영어 문장으로 읽어보는 연습을 해보자.",
+      "examples": [
+        {
+          "code": "print(\"Hello!\")",
+          "english": "World, say \"Hello!\" to me",
+          "korean": "세계가 나에게 \"Hello!\"라고 말해"
+        },
+        {
+          "code": "if is_raining:",
+          "english": "If it is raining...",
+          "korean": "만약 비가 오면..."
+        },
+        {
+          "code": "for fruit in fruits:",
+          "english": "For each fruit in fruits...",
+          "korean": "fruits의 각 fruit에 대해..."
+        },
+        {
+          "code": "len(\"hello\")",
+          "english": "Length of \"hello\"",
+          "korean": "\"hello\"의 길이 → 5"
+        },
+        {
+          "code": "def open_door(self):",
+          "english": "Define: open door (for self)",
+          "korean": "정의해: 문 열기 (자기 자신의)"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐",
+      "content": "코드를 보고 뜻을 맞추고, 뜻을 보고 코드를 맞춰봐! 영어처럼 읽으면 답이 보여.",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "파이썬 코드와 뜻을 연결해봐! 7문제 전부 맞춰야 해~",
+        "questions": [
+          {
+            "direction": "code-to-meaning",
+            "question": "print(\"Hello\")",
+            "choices": [
+              { "text": "세계가 나에게 \"Hello\"라고 말해", "correct": true, "feedback": "딩동댕! print는 세계의 입이야. 세계가 너한테 말을 거는 거지." },
+              { "text": "저장해", "correct": false, "feedback": "저장은 변수에 넣을 때야. print는 대화하는 거지, 기억하는 게 아니야." },
+              { "text": "삭제해", "correct": false, "feedback": "삭제...? 파이썬은 그렇게 무자비하지 않아." }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "if age == 25:",
+            "choices": [
+              { "text": "만약 나이가 25이면", "correct": true, "feedback": "완벽! if = 만약. 영어 그대로잖아? (==는 나중에 자세히 배울 거야!)" },
+              { "text": "나이를 25로 바꿔", "correct": false, "feedback": "바꾸려면 age = 25야. ==는 비교, =는 할당! 이건 나중에 자세히 배워~" },
+              { "text": "나이가 25가 될 때까지", "correct": false, "feedback": "그건 while이 할 일이야. if는 한 번만 물어봐." }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "for item in menu:",
+            "choices": [
+              { "text": "메뉴의 각 항목에 대해", "correct": true, "feedback": "정답! for each item in menu... 영어 문장이랑 똑같지?" },
+              { "text": "메뉴를 만들어", "correct": false, "feedback": "만드는 건 menu = [...]이지. for는 하나씩 꺼내보는 거야." },
+              { "text": "메뉴에서 item을 삭제해", "correct": false, "feedback": "for는 구경만 해. 손대지 않아." }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "len(\"hello\")",
+            "choices": [
+              { "text": "\"hello\"의 길이를 세줘 → 5", "correct": true, "feedback": "맞아! len = length = 길이. 글자가 몇 개인지 세는 거야." },
+              { "text": "\"hello\"를 출력해", "correct": false, "feedback": "출력은 print가 하는 일이야. len은 길이를 세는 거지!" },
+              { "text": "\"hello\"를 입력받아", "correct": false, "feedback": "입력은 input이야. len은 '몇 개?'를 알려주는 거야." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "만약 비가 오면...",
+            "choices": [
+              { "text": "if is_raining:", "correct": true, "feedback": "맞아! '만약' = if. 심지어 영어 어순도 같아." },
+              { "text": "for is_raining:", "correct": false, "feedback": "for는 반복이야. 비가 계속 오게 만들 셈이야?" },
+              { "text": "while is_raining:", "correct": false, "feedback": "while은 '~하는 동안'이야. 비슷하지만 의미가 달라!" }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "인사하는 행동을 정의해",
+            "choices": [
+              { "text": "def greet():", "correct": true, "feedback": "정확해! def = define = 정의하다. 새로운 행동을 만드는 거야." },
+              { "text": "print(greet)", "correct": false, "feedback": "print는 보여주는 거야. 행동을 '만드는' 건 def!" },
+              { "text": "return greet", "correct": false, "feedback": "return은 결과를 돌려주는 거지, 행동을 만드는 게 아니야." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "결과를 돌려줘",
+            "choices": [
+              { "text": "return result", "correct": true, "feedback": "완벽! return = 돌려주다. 함수가 일을 끝내고 결과를 건네는 거야." },
+              { "text": "print(result)", "correct": false, "feedback": "print는 세계가 나에게 말하는 거야. 돌려주는 건 return!" },
+              { "text": "def result:", "correct": false, "feedback": "def는 새로 만드는 거야. 결과를 '돌려주는' 건 return이지." }
+            ]
+          }
+        ],
+        "successMessage": "7/7 전부 맞췄어! 🎯 파이썬 코드 읽기, 이제 어렵지 않지?",
+        "hintMessage": "파이썬 키워드를 영어로 번역해보면 답이 나와!"
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "단어를 알았으니 이제 세계의 <strong>첫 번째 법</strong>을 써볼 거야.<br><br><code>=</code> 하나로 세계에 무언가를 만드는 거야. <code>name = \"Kim\"</code> — 이러면 세계에 name이라는 것이 생겨.<br><br>이게 바로 레슨 1에서 봤던 <strong>attribute</strong>를 코드로 쓰는 방법이야.",
+      "callout": "단어를 알았으니 이제 문장을 쓸 차례야. 세계에 무언가를 만드는 첫 번째 법, 변수 할당!",
+      "nextLessonTitle": "레슨 4: Attribute — 사물의 특징을 표현하라"
+    }
+  ]
+}

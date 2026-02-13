@@ -1,0 +1,293 @@
+{
+  "id": 4,
+  "title": "Attribute — 사물의 특징을 표현하라",
+  "subtitle": "변수와 할당, 달걀판의 시작",
+  "icon": "🥚",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "레슨 3에서 파이썬 단어들을 배웠지? 이제 그 단어로 세계의 <strong>첫 번째 법</strong>을 써볼 거야.",
+      "details": "레슨 1에서 자전거의 attribute를 봤잖아. 색깔은 <code>\"red\"</code>(str), 바퀴는 <code>2</code>(int)... 이 특징들을 코드로 표현하려면? 값을 어딘가에 저장해야 해.",
+      "callout": "그 '어딘가'가 바로 변수(variable)야. 달걀판의 칸 하나라고 생각해!"
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "달걀판을 떠올려봐. 칸이 있고, 각 칸에 달걀을 넣잖아?",
+      "details": "변수도 똑같아.\n\n<strong>칸 = 변수</strong> (이름표를 붙여)\n<strong>달걀 = 값</strong> (숫자, 글자, 참/거짓)\n\n칸에 이름표를 붙이고 값을 넣는 것 = <strong>할당(assignment)</strong>\n\n<hr>\n\n이 달걀판은 <strong>네가 만든 작은 세계의 현재 모습</strong>이야.\n\n코드 한 줄(법)을 집행할 때마다 달걀판이 바뀌어 — 세계가 변하는 거지.",
+      "callout": "= 기호는 수학의 '같다'가 아니라, '넣는다(is)'라는 뜻이야!"
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "변수 할당은 영어 문장과 거의 같아.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>name = \"Kim\"</span><span class='vocab-ko'>이름은 \"Kim\"이다</span><span class='vocab-desc'>name is \"Kim\"</span></div><div class='vocab-item'><span class='vocab-en'>age = 25</span><span class='vocab-ko'>나이는 25다</span><span class='vocab-desc'>age is 25</span></div><div class='vocab-item'><span class='vocab-en'>is_student = True</span><span class='vocab-ko'>학생인가? 맞다</span><span class='vocab-desc'>is student? True</span></div></div>",
+      "callout": "= 를 'is'로 읽으면 영어 문장이 돼!"
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "파이썬에서 변수를 만드는 건 이렇게 간단해.",
+      "details": "<pre><code>name = \"Kim\"         # 이름은 Kim이다\nage = 25             # 나이는 25다\nis_student = True    # 학생인가? 맞다\nheight = 175.5       # 키는 175.5다</code></pre>",
+      "callout": "변수 이름은 내 맘대로 정할 수 있어. 단, 영어로, 의미 있게!"
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "오른쪽에 보이는 달걀판이 <strong>세계의 현재 상태</strong>야.",
+      "details": "\"다음 줄\" 버튼을 눌러봐. 법(코드)을 한 줄 집행할 때마다 달걀판이 바뀌는 게 보일 거야!",
+      "visualization": {
+        "code": ["name = \"Kim\"", "age = 25", "is_student = True"],
+        "filename": "profile.py",
+        "steps": [
+          {
+            "line": 1,
+            "effects": [
+              { "action": "assign", "variable": "name", "value": "Kim", "type": "str" }
+            ]
+          },
+          {
+            "line": 2,
+            "effects": [
+              { "action": "assign", "variable": "age", "value": 25, "type": "int" }
+            ]
+          },
+          {
+            "line": 3,
+            "effects": [
+              { "action": "assign", "variable": "is_student", "value": true, "type": "bool" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "python",
+      "title": "세계의 상태를 바꾸는 법 — 연산자",
+      "content": "세계에 <code>age = 25</code>라는 법을 만들었어. 그런데 생일이 지나면? 나이가 바뀌어야지.",
+      "details": "세계의 상태를 바꾸려면 <strong>연산자</strong>가 필요해. 사칙연산이야, 별거 없어.\n\n<pre><code>age = 25\nage = age + 1    # 25 + 1 = 26. 생일 축하해!</code></pre>\n\n오른쪽을 <strong>먼저 계산</strong>하고, 그 결과를 왼쪽 칸에 넣는 거야.\n\n<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>+</span><span class='vocab-ko'>더하기</span><span class='vocab-desc'>age + 1 → 나이를 1 올려</span></div><div class='vocab-item'><span class='vocab-en'>-</span><span class='vocab-ko'>빼기</span><span class='vocab-desc'>battery - 5 → 배터리 5 줄여</span></div><div class='vocab-item'><span class='vocab-en'>*</span><span class='vocab-ko'>곱하기</span><span class='vocab-desc'>price * 2 → 가격을 두 배로</span></div><div class='vocab-item'><span class='vocab-en'>/</span><span class='vocab-ko'>나누기</span><span class='vocab-desc'>pizza / 4 → 피자를 4등분</span></div></div>\n\n그리고 <strong>게으른 프로그래머의 단축키</strong>가 있어:\n\n<pre><code>age = age + 1    # 이거 너무 길잖아\nage += 1          # 같은 뜻. 짧고 쿨하지?</code></pre>\n\n<code>+=</code>는 \"현재 값에 더해서 다시 넣어\"라는 뜻이야. <code>-=</code>, <code>*=</code>, <code>/=</code>도 같은 원리.",
+      "callout": "x = x + 5 는 수학이 아니야! \"x의 현재 값에 5를 더해서 다시 x에 넣어\"라는 뜻. += 는 그 줄임말이고."
+    },
+    {
+      "type": "watch",
+      "title": "연산자로 세계가 변하는 걸 봐",
+      "content": "달걀판에서 값이 <strong>바뀌는 과정</strong>을 눈으로 봐. 같은 칸의 값이 변하는 거야!",
+      "details": "\"다음 줄\" 버튼을 눌러봐. age가 어떻게 변하는지 달걀판을 지켜봐!",
+      "visualization": {
+        "code": ["age = 25", "age = age + 1", "age += 1", "score = 100", "score -= 30", "score *= 2"],
+        "filename": "operators.py",
+        "steps": [
+          {
+            "line": 1,
+            "effects": [
+              { "action": "assign", "variable": "age", "value": 25, "type": "int" }
+            ]
+          },
+          {
+            "line": 2,
+            "effects": [
+              { "action": "assign", "variable": "age", "value": 26, "type": "int" }
+            ]
+          },
+          {
+            "line": 3,
+            "effects": [
+              { "action": "assign", "variable": "age", "value": 27, "type": "int" }
+            ]
+          },
+          {
+            "line": 4,
+            "effects": [
+              { "action": "assign", "variable": "score", "value": 100, "type": "int" }
+            ]
+          },
+          {
+            "line": 5,
+            "effects": [
+              { "action": "assign", "variable": "score", "value": 70, "type": "int" }
+            ]
+          },
+          {
+            "line": 6,
+            "effects": [
+              { "action": "assign", "variable": "score", "value": 140, "type": "int" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "practice",
+      "title": "달걀판 예측하기",
+      "content": "코드를 머릿속으로 실행해봐. 컴퓨터처럼 위에서 아래로, 한 줄씩!",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "코드가 전부 실행된 후, 달걀판에 뭐가 들어있을까?",
+        "questions": [
+          {
+            "code": ["x = 10", "x = x * 2", "x += 3"],
+            "question": "x의 최종 값은?",
+            "choices": [
+              { "text": "23", "correct": true, "feedback": "정확해! x = 10 → x = 10 * 2 = 20 → x = 20 + 3 = 23. 완벽하게 추적했어." },
+              { "text": "25", "correct": false, "feedback": "순서를 다시 봐! x * 2 먼저, 그 다음 += 3이야. 10 * 2 = 20, 20 + 3 = 23!" },
+              { "text": "13", "correct": false, "feedback": "* 2를 건너뛴 것 같은데? 위에서 아래로 한 줄씩! 10 → 20 → 23이야." }
+            ]
+          },
+          {
+            "code": ["hp = 100", "hp -= 25", "hp -= 10", "hp += 5"],
+            "question": "hp의 최종 값은?",
+            "choices": [
+              { "text": "70", "correct": true, "feedback": "딩동댕! 100 - 25 = 75, 75 - 10 = 65, 65 + 5 = 70. RPG 캐릭터 체력 관리 같지 않아?" },
+              { "text": "65", "correct": false, "feedback": "마지막 줄을 빼먹었어! hp += 5로 5만큼 회복해. 65 + 5 = 70이야." },
+              { "text": "80", "correct": false, "feedback": "중간 계산이 좀 꼬인 것 같아. 천천히 해봐: 100 → 75 → 65 → 70!" }
+            ]
+          },
+          {
+            "code": ["price = 5000", "price = price / 2", "price *= 3"],
+            "question": "price의 최종 값은?",
+            "choices": [
+              { "text": "7500", "correct": true, "feedback": "맞아! 5000 / 2 = 2500, 2500 * 3 = 7500. 반값 세일 후 3배 인상... 장사의 신이네." },
+              { "text": "2500", "correct": false, "feedback": "/ 2 까지는 맞아! 근데 마지막 줄 *= 3이 남아있어. 2500 * 3 = 7500이야." },
+              { "text": "10000", "correct": false, "feedback": "순서를 다시 봐! 먼저 / 2로 반을 만들고(2500), 그 다음 * 3을 해(7500)." }
+            ]
+          }
+        ],
+        "successMessage": "전부 맞췄어! 🧠 너 지금 머릿속에 컴퓨터가 하나 돌아가고 있어. 이게 프로그래밍적 사고야.",
+        "hintMessage": "위에서 아래로, 한 줄씩! 오른쪽을 먼저 계산하고, 결과를 왼쪽 칸에 넣어."
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #1",
+      "content": "코드를 읽고 달걀판이 어떻게 될지 맞춰봐! 컴퓨터처럼 생각하는 거야.",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "코드를 읽고 달걀판 상태를 예측해봐! 6문제 전부 맞춰야 해~",
+        "questions": [
+          {
+            "direction": "code-to-meaning",
+            "question": "name = \"Kim\" 실행 후 달걀판 상태는?",
+            "choices": [
+              { "text": "name 칸에 \"Kim\"이 들어간다", "correct": true, "feedback": "정확해! 달걀판에 name이라는 칸이 생기고, 거기에 \"Kim\"이 쏙 들어가는 거야." },
+              { "text": "name이 사라진다", "correct": false, "feedback": "사라지다니... = 는 넣는 거야, 지우는 게 아니야. 달걀판은 그렇게 잔인하지 않아." },
+              { "text": "Kim 칸에 name이 들어간다", "correct": false, "feedback": "거꾸로! = 왼쪽이 칸 이름, 오른쪽이 넣을 값이야. name = \"Kim\"이지, \"Kim\" = name이 아니야." }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "age = 25 → age = 30 실행 후 age의 값은?",
+            "choices": [
+              { "text": "30", "correct": true, "feedback": "맞아! 같은 칸에 새 값을 넣으면 옛날 값은 덮어써져. 달걀판은 칸당 하나만 들어가거든." },
+              { "text": "25", "correct": false, "feedback": "25는 첫 번째 줄의 값이야. 두 번째 줄에서 30으로 바뀌었어. 컴퓨터는 위에서 아래로 읽어!" },
+              { "text": "55 (25+30)", "correct": false, "feedback": "수학 시간이 아니야! = 는 '더하기'가 아니라 '넣기'야. age = 30은 \"age에 30을 넣어\"라는 뜻이야." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "\"나이가 25다\"를 파이썬으로 쓰면?",
+            "choices": [
+              { "text": "age = 25", "correct": true, "feedback": "완벽! = 를 'is'로 읽으면 돼. age is 25. 나이는 25다." },
+              { "text": "age == 25", "correct": false, "feedback": "== 는 '같니?'라고 물어보는 거야. = 는 '넣는 것', == 는 '비교하는 것'. 미묘하지만 완전 다른 녀석이야." },
+              { "text": "25 = age", "correct": false, "feedback": "순서가 반대! 왼쪽이 칸 이름, 오른쪽이 값이야. 25라는 숫자한테 이름표를 붙일 순 없어." }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "color = \"red\" 실행 후, 달걀판에 새로 생기는 건?",
+            "choices": [
+              { "text": "color 칸 (값: \"red\")", "correct": true, "feedback": "딩동댕! 달걀판에 color 이름표가 붙은 칸이 생기고, \"red\"가 들어가." },
+              { "text": "red 칸 (값: color)", "correct": false, "feedback": "반대야! = 왼쪽이 칸 이름이야. color가 이름표, \"red\"가 값!" },
+              { "text": "아무것도 안 생긴다", "correct": false, "feedback": "= 는 칸을 만들고 값을 넣는 거야. 뭔가 반드시 생겨! 달걀판이 빈손으로 돌아갈 일은 없어." }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "x = 10 → x = x + 5 실행 후 x의 값은?",
+            "choices": [
+              { "text": "15", "correct": true, "feedback": "맞아! 방금 배운 연산자야. 오른쪽을 먼저 계산해. x + 5 = 10 + 5 = 15. 그걸 다시 x에 넣는 거야. x += 5 로도 쓸 수 있지!" },
+              { "text": "10", "correct": false, "feedback": "첫 번째 줄은 10이 맞아. 근데 두 번째 줄에서 x + 5를 계산해서 다시 넣었어! 연산자 기억나지?" },
+              { "text": "x + 5 (글자 그대로)", "correct": false, "feedback": "컴퓨터는 계산을 할 줄 알아! x + 5를 보면 \"아, 10 + 5구나\" 하고 15를 넣어." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "\"학생인가? 맞다\"를 파이썬으로 쓰면?",
+            "choices": [
+              { "text": "is_student = True", "correct": true, "feedback": "정답! True는 '맞다', False는 '아니다'. 참/거짓을 저장하는 건 bool 타입이야." },
+              { "text": "is_student = \"True\"", "correct": false, "feedback": "따옴표 붙이면 그냥 글자야! True(참/거짓)랑 \"True\"(글자)는 달라. 달걀판에서 색깔이 다르게 나올걸?" },
+              { "text": "student = Yes", "correct": false, "feedback": "파이썬에 Yes는 없어. 참은 True, 거짓은 False. 대문자 조심!" }
+            ]
+          }
+        ],
+        "successMessage": "6/6 전부 맞췄어! 🥚 달걀판이 이제 네 머릿속에서 돌아가고 있어.",
+        "hintMessage": "= 를 'is'로 읽어봐. 그리고 왼쪽이 칸 이름, 오른쪽이 값이야!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #2",
+      "content": "실생활 상황을 attribute로 바꿔봐! 프로그래머처럼 세계를 보는 연습이야.",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "상황을 보고 올바른 파이썬 코드를 골라봐!",
+        "questions": [
+          {
+            "direction": "meaning-to-code",
+            "question": "키가 175인 사람",
+            "choices": [
+              { "text": "height = 175", "correct": true, "feedback": "완벽! '키'를 영어로 height, 값은 175. 이게 attribute를 코드로 쓰는 거야." },
+              { "text": "175 = height", "correct": false, "feedback": "순서 반대! 숫자한테 이름을 붙이는 게 아니라, 이름표 붙인 칸에 숫자를 넣는 거야." },
+              { "text": "height == 175", "correct": false, "feedback": "== 는 \"같니?\"라고 물어보는 거야. 넣으려면 = 하나만!" }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "배터리가 80%인 핸드폰",
+            "choices": [
+              { "text": "battery = 80", "correct": true, "feedback": "맞아! 배터리 잔량 80을 battery 칸에 넣었어. 핸드폰의 attribute가 만들어진 거야." },
+              { "text": "battery = \"80%\"", "correct": false, "feedback": "따옴표 붙이면 글자가 돼! 80은 숫자(int)로 넣어야 나중에 계산할 수 있어." },
+              { "text": "phone.battery = 80", "correct": false, "feedback": "오 나중에 class 배우면 이렇게 쓰게 돼! 지금은 단순하게 battery = 80이면 충분해." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "배터리가 80에서 75로 줄었다",
+            "choices": [
+              { "text": "battery = 75", "correct": true, "feedback": "정답! 같은 칸에 새 값을 넣으면 끝. 달걀판의 battery 칸이 80에서 75로 바뀌는 거야." },
+              { "text": "battery = 80 - 5", "correct": false, "feedback": "계산 결과는 같지만, 변수 값을 바꿀 때는 새 값을 직접 넣는 게 명확해." },
+              { "text": "battery - 5", "correct": false, "feedback": "이건 계산만 하고 어디에도 안 넣은 거야! = 가 있어야 달걀판이 바뀐다구." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "이름이 \"Park\"인 학생",
+            "choices": [
+              { "text": "name = \"Park\"", "correct": true, "feedback": "딩동댕! 글자는 따옴표로 감싸야 해. name 칸에 \"Park\"이 들어갔어." },
+              { "text": "name = Park", "correct": false, "feedback": "따옴표 없으면 컴퓨터가 Park을 변수 이름으로 찾으려고 해! 글자는 꼭 따옴표로 감싸줘." },
+              { "text": "\"Park\" = name", "correct": false, "feedback": "왼쪽이 칸 이름이야! \"Park\"한테 이름표를 붙일 수는 없어." }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "문이 잠겨있다",
+            "choices": [
+              { "text": "is_locked = True", "correct": true, "feedback": "잠겨있다 = 참(True). 이런 게 바로 bool 타입이야. 레슨 2에서 배운 거 기억나지?" },
+              { "text": "locked = \"yes\"", "correct": false, "feedback": "\"yes\"는 글자야. 참/거짓은 True/False로! 컴퓨터는 yes/no를 True/False로 말해." },
+              { "text": "is_locked = 1", "correct": false, "feedback": "1도 참이라는 뜻으로 쓸 수 있긴 한데... 의미가 명확한 True가 훨씬 낫지!" }
+            ]
+          }
+        ],
+        "successMessage": "5/5 전부 맞췄어! 🎯 세계를 attribute로 보는 눈이 생겼네. 이제 진짜 프로그래머야.",
+        "hintMessage": "현실의 특징을 영어 변수 이름 + 값으로 바꿔봐. = 는 'is'야!"
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "세계에 특징(attribute)을 만들었어. <code>color = \"red\"</code>, <code>wheels = 2</code>... 자전거의 모습이 세계에 생겼지.<br><br>근데 세계의 사물이 그냥 가만히 있으면 재미없잖아? 자전거는 <strong>달려야</strong> 하고, 문은 <strong>열려야</strong> 해.<br><br>다음에 사물의 <strong>행동(method)</strong>을 만드는 법을 배울 거야.",
+      "callout": "attribute = 사물의 특징 (갖고 있는 것). method = 사물의 행동 (할 수 있는 것). 다음엔 행동을 정의하는 거야!",
+      "nextLessonTitle": "레슨 5: Method — 사물의 행동을 정의하라"
+    }
+  ]
+}

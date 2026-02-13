@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Escape — QA 도현 종합 테스트</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      background: #0a0e17;
+      color: #e2e8f0;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    h1 { color: #22d3ee; margin-bottom: 8px; }
+    h2 { color: #94a3b8; font-size: 0.9rem; margin-bottom: 24px; }
+    .suite { margin-bottom: 32px; border: 1px solid #243044; border-radius: 8px; padding: 16px; }
+    .suite__title { color: #22d3ee; font-size: 0.95rem; margin-bottom: 8px; }
+    .test { padding: 6px 12px; border-radius: 4px; margin: 4px 0; font-size: 0.85rem; }
+    .test--pass { background: rgba(74, 222, 128, 0.1); color: #4ade80; }
+    .test--fail { background: rgba(248, 113, 113, 0.1); color: #f87171; }
+    .test--skip { background: rgba(251, 191, 36, 0.1); color: #fbbf24; }
+    .test__detail { font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
+    .summary {
+      position: sticky; top: 0; background: #111827; padding: 16px;
+      border-radius: 8px; margin-bottom: 24px; z-index: 10;
+      border: 1px solid #243044;
+    }
+    .summary__stat { display: inline-block; margin-right: 24px; }
+    .summary__stat--pass { color: #4ade80; }
+    .summary__stat--fail { color: #f87171; }
+    .summary__stat--skip { color: #fbbf24; }
+    .summary__stat--total { color: #22d3ee; }
+    #results { max-width: 900px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div id="results">
+    <h1>Code Escape — QA 도현 종합 테스트</h1>
+    <h2>11-레슨 구조 | totalSteps 검증 | sanitizeHTML 태그 커버리지 | 아이콘 일관성 | StepEngine 콜백 | XSS</h2>
+    <div id="summary" class="summary">실행 중...</div>
+    <div id="test-output"></div>
+  </div>
+
+  <script type="module">
+    // ============================================================
+    // Test Runner
+    // ============================================================
+    const results = { pass: 0, fail: 0, skip: 0, total: 0, suites: [] };
+    let currentSuite = null;
+
+    function suite(name) {
+      currentSuite = { name, tests: [] };
+      results.suites.push(currentSuite);
+    }
+
+    function test(name, fn) {
+      results.total++;
+      try {
+        fn();
+        results.pass++;
+        currentSuite.tests.push({ name, status: 'pass' });
+      } catch (e) {
+        results.fail++;
+        currentSuite.tests.push({ name, status: 'fail', detail: e.message });
+      }
+    }
+
+    async function testAsync(name, fn) {
+      results.total++;
+      try {
+        await fn();
+        results.pass++;
+        currentSuite.tests.push({ name, status: 'pass' });
+      } catch (e) {
+        results.fail++;
+        currentSuite.tests.push({ name, status: 'fail', detail: e.message });
+      }
+    }
+
+    function skip(name, reason) {
+      results.total++;
+      results.skip++;
+      currentSuite.tests.push({ name, status: 'skip', detail: reason });
+    }
+
+    function assert(condition, msg) {
+      if (!condition) throw new Error(msg || 'Assertion failed');
+    }
+
+    function assertEqual(a, b, msg) {
+      if (a !== b) throw new Error(msg || `Expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
+    }
+
+    function assertExists(val, msg) {
+      if (val == null) throw new Error(msg || `Expected value to exist, got ${val}`);
+    }
+
+    function render() {
+      const output = document.getElementById('test-output');
+      const summary = document.getElementById('summary');
+
+      summary.innerHTML = `
+        <span class="summary__stat summary__stat--total">Total: ${results.total}</span>
+        <span class="summary__stat summary__stat--pass">Pass: ${results.pass}</span>
+        <span class="summary__stat summary__stat--fail">Fail: ${results.fail}</span>
+        <span class="summary__stat summary__stat--skip">Skip: ${results.skip}</span>
+      `;
+
+      output.innerHTML = results.suites.map(s => `
+        <div class="suite">
+          <div class="suite__title">${s.name}</div>
+          ${s.tests.map(t => `
+            <div class="test test--${t.status}">
+              ${t.status === 'pass' ? '✓' : t.status === 'fail' ? '✗' : '⊘'} ${t.name}
+              ${t.detail ? `<div class="test__detail">${t.detail}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    // Import Modules
+    // ============================================================
+    import CodePanel from '../js/codePanel.js';
+    import EggCarton from '../js/eggCarton.js';
+    import LoopStack from '../js/loopStack.js';
+    import StepEngine from '../js/engine/stepEngine.js';
+    import CodeValidator from '../js/codeValidator.js';
+    import Codex from '../js/codex.js';
+    import LessonManager from '../js/lessonManager.js';
+    import LESSON_INDEX from '../js/lessons/lessonIndex.js';
+
+    // Helper: 임시 DOM 컨테이너 생성
+    function createContainer(id) {
+      const el = document.createElement('div');
+      el.id = id;
+      el.style.display = 'none';
+      document.body.appendChild(el);
+      return el;
+    }
+
+    // ============================================================
+    // 1. totalSteps 일관성 검증 (Task #218)
+    //    lessonIndex.js의 totalSteps와 실제 JSON steps.length 비교
+    // ============================================================
+    suite('1. totalSteps 일관성 검증 (lessonIndex vs JSON)');
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: totalSteps(${lesson.totalSteps}) === JSON steps.length`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        const actual = data.steps.length;
+        assertEqual(lesson.totalSteps, actual,
+          `lessonIndex totalSteps=${lesson.totalSteps}, JSON steps.length=${actual} — 불일치!`);
+      });
+    }
+
+    // ============================================================
+    // 1-1. 레슨 수 11개 확인 + 동적 Step Indicator 검증
+    // ============================================================
+    suite('1-1. 11-레슨 구조 및 Step Indicator 동적 렌더링');
+
+    test('LESSON_INDEX에 11개 레슨 존재', () => {
+      assertEqual(LESSON_INDEX.length, 11, `레슨 수가 11이어야 함, 실제: ${LESSON_INDEX.length}`);
+    });
+
+    test('레슨 6이 Scope(블랙박스) 레슨인지', () => {
+      const lesson6 = LESSON_INDEX.find(l => l.id === 6);
+      assertExists(lesson6, '레슨 6이 존재해야 함');
+      assert(lesson6.title.includes('Scope') || lesson6.title.includes('블랙박스'),
+        `레슨 6 제목에 Scope 또는 블랙박스 포함해야 함: ${lesson6.title}`);
+    });
+
+    // Step Indicator는 이제 동적이므로, JSON에 있는 모든 step type이 유효한지만 확인
+    const ALL_VALID_STEP_TYPES = ['why', 'think', 'english', 'python', 'watch', 'practice', 'bridge', 'complete', 'concept', 'applying', 'bugHunter', 'predict'];
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: 모든 step type이 유효`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        const invalidTypes = [];
+        for (let i = 0; i < data.steps.length; i++) {
+          if (!ALL_VALID_STEP_TYPES.includes(data.steps[i].type)) {
+            invalidTypes.push(`step ${i}: "${data.steps[i].type}"`);
+          }
+        }
+        if (invalidTypes.length > 0) {
+          throw new Error(`유효하지 않은 step type: ${invalidTypes.join(', ')}`);
+        }
+      });
+    }
+
+    // ============================================================
+    // 2. StepEngine 콜백 배열 패턴 검증
+    //    onStep, onComplete 등이 배열 기반 — 모든 리스너 호출
+    // ============================================================
+    suite('2. StepEngine 콜백 배열 패턴 검증');
+
+    test('onStep에 두 개 콜백을 등록하면 둘 다 호출됨', () => {
+      // 기존 리스너 정리
+      StepEngine.onStep(null);
+
+      let called1 = false;
+      let called2 = false;
+
+      StepEngine.onStep(() => { called1 = true; });
+      StepEngine.onStep(() => { called2 = true; });
+
+      const container = createContainer('test-code-panel');
+      CodePanel.init('#test-code-panel');
+      const eggContainer = createContainer('test-egg-carton');
+      EggCarton.init('#test-egg-carton');
+
+      StepEngine.connect({ codePanel: CodePanel, eggCarton: EggCarton, loopStack: null });
+      StepEngine.loadSteps({
+        code: ['x = 1'],
+        steps: [{ line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }] }],
+      });
+      StepEngine.nextStep();
+
+      assert(called1, '첫 번째 onStep 콜백이 호출되어야 함');
+      assert(called2, '두 번째 onStep 콜백이 호출되어야 함');
+
+      // 정리
+      StepEngine.reset();
+      StepEngine.onStep(null);
+    });
+
+    test('onComplete에 두 개 콜백을 등록하면 둘 다 호출됨', () => {
+      StepEngine.onComplete(null);
+
+      let called1 = false;
+      let called2 = false;
+
+      StepEngine.onComplete(() => { called1 = true; });
+      StepEngine.onComplete(() => { called2 = true; });
+
+      // 리스너 배열에 2개 등록되었는지 확인
+      assertEqual(StepEngine._onCompleteListeners.length, 2, '리스너 2개 등록');
+
+      // 내부 호출 시뮬레이션
+      for (const fn of StepEngine._onCompleteListeners) fn();
+
+      assert(called1, '첫 번째 onComplete 콜백이 호출되어야 함');
+      assert(called2, '두 번째 onComplete 콜백이 호출되어야 함');
+
+      StepEngine.onComplete(null);
+    });
+
+    test('onReset에 두 개 콜백을 등록하면 둘 다 호출됨', () => {
+      StepEngine.onReset(null);
+
+      let called1 = false;
+      let called2 = false;
+
+      StepEngine.onReset(() => { called1 = true; });
+      StepEngine.onReset(() => { called2 = true; });
+
+      for (const fn of StepEngine._onResetListeners) fn();
+
+      assert(called1, '첫 번째 onReset 콜백이 호출되어야 함');
+      assert(called2, '두 번째 onReset 콜백이 호출되어야 함');
+
+      StepEngine.onReset(null);
+    });
+
+    test('onStep(null)로 모든 리스너 제거', () => {
+      StepEngine.onStep(null);
+      StepEngine.onStep(() => {});
+      StepEngine.onStep(() => {});
+      assertEqual(StepEngine._onStepListeners.length, 2, '2개 등록됨');
+
+      StepEngine.onStep(null);
+      assertEqual(StepEngine._onStepListeners.length, 0, 'null로 전부 제거');
+    });
+
+    test('해제 함수로 특정 리스너만 제거 가능', () => {
+      StepEngine.onStep(null);
+
+      let called1 = false;
+      let called2 = false;
+
+      const off1 = StepEngine.onStep(() => { called1 = true; });
+      StepEngine.onStep(() => { called2 = true; });
+
+      // 첫 번째만 해제
+      off1();
+      assertEqual(StepEngine._onStepListeners.length, 1, '1개만 남음');
+
+      for (const fn of StepEngine._onStepListeners) fn();
+      assert(!called1, '해제된 콜백은 호출되지 않아야 함');
+      assert(called2, '남은 콜백은 호출되어야 함');
+
+      StepEngine.onStep(null);
+    });
+
+    // ============================================================
+    // 3. 레슨 JSON content 필드 HTML 태그 검증
+    //    lessonUI.js에서 innerHTML로 삽입되므로 잠재적 XSS 위험
+    // ============================================================
+    suite('3. 레슨 JSON content 필드 위험 HTML 태그 검증');
+
+    const DANGEROUS_PATTERNS = [
+      /<script/i,
+      /on\w+\s*=/i,        // onclick=, onerror= 등 이벤트 핸들러
+      /javascript:/i,
+      /<iframe/i,
+      /<object/i,
+      /<embed/i,
+      /<form/i,
+    ];
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: content/details/callout에 위험 HTML 없음`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        const issues = [];
+
+        for (let i = 0; i < data.steps.length; i++) {
+          const step = data.steps[i];
+          const fields = ['content', 'details', 'callout'];
+
+          for (const field of fields) {
+            if (typeof step[field] !== 'string') continue;
+            for (const pattern of DANGEROUS_PATTERNS) {
+              if (pattern.test(step[field])) {
+                issues.push(`스텝 ${i} ${field}: ${pattern} 매칭됨`);
+              }
+            }
+          }
+        }
+
+        if (issues.length > 0) {
+          throw new Error(`위험 HTML 발견:\n${issues.join('\n')}`);
+        }
+      });
+    }
+
+    // ============================================================
+    // 4. sanitizeHTML ALLOWED_TAGS 커버리지 검증 (Task #219)
+    //    레슨 JSON에서 실제 사용하는 HTML 태그가 ALLOWED_TAGS에 포함되는지
+    // ============================================================
+    suite('4. sanitizeHTML ALLOWED_TAGS 커버리지 검증');
+
+    // 현재 lessonUI.js의 ALLOWED_TAGS (코드에서 확인한 값 — h3, p, ul, li 추가됨)
+    const CURRENT_ALLOWED_TAGS = new Set([
+      'strong', 'code', 'pre', 'br', 'div', 'hr',
+      'table', 'tr', 'th', 'td', 'span',
+      'h3', 'p', 'ul', 'li',
+    ]);
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: HTML 태그가 모두 ALLOWED_TAGS에 포함`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        const missingTags = new Set();
+
+        for (const step of data.steps) {
+          for (const field of ['content', 'details', 'callout']) {
+            if (typeof step[field] !== 'string') continue;
+            // 모든 HTML 여는 태그 추출
+            const tagMatches = step[field].matchAll(/<([a-z][a-z0-9]*)\b/gi);
+            for (const m of tagMatches) {
+              const tag = m[1].toLowerCase();
+              if (!CURRENT_ALLOWED_TAGS.has(tag)) {
+                missingTags.add(tag);
+              }
+            }
+          }
+        }
+
+        if (missingTags.size > 0) {
+          throw new Error(
+            `ALLOWED_TAGS에 없는 태그 발견: [${[...missingTags].join(', ')}]. ` +
+            `sanitizeHTML이 이 태그를 제거하여 렌더링이 깨짐!`
+          );
+        }
+      });
+    }
+
+    // ============================================================
+    // 5. lessonIndex.js 메타데이터 일관성 검증
+    // ============================================================
+    suite('5. lessonIndex.js 메타데이터 일관성');
+
+    test('모든 레슨에 locked 속성이 명시적으로 있는지', () => {
+      const missing = LESSON_INDEX.filter(l => l.locked === undefined);
+      if (missing.length > 0) {
+        throw new Error(
+          `locked 속성 누락: 레슨 ${missing.map(l => l.id).join(', ')}. ` +
+          `동작은 정상이지만 명시적이지 않아 혼란 유발 가능`
+        );
+      }
+    });
+
+    test('레슨 ID가 1부터 연속적인지', () => {
+      const ids = LESSON_INDEX.map(l => l.id).sort((a, b) => a - b);
+      for (let i = 0; i < ids.length; i++) {
+        assertEqual(ids[i], i + 1, `ID ${ids[i]}가 ${i + 1} 위치에 있어야 함`);
+      }
+    });
+
+    test('모든 레슨에 필수 필드 존재', () => {
+      const required = ['id', 'title', 'subtitle', 'icon', 'file', 'totalSteps'];
+      for (const lesson of LESSON_INDEX) {
+        for (const field of required) {
+          assertExists(lesson[field], `레슨 ${lesson.id}: ${field} 필드 없음`);
+        }
+      }
+    });
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: JSON의 id와 lessonIndex의 id 일치`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        assertEqual(data.id, lesson.id,
+          `lessonIndex id=${lesson.id}, JSON id=${data.id} (파일: ${lesson.file})`);
+      });
+    }
+
+    // ============================================================
+    // 6. StepEngine 스냅샷 되감기 정확성
+    // ============================================================
+    suite('6. StepEngine 스냅샷 되감기');
+
+    test('prevStep 후 스냅샷이 이전 상태로 정확히 복원되는지', () => {
+      const container1 = createContainer('test-cp-snap');
+      const container2 = createContainer('test-ec-snap');
+      CodePanel.init('#test-cp-snap');
+      EggCarton.init('#test-ec-snap');
+
+      StepEngine.connect({ codePanel: CodePanel, eggCarton: EggCarton, loopStack: null });
+      StepEngine.loadSteps({
+        code: ['x = 1', 'x = 2', 'y = 3'],
+        steps: [
+          { line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }] },
+          { line: 2, effects: [{ action: 'assign', variable: 'x', value: 2, type: 'int' }] },
+          { line: 3, effects: [{ action: 'assign', variable: 'y', value: 3, type: 'int' }] },
+        ],
+      });
+
+      // 3스텝 모두 실행
+      StepEngine.nextStep();
+      StepEngine.nextStep();
+      StepEngine.nextStep();
+
+      assertEqual(StepEngine.getState().currentStep, 2, '현재 스텝이 2여야 함');
+
+      // 한 칸 되감기
+      StepEngine.prevStep();
+      const state = StepEngine.getState();
+      assertEqual(state.currentStep, 1, '되감기 후 스텝이 1이어야 함');
+      assertEqual(state.currentLine, 2, '되감기 후 라인이 2여야 함');
+
+      // 스냅샷의 변수 확인
+      const snap = StepEngine._snapshots[1];
+      assert(snap.variables.has('x'), '스냅샷에 x 존재해야 함');
+      assertEqual(snap.variables.get('x').value, 2, 'x는 2여야 함');
+      assert(!snap.variables.has('y'), '스냅샷에 y가 없어야 함 (아직 실행 안 됨)');
+
+      StepEngine.reset();
+      StepEngine.onStep(null);
+      StepEngine.onComplete(null);
+      StepEngine.onReset(null);
+    });
+
+    test('reset 후 상태가 초기화되는지', () => {
+      StepEngine.loadSteps({
+        code: ['x = 1'],
+        steps: [{ line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }] }],
+      });
+      StepEngine.nextStep();
+      StepEngine.reset();
+
+      const state = StepEngine.getState();
+      assertEqual(state.currentStep, -1, '리셋 후 currentStep이 -1이어야 함');
+      assert(!state.isStarted, '리셋 후 isStarted가 false여야 함');
+      assert(!state.isComplete, '리셋 후 isComplete가 false여야 함');
+    });
+
+    // ============================================================
+    // 7. StepEngine 예측 모드 검증
+    // ============================================================
+    suite('7. StepEngine 예측 모드');
+
+    test('예측 모드 ON 시 prediction이 있는 스텝에서 멈추는지', () => {
+      let beforeStepCalled = false;
+
+      StepEngine.onBeforeStep((info) => {
+        beforeStepCalled = true;
+      });
+
+      StepEngine.setPredictionMode(true);
+      StepEngine.loadSteps({
+        code: ['x = 1', 'y = 2'],
+        steps: [
+          { line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }],
+            prediction: { question: '테스트?', choices: ['1', '2'], correctIndex: 0 }
+          },
+          { line: 2, effects: [{ action: 'assign', variable: 'y', value: 2, type: 'int' }] },
+        ],
+      });
+
+      const moved = StepEngine.nextStep();
+      assert(!moved, 'prediction 있는 스텝에서 nextStep이 false 반환해야 함');
+      assert(beforeStepCalled, 'onBeforeStep 콜백이 호출되어야 함');
+      assertEqual(StepEngine.getState().currentStep, -1, '아직 스텝 진행 안 됨');
+
+      // confirmStep으로 진행
+      const confirmed = StepEngine.confirmStep();
+      assert(confirmed, 'confirmStep이 true 반환해야 함');
+      assertEqual(StepEngine.getState().currentStep, 0, '스텝 0으로 진행됨');
+
+      StepEngine.setPredictionMode(false);
+      StepEngine.reset();
+      StepEngine.onBeforeStep(null);
+      StepEngine.onStep(null);
+    });
+
+    test('예측 모드 OFF 시 prediction이 있어도 바로 진행', () => {
+      StepEngine.setPredictionMode(false);
+      StepEngine.loadSteps({
+        code: ['x = 1'],
+        steps: [
+          { line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }],
+            prediction: { question: '테스트?', choices: ['1', '2'], correctIndex: 0 }
+          },
+        ],
+      });
+
+      const moved = StepEngine.nextStep();
+      assert(moved, '예측 모드 OFF면 바로 진행');
+      assertEqual(StepEngine.getState().currentStep, 0, '스텝 0');
+
+      StepEngine.reset();
+    });
+
+    // ============================================================
+    // 8. CodeValidator 패턴 매칭 검증
+    // ============================================================
+    suite('8. CodeValidator 패턴 매칭');
+
+    test('정확한 코드가 정답으로 인식되는지', () => {
+      const validation = {
+        patterns: [
+          { regex: '^\\s*print\\s*\\(\\s*["\']Hello["\']\\s*\\)\\s*$', flags: 'm' },
+        ],
+      };
+      const result = CodeValidator.validate('print("Hello")', validation);
+      assert(result.success, '정답이 통과해야 함');
+    });
+
+    test('틀린 코드가 오답으로 인식되는지', () => {
+      const validation = {
+        patterns: [
+          { regex: '^\\s*print\\s*\\(\\s*["\']Hello["\']\\s*\\)\\s*$', flags: 'm' },
+        ],
+      };
+      const result = CodeValidator.validate('prnt("Hello")', validation);
+      assert(!result.success, '오답이 실패해야 함');
+    });
+
+    test('힌트가 올바른 순서로 반환되는지', () => {
+      const validation = {
+        patterns: [
+          { regex: '^\\s*print\\s*\\(\\s*["\']Hello["\']\\s*\\)\\s*$', flags: 'm' },
+        ],
+        hints: [
+          { check: 'print', message: 'print를 써봐!' },
+          { check: '\\(', message: '괄호 필요!' },
+        ],
+      };
+      const result = CodeValidator.validate('hello', validation);
+      assert(!result.success, '오답');
+      assert(result.hint, '힌트가 있어야 함');
+    });
+
+    // ============================================================
+    // 9. EggCarton 변수 관리 검증
+    // ============================================================
+    suite('9. EggCarton 변수 관리');
+
+    test('addVariable 후 hasVariable이 true', () => {
+      const container = createContainer('test-ec-var');
+      EggCarton.init('#test-ec-var');
+      EggCarton.clearAll();
+
+      EggCarton.addVariable('test_var', 42, 'int');
+      assert(EggCarton.hasVariable('test_var'), 'test_var이 존재해야 함');
+
+      EggCarton.clearAll();
+    });
+
+    test('removeVariable 후 hasVariable이 false', () => {
+      const container = createContainer('test-ec-var2');
+      EggCarton.init('#test-ec-var2');
+      EggCarton.clearAll();
+
+      EggCarton.addVariable('to_remove', 'hello', 'str');
+      assert(EggCarton.hasVariable('to_remove'), '추가 직후 존재');
+      EggCarton.removeVariable('to_remove');
+
+      // removeVariable은 애니메이션 후 삭제이므로 즉시 삭제 확인은 어려울 수 있음
+      // clearAllImmediate으로 테스트
+      EggCarton.clearAllImmediate();
+      assert(!EggCarton.hasVariable('to_remove'), '삭제 후 존재하지 않아야 함');
+    });
+
+    test('updateVariable로 값 변경', () => {
+      const container = createContainer('test-ec-var3');
+      EggCarton.init('#test-ec-var3');
+      EggCarton.clearAllImmediate();
+
+      EggCarton.addVariableImmediate('count', 0, 'int');
+      assert(EggCarton.hasVariable('count'), 'count 존재');
+
+      EggCarton.updateVariable('count', 10, 'int');
+      // 값 변경은 DOM에 반영됨 — 여기서는 에러 없이 호출되는지만 확인
+      assert(EggCarton.hasVariable('count'), '업데이트 후에도 존재');
+
+      EggCarton.clearAllImmediate();
+    });
+
+    // ============================================================
+    // 10. 레슨 JSON 연습문제 구조 일관성
+    // ============================================================
+    suite('10. 레슨 연습문제 구조 일관성');
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: practice 스텝에 exercise 필드 존재`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        const issues = [];
+
+        for (let i = 0; i < data.steps.length; i++) {
+          const step = data.steps[i];
+          if (step.type === 'practice' && !step.exercise) {
+            issues.push(`스텝 ${i}: practice 타입인데 exercise 필드 없음`);
+          }
+        }
+
+        if (issues.length > 0) {
+          throw new Error(issues.join('\n'));
+        }
+      });
+    }
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: watch 스텝에 examples 또는 visualization 존재`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        const issues = [];
+
+        for (let i = 0; i < data.steps.length; i++) {
+          const step = data.steps[i];
+          if (step.type === 'watch' && !step.examples && !step.visualization && !step.fullCode) {
+            issues.push(`스텝 ${i}: watch 타입인데 examples/visualization/fullCode 없음`);
+          }
+        }
+
+        if (issues.length > 0) {
+          throw new Error(issues.join('\n'));
+        }
+      });
+    }
+
+    // ============================================================
+    // 11. LessonManager 진행 상태 관리
+    // ============================================================
+    suite('11. LessonManager 진행 상태');
+
+    test('init 후 getProgress 동작', () => {
+      LessonManager.init();
+      const progress = LessonManager.getProgress();
+      assertExists(progress.total, 'total 존재');
+      assertExists(progress.completed !== undefined, 'completed 존재');
+      assert(progress.total === LESSON_INDEX.length, `total이 ${LESSON_INDEX.length}이어야 함`);
+    });
+
+    test('getLessonIndex가 올바른 수의 레슨 반환', () => {
+      const lessons = LessonManager.getLessonIndex();
+      assertEqual(lessons.length, LESSON_INDEX.length,
+        `getLessonIndex 길이가 ${LESSON_INDEX.length}이어야 함`);
+    });
+
+    test('각 레슨에 completed, locked 필드 포함', () => {
+      const lessons = LessonManager.getLessonIndex();
+      for (const lesson of lessons) {
+        assert(lesson.completed !== undefined, `레슨 ${lesson.id}: completed 없음`);
+        assert(lesson.locked !== undefined, `레슨 ${lesson.id}: locked 없음`);
+      }
+    });
+
+    // ============================================================
+    // 12. StepEngine 자동재생 제어
+    // ============================================================
+    suite('12. StepEngine 자동재생');
+
+    test('autoPlay 시작 시 isPlaying이 true', () => {
+      StepEngine.loadSteps({
+        code: ['x = 1', 'y = 2', 'z = 3'],
+        steps: [
+          { line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }] },
+          { line: 2, effects: [{ action: 'assign', variable: 'y', value: 2, type: 'int' }] },
+          { line: 3, effects: [{ action: 'assign', variable: 'z', value: 3, type: 'int' }] },
+        ],
+      });
+
+      StepEngine.autoPlay(5000); // 긴 간격으로 설정해서 테스트 중 자동 진행 방지
+      assert(StepEngine.getState().isPlaying, 'autoPlay 후 isPlaying이 true');
+
+      StepEngine.stopAutoPlay();
+      assert(!StepEngine.getState().isPlaying, 'stopAutoPlay 후 isPlaying이 false');
+
+      StepEngine.reset();
+    });
+
+    test('이미 완료된 상태에서 autoPlay 시작 불가', () => {
+      StepEngine.loadSteps({
+        code: ['x = 1'],
+        steps: [{ line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }] }],
+      });
+
+      StepEngine.nextStep(); // 마지막 스텝
+      assert(StepEngine.getState().isComplete, '완료 상태');
+
+      StepEngine.autoPlay(1000);
+      assert(!StepEngine.getState().isPlaying, '완료 상태에서 autoPlay 시작 불가');
+
+      StepEngine.reset();
+    });
+
+    // ============================================================
+    // 13. Loop Stack 스냅샷 검증
+    // ============================================================
+    suite('13. Loop Stack 스냅샷');
+
+    test('loop_push/loop_next/loop_pop이 스냅샷에 올바르게 기록', () => {
+      StepEngine.loadSteps({
+        code: ['for i in [1, 2]:', '    print(i)'],
+        steps: [
+          { line: 1, effects: [
+            { action: 'loop_push', loopVar: 'i', iterable: [1, 2], loopType: 'for' },
+            { action: 'assign', variable: 'i', value: 1, type: 'int' },
+          ]},
+          { line: 2, effects: [] },
+          { line: 1, effects: [
+            { action: 'loop_next' },
+            { action: 'assign', variable: 'i', value: 2, type: 'int' },
+          ]},
+          { line: 2, effects: [] },
+          { line: 1, effects: [
+            { action: 'loop_pop' },
+            { action: 'remove', variable: 'i' },
+          ]},
+        ],
+      });
+
+      // 스냅샷 0: loop_push 후
+      const snap0 = StepEngine._snapshots[0];
+      assertEqual(snap0.loopStack.length, 1, '스냅샷 0: loopStack에 1개');
+      assertEqual(snap0.loopStack[0].loopVar, 'i', 'loopVar이 i');
+      assertEqual(snap0.loopStack[0].currentIndex, 0, 'currentIndex 0');
+
+      // 스냅샷 2: loop_next 후
+      const snap2 = StepEngine._snapshots[2];
+      assertEqual(snap2.loopStack.length, 1, '스냅샷 2: loopStack에 1개');
+      assertEqual(snap2.loopStack[0].currentIndex, 1, 'currentIndex 1');
+      assertEqual(snap2.variables.get('i').value, 2, 'i는 2');
+
+      // 스냅샷 4: loop_pop 후
+      const snap4 = StepEngine._snapshots[4];
+      assertEqual(snap4.loopStack.length, 0, '스냅샷 4: loopStack 비어있음');
+      assert(!snap4.variables.has('i'), 'i가 제거됨');
+
+      StepEngine.reset();
+    });
+
+    // ============================================================
+    // 14. Codex 데이터 일관성
+    // ============================================================
+    suite('14. Codex 데이터');
+
+    test('Codex 초기화 후 getTotalCount > 0', () => {
+      Codex.init();
+      assert(Codex.getTotalCount() > 0, '코덱스 항목이 0개');
+    });
+
+    test('모든 Codex 항목에 필수 필드 존재', () => {
+      const entries = Codex.getAllEntries();
+      const requiredFields = ['id', 'keyword', 'category', 'lessonId'];
+      const issues = [];
+
+      for (const entry of entries) {
+        for (const field of requiredFields) {
+          if (!entry[field] && entry[field] !== 0) {
+            issues.push(`항목 '${entry.keyword || entry.id}': ${field} 없음`);
+          }
+        }
+      }
+
+      if (issues.length > 0) {
+        throw new Error(issues.join('\n'));
+      }
+    });
+
+    // ============================================================
+    // 15. 레슨 JSON 상호 참조 (bridge의 nextLessonTitle 확인)
+    // ============================================================
+    suite('15. bridge 스텝 nextLessonTitle 참조');
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: bridge 스텝의 nextLessonTitle 유효`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+
+        for (let i = 0; i < data.steps.length; i++) {
+          const step = data.steps[i];
+          if (step.type === 'bridge' && step.nextLessonTitle) {
+            // 다음 레슨이 실제로 존재하는지
+            const nextLesson = LESSON_INDEX.find(l => l.id === lesson.id + 1);
+            assert(nextLesson,
+              `스텝 ${i}: nextLessonTitle이 있지만 레슨 ${lesson.id + 1}이 없음`);
+          }
+        }
+      });
+    }
+
+    // ============================================================
+    // 16. 아이콘 일관성 검증 (Task #220)
+    //     lessonIndex.js icon과 JSON icon 일치 여부
+    // ============================================================
+    suite('16. 레슨 아이콘 일관성 (lessonIndex vs JSON)');
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: 아이콘 일치 (index: ${lesson.icon})`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        if (data.icon) {
+          assertEqual(lesson.icon, data.icon,
+            `lessonIndex icon="${lesson.icon}", JSON icon="${data.icon}" — 불일치!`);
+        }
+      });
+    }
+
+    // ============================================================
+    // 17. 아이콘 중복 검증
+    //     서로 다른 레슨이 같은 아이콘을 사용하면 사용자 구분 어려움
+    // ============================================================
+    suite('17. 레슨 아이콘 중복 검증');
+
+    test('모든 레슨 아이콘이 고유한지', () => {
+      const iconMap = {};
+      for (const lesson of LESSON_INDEX) {
+        if (!iconMap[lesson.icon]) iconMap[lesson.icon] = [];
+        iconMap[lesson.icon].push(lesson.id);
+      }
+      const duplicates = Object.entries(iconMap).filter(([, ids]) => ids.length > 1);
+      if (duplicates.length > 0) {
+        const msg = duplicates.map(([icon, ids]) =>
+          `아이콘 "${icon}" → 레슨 ${ids.join(', ')}`
+        ).join('; ');
+        throw new Error(`중복 아이콘: ${msg}`);
+      }
+    });
+
+    // ============================================================
+    // 18. 레슨 파일명-ID 매핑 정규화 검증
+    //     lesson{id}.json 파일이 실제로 id와 매칭되는지
+    // ============================================================
+    suite('18. 파일명-ID 매핑 정규화');
+
+    for (const lesson of LESSON_INDEX) {
+      test(`레슨 ${lesson.id}: file이 lesson${lesson.id}.json`, () => {
+        assertEqual(lesson.file, `lesson${lesson.id}.json`,
+          `file="${lesson.file}"이 "lesson${lesson.id}.json"이어야 함`);
+      });
+    }
+
+    // ============================================================
+    // 19. STEP_LABELS/STEP_ICONS 완전성 검증 (Task #235)
+    //     모든 step type에 한글 라벨과 아이콘이 정의되어 있는지
+    // ============================================================
+    suite('19. STEP_LABELS/STEP_ICONS에 모든 step type 포함 여부');
+
+    await testAsync('모든 레슨에서 사용되는 step type이 STEP_LABELS에 정의됨', async () => {
+      // 실제 JSON에서 사용되는 모든 type 수집
+      const usedTypes = new Set();
+      for (const lesson of LESSON_INDEX) {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        for (const step of data.steps) usedTypes.add(step.type);
+      }
+
+      // LessonManager의 getStepData를 통해 라벨 확인
+      const missingLabels = [];
+      for (const type of usedTypes) {
+        // LessonManager 내부 STEP_LABELS에 없으면 type명 그대로 반환됨
+        // 직접 테스트: 한글이 아닌 영어 type명이 라벨로 표시되는지 확인
+        if (/^[a-zA-Z]+$/.test(type)) {
+          // 영어 type명 자체가 라벨이 되면 안 됨 (한글 라벨이 있어야 함)
+          // LessonManager에서 접근 불가하므로 알려진 목록으로 검증
+          const knownLabels = ['why', 'think', 'english', 'python', 'watch', 'practice', 'bridge', 'complete', 'concept', 'applying', 'bugHunter', 'predict'];
+          if (!knownLabels.includes(type)) {
+            missingLabels.push(type);
+          }
+        }
+      }
+      if (missingLabels.length > 0) {
+        throw new Error(
+          `STEP_LABELS에 누락 의심: [${missingLabels.join(', ')}]. ` +
+          `이 type들은 step indicator에 영어 type명 그대로 표시됨`
+        );
+      }
+    });
+
+    // ============================================================
+    // Render Results
+    // ============================================================
+    render();
+  </script>
+</body>
+</html>

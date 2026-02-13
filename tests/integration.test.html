@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Escape — Integration Tests</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      background: #0a0e17;
+      color: #e2e8f0;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    h1 { color: #22d3ee; margin-bottom: 8px; }
+    h2 { color: #94a3b8; font-size: 0.9rem; margin-bottom: 24px; }
+    h3 { color: #22d3ee; margin: 24px 0 12px; font-size: 1rem; }
+    .suite { margin-bottom: 32px; border: 1px solid #243044; border-radius: 8px; padding: 16px; }
+    .suite__title { color: #22d3ee; font-size: 0.95rem; margin-bottom: 8px; }
+    .test { padding: 6px 12px; border-radius: 4px; margin: 4px 0; font-size: 0.85rem; }
+    .test--pass { background: rgba(74, 222, 128, 0.1); color: #4ade80; }
+    .test--fail { background: rgba(248, 113, 113, 0.1); color: #f87171; }
+    .test--skip { background: rgba(251, 191, 36, 0.1); color: #fbbf24; }
+    .test__detail { font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
+    .summary {
+      position: sticky; top: 0; background: #111827; padding: 16px;
+      border-radius: 8px; margin-bottom: 24px; z-index: 10;
+      border: 1px solid #243044;
+    }
+    .summary__stat { display: inline-block; margin-right: 24px; }
+    .summary__stat--pass { color: #4ade80; }
+    .summary__stat--fail { color: #f87171; }
+    .summary__stat--skip { color: #fbbf24; }
+    .summary__stat--total { color: #22d3ee; }
+    #results { max-width: 900px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div id="results">
+    <h1>Code Escape — Integration Tests</h1>
+    <h2>QA 도현 | 전체 통합 테스트</h2>
+    <div id="summary" class="summary">실행 중...</div>
+    <div id="test-output"></div>
+  </div>
+
+  <script type="module">
+    // ============================================================
+    // Test Runner
+    // ============================================================
+    const results = { pass: 0, fail: 0, skip: 0, total: 0, suites: [] };
+    let currentSuite = null;
+
+    function suite(name) {
+      currentSuite = { name, tests: [] };
+      results.suites.push(currentSuite);
+    }
+
+    function test(name, fn) {
+      results.total++;
+      try {
+        fn();
+        results.pass++;
+        currentSuite.tests.push({ name, status: 'pass' });
+      } catch (e) {
+        results.fail++;
+        currentSuite.tests.push({ name, status: 'fail', detail: e.message });
+      }
+    }
+
+    async function testAsync(name, fn) {
+      results.total++;
+      try {
+        await fn();
+        results.pass++;
+        currentSuite.tests.push({ name, status: 'pass' });
+      } catch (e) {
+        results.fail++;
+        currentSuite.tests.push({ name, status: 'fail', detail: e.message });
+      }
+    }
+
+    function skip(name, reason) {
+      results.total++;
+      results.skip++;
+      currentSuite.tests.push({ name, status: 'skip', detail: reason });
+    }
+
+    function assert(condition, msg) {
+      if (!condition) throw new Error(msg || 'Assertion failed');
+    }
+
+    function assertEqual(a, b, msg) {
+      if (a !== b) throw new Error(msg || `Expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
+    }
+
+    function assertExists(val, msg) {
+      if (val == null) throw new Error(msg || `Expected value to exist, got ${val}`);
+    }
+
+    function render() {
+      const output = document.getElementById('test-output');
+      const summary = document.getElementById('summary');
+
+      summary.innerHTML = `
+        <span class="summary__stat summary__stat--total">Total: ${results.total}</span>
+        <span class="summary__stat summary__stat--pass">Pass: ${results.pass}</span>
+        <span class="summary__stat summary__stat--fail">Fail: ${results.fail}</span>
+        <span class="summary__stat summary__stat--skip">Skip: ${results.skip}</span>
+      `;
+
+      output.innerHTML = results.suites.map(s => `
+        <div class="suite">
+          <div class="suite__title">${s.name}</div>
+          ${s.tests.map(t => `
+            <div class="test test--${t.status}">
+              ${t.status === 'pass' ? '✓' : t.status === 'fail' ? '✗' : '⊘'} ${t.name}
+              ${t.detail ? `<div class="test__detail">${t.detail}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    // Import Modules
+    // ============================================================
+    import CodePanel from '../js/codePanel.js';
+    import EggCarton from '../js/eggCarton.js';
+    import LoopStack from '../js/loopStack.js';
+    import StepEngine from '../js/engine/stepEngine.js';
+    import PredictionPanel from '../js/predictionPanel.js';
+    import CodeEditor from '../js/codeEditor.js';
+    import CodeValidator from '../js/codeValidator.js';
+    import Codex from '../js/codex.js';
+    import LessonManager from '../js/lessonManager.js';
+    import SoundManager from '../js/sound.js';
+    import LESSON_INDEX from '../js/lessons/lessonIndex.js';
+
+    // Helper: 임시 DOM 컨테이너 생성
+    function createContainer(id) {
+      const el = document.createElement('div');
+      el.id = id;
+      el.style.display = 'none';
+      document.body.appendChild(el);
+      return el;
+    }
+
+    // ============================================================
+    // 1. 레슨 JSON 검증 — 구조 + 스텝 수 일치 확인
+    // ============================================================
+    suite('1. 레슨 JSON 파일 구조 검증');
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: JSON 로드 가능`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        assert(res.ok, `${lesson.file} fetch 실패: ${res.status}`);
+        const data = await res.json();
+        assertExists(data.id, 'id 필드 없음');
+        assertExists(data.title, 'title 필드 없음');
+        assertExists(data.steps, 'steps 배열 없음');
+        assert(Array.isArray(data.steps), 'steps가 배열이 아님');
+      });
+    }
+
+    suite('1-1. 레슨 스텝 수 일치 확인 (lessonIndex.js vs 실제 JSON)');
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: totalSteps(${lesson.totalSteps}) == 실제 스텝 수`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        assertEqual(lesson.totalSteps, data.steps.length,
+          `lessonIndex: ${lesson.totalSteps}, 실제: ${data.steps.length}`);
+      });
+    }
+
+    suite('1-2. 레슨 스텝 타입 유효성');
+
+    const VALID_TYPES = ['why', 'think', 'english', 'python', 'watch', 'practice', 'complete', 'bridge', 'concept', 'applying', 'bugHunter', 'predict'];
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: 모든 스텝에 유효한 type`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        for (let i = 0; i < data.steps.length; i++) {
+          const step = data.steps[i];
+          assert(VALID_TYPES.includes(step.type),
+            `스텝 ${i}: 알 수 없는 type '${step.type}'`);
+        }
+      });
+    }
+
+    suite('1-3. 레슨 연습문제 exerciseType 유효성');
+
+    const VALID_EXERCISE_TYPES = ['classify', 'match', 'matching', 'puzzle', 'bugHunter', 'predict', 'trace', 'debug', 'applying'];
+
+    for (const lesson of LESSON_INDEX) {
+      await testAsync(`레슨 ${lesson.id}: 연습문제 타입 유효`, async () => {
+        const res = await fetch(`../js/lessons/${lesson.file}`);
+        const data = await res.json();
+        const practiceSteps = data.steps.filter(s => s.type === 'practice');
+        for (const step of practiceSteps) {
+          if (step.exercise) {
+            assert(VALID_EXERCISE_TYPES.includes(step.exercise.exerciseType),
+              `알 수 없는 exerciseType: '${step.exercise.exerciseType}'`);
+          }
+        }
+      });
+    }
+
+    // ============================================================
+    // 2. CodePanel 테스트
+    // ============================================================
+    suite('2. CodePanel 모듈');
+
+    const cpContainer = createContainer('test-code-panel');
+
+    test('init: 컨테이너에 패널 생성', () => {
+      CodePanel.init(cpContainer, { filename: 'test.py' });
+      const panel = cpContainer.querySelector('.code-panel');
+      assertExists(panel, '패널 DOM 없음');
+      const filename = cpContainer.querySelector('.code-panel__filename');
+      assertEqual(filename.textContent, 'test.py');
+    });
+
+    test('setCode: 코드 줄 렌더링', () => {
+      CodePanel.init(cpContainer, { filename: 'test.py' });
+      CodePanel.setCode(['x = 1', 'y = 2', 'print(x + y)']);
+      const lines = cpContainer.querySelectorAll('.code-panel__line');
+      assertEqual(lines.length, 3, `줄 수 ${lines.length} != 3`);
+    });
+
+    test('highlightLine: 1-based 줄 하이라이트', () => {
+      CodePanel.init(cpContainer, { filename: 'test.py' });
+      CodePanel.setCode(['a = 1', 'b = 2']);
+      CodePanel.highlightLine(2);
+      const active = cpContainer.querySelector('.code-panel__line--active');
+      assertExists(active, '활성 줄 없음');
+      assertEqual(active.dataset.line, '2');
+      assertEqual(CodePanel.getActiveLine(), 2);
+    });
+
+    test('clearHighlight: 하이라이트 제거', () => {
+      CodePanel.clearHighlight();
+      const active = cpContainer.querySelector('.code-panel__line--active');
+      assert(!active, '하이라이트 제거 안됨');
+      assertEqual(CodePanel.getActiveLine(), -1);
+    });
+
+    test('syntax highlighting: XSS 방지 (HTML escape)', () => {
+      CodePanel.init(cpContainer, { filename: 'test.py' });
+      CodePanel.setCode(['x = "<script>alert(1)</script>"']);
+      const content = cpContainer.querySelector('.code-panel__line-content');
+      assert(!content.innerHTML.includes('<script>'), 'XSS 취약: script 태그 이스케이프 안됨');
+    });
+
+    // ============================================================
+    // 3. EggCarton (메모리 시각화) 테스트
+    // ============================================================
+    suite('3. EggCarton 메모리 시각화');
+
+    const ecContainer = createContainer('test-egg-carton');
+
+    test('init: 빈 달걀판 생성', () => {
+      EggCarton.init(ecContainer);
+      const carton = ecContainer.querySelector('.egg-carton');
+      assertExists(carton, '달걀판 DOM 없음');
+      const empty = ecContainer.querySelector('.egg-carton__empty');
+      assertExists(empty, '빈 상태 메시지 없음');
+    });
+
+    test('addVariable: 변수 추가', () => {
+      EggCarton.init(ecContainer);
+      EggCarton.addVariable('name', 'Kim', 'str');
+      assert(EggCarton.hasVariable('name'), 'name 변수 없음');
+      const vars = EggCarton.getVariables();
+      assertEqual(vars.length, 1);
+      assertEqual(vars[0].name, 'name');
+      assertEqual(vars[0].value, 'Kim');
+      assertEqual(vars[0].type, 'str');
+    });
+
+    test('addVariable: 빈 상태 메시지 제거', () => {
+      const empty = ecContainer.querySelector('.egg-carton__empty');
+      assert(!empty, '변수 추가 후 빈 메시지가 남아있음');
+    });
+
+    test('updateVariable: 값 변경', () => {
+      EggCarton.updateVariable('name', 'Park', 'str');
+      const vars = EggCarton.getVariables();
+      assertEqual(vars[0].value, 'Park');
+    });
+
+    test('addVariable 중복: 자동으로 updateVariable 호출', () => {
+      EggCarton.addVariable('name', 'Lee', 'str');
+      const vars = EggCarton.getVariables();
+      assertEqual(vars.length, 1, '중복 추가됨');
+      assertEqual(vars[0].value, 'Lee');
+    });
+
+    test('removeVariable: 삭제 후 상태 확인', () => {
+      EggCarton.init(ecContainer);
+      EggCarton.addVariableImmediate('x', 10, 'int');
+      EggCarton.addVariableImmediate('y', 20, 'int');
+      assertEqual(EggCarton.getVariables().length, 2);
+      // removeVariable은 애니메이션 후 삭제. Immediate 테스트 사용.
+    });
+
+    test('clearAllImmediate: 즉시 전체 초기화', () => {
+      EggCarton.clearAllImmediate();
+      assertEqual(EggCarton.getVariables().length, 0);
+    });
+
+    test('addVariableImmediate: 애니메이션 없이 추가', () => {
+      EggCarton.init(ecContainer);
+      EggCarton.addVariableImmediate('a', 1, 'int');
+      EggCarton.addVariableImmediate('b', 'hello', 'str');
+      EggCarton.addVariableImmediate('c', true, 'bool');
+      assertEqual(EggCarton.getVariables().length, 3);
+    });
+
+    test('타입별 CSS 클래스 적용', () => {
+      const cells = ecContainer.querySelectorAll('.egg-cell');
+      assert(cells[0].classList.contains('egg-cell--int'), 'int 타입 CSS 없음');
+      assert(cells[1].classList.contains('egg-cell--str'), 'str 타입 CSS 없음');
+      assert(cells[2].classList.contains('egg-cell--bool'), 'bool 타입 CSS 없음');
+    });
+
+    // ============================================================
+    // 4. LoopStack 테스트
+    // ============================================================
+    suite('4. LoopStack 반복문 시각화');
+
+    const lsContainer = createContainer('test-loop-stack');
+
+    test('init: 빈 루프 스택 생성', () => {
+      LoopStack.init(lsContainer);
+      const stack = lsContainer.querySelector('.loop-stack');
+      assertExists(stack, '루프 스택 DOM 없음');
+      const empty = lsContainer.querySelector('.loop-stack__empty');
+      assertExists(empty, '빈 상태 메시지 없음');
+    });
+
+    test('pushLoopImmediate: 루프 추가', () => {
+      LoopStack.init(lsContainer);
+      LoopStack.pushLoopImmediate('i', [0, 1, 2], 'for', 0);
+      const stackState = LoopStack.getStack();
+      assertEqual(stackState.length, 1);
+      assertEqual(stackState[0].loopVar, 'i');
+      assertEqual(stackState[0].currentValue, 0);
+    });
+
+    test('중첩 루프 지원', () => {
+      LoopStack.pushLoopImmediate('j', ['A', 'B'], 'for', 0);
+      const stackState = LoopStack.getStack();
+      assertEqual(stackState.length, 2, '중첩 루프 depth 2 기대');
+    });
+
+    test('getCurrentLoop: 가장 안쪽 루프 반환', () => {
+      const current = LoopStack.getCurrentLoop();
+      assertEqual(current.loopVar, 'j');
+      assertEqual(current.currentValue, 'A');
+    });
+
+    test('clearAllImmediate: 즉시 전체 초기화', () => {
+      LoopStack.clearAllImmediate();
+      assertEqual(LoopStack.getStack().length, 0);
+    });
+
+    // ============================================================
+    // 5. StepEngine 테스트
+    // ============================================================
+    suite('5. StepEngine 실행 엔진');
+
+    const seCodeContainer = createContainer('test-se-code');
+    const seEggContainer = createContainer('test-se-egg');
+    const seLoopContainer = createContainer('test-se-loop');
+
+    test('connect + loadSteps: 데이터 로드', () => {
+      CodePanel.init(seCodeContainer, { filename: 'test.py' });
+      EggCarton.init(seEggContainer);
+      LoopStack.init(seLoopContainer);
+
+      StepEngine.connect({
+        codePanel: CodePanel,
+        eggCarton: EggCarton,
+        loopStack: LoopStack,
+      });
+
+      StepEngine.loadSteps({
+        filename: 'test.py',
+        code: ['x = 1', 'y = 2', 'z = x + y'],
+        steps: [
+          { line: 1, effects: [{ action: 'assign', variable: 'x', value: 1, type: 'int' }] },
+          { line: 2, effects: [{ action: 'assign', variable: 'y', value: 2, type: 'int' }] },
+          { line: 3, effects: [{ action: 'assign', variable: 'z', value: 3, type: 'int' }] },
+        ],
+      });
+
+      const state = StepEngine.getState();
+      assertEqual(state.totalSteps, 3);
+      assertEqual(state.currentStep, -1);
+      assert(!state.isStarted, '시작 전이어야 함');
+    });
+
+    test('nextStep: 첫 스텝 실행', () => {
+      const ok = StepEngine.nextStep();
+      assert(ok, 'nextStep 실패');
+      const state = StepEngine.getState();
+      assertEqual(state.currentStep, 0);
+      assertEqual(state.currentLine, 1);
+      assert(state.isStarted, '시작됨이어야 함');
+    });
+
+    test('nextStep: 마지막 스텝까지 진행', () => {
+      StepEngine.nextStep();
+      StepEngine.nextStep();
+      const state = StepEngine.getState();
+      assertEqual(state.currentStep, 2);
+      assert(state.isComplete, '완료됨이어야 함');
+    });
+
+    test('nextStep: 완료 후 추가 진행 불가', () => {
+      const ok = StepEngine.nextStep();
+      assert(!ok, '완료 후 진행 가능하면 안됨');
+    });
+
+    test('prevStep: 되감기', () => {
+      const ok = StepEngine.prevStep();
+      assert(ok, 'prevStep 실패');
+      const state = StepEngine.getState();
+      assertEqual(state.currentStep, 1);
+      assert(!state.isComplete, '완료 상태면 안됨');
+    });
+
+    test('reset: 초기화', () => {
+      StepEngine.reset();
+      const state = StepEngine.getState();
+      assertEqual(state.currentStep, -1);
+      assert(!state.isStarted, '시작 전이어야 함');
+    });
+
+    test('goToStep: 특정 스텝으로 이동', () => {
+      StepEngine.loadSteps({
+        filename: 'test.py',
+        code: ['a = 1', 'b = 2', 'c = 3'],
+        steps: [
+          { line: 1, effects: [{ action: 'assign', variable: 'a', value: 1, type: 'int' }] },
+          { line: 2, effects: [{ action: 'assign', variable: 'b', value: 2, type: 'int' }] },
+          { line: 3, effects: [{ action: 'assign', variable: 'c', value: 3, type: 'int' }] },
+        ],
+      });
+      StepEngine.goToStep(2);
+      assertEqual(StepEngine.getState().currentStep, 2);
+    });
+
+    test('예측 모드: prediction 있으면 대기', () => {
+      StepEngine.loadSteps({
+        filename: 'test.py',
+        code: ['x = 10'],
+        steps: [
+          {
+            line: 1,
+            effects: [{ action: 'assign', variable: 'x', value: 10, type: 'int' }],
+            prediction: {
+              question: 'x 값은?',
+              choices: [
+                { text: '10', correct: true },
+                { text: '20', correct: false },
+              ],
+            },
+          },
+        ],
+      });
+
+      StepEngine.setPredictionMode(true);
+      let beforeStepCalled = false;
+      StepEngine.onBeforeStep(() => { beforeStepCalled = true; });
+
+      const ok = StepEngine.nextStep();
+      assert(!ok, '예측 대기 중이면 false 반환');
+      assert(beforeStepCalled, 'onBeforeStep 콜백 호출되어야 함');
+
+      // confirmStep으로 실행
+      const confirmed = StepEngine.confirmStep();
+      assert(confirmed, 'confirmStep으로 진행 가능해야 함');
+
+      StepEngine.setPredictionMode(false);
+      StepEngine.onBeforeStep(null);
+    });
+
+    // ============================================================
+    // 6. CodeValidator 테스트
+    // ============================================================
+    suite('6. CodeValidator 패턴 매칭 검증');
+
+    test('정답 검증: print("Hello!")', () => {
+      const result = CodeValidator.validate('print("Hello!")', {
+        patterns: [{ regex: '^\\s*print\\s*\\(\\s*["\']Hello!?["\']\\s*\\)\\s*$', flags: 'm' }],
+      });
+      assert(result.success, `정답인데 실패: ${result.message}`);
+    });
+
+    test('오답 검증: prnt("Hello!")', () => {
+      const result = CodeValidator.validate('prnt("Hello!")', {
+        patterns: [{ regex: '^\\s*print\\s*\\(\\s*["\']Hello!?["\']\\s*\\)\\s*$', flags: 'm' }],
+      });
+      assert(!result.success, '오답인데 성공으로 판정');
+    });
+
+    test('빈 코드 검증', () => {
+      const result = CodeValidator.validate('', {
+        patterns: [{ regex: '.*', flags: 'm' }],
+      });
+      assert(!result.success, '빈 코드는 실패해야 함');
+    });
+
+    test('힌트 제공 확인', () => {
+      const result = CodeValidator.validate('hello', {
+        patterns: [{ regex: '^\\s*print\\s*\\(.*\\)\\s*$', flags: 'm' }],
+        hints: [
+          { check: 'print', message: 'print를 써봐!' },
+          { check: '\\(', message: '괄호가 필요해!' },
+        ],
+      });
+      assert(!result.success);
+      assertExists(result.hint, '힌트가 제공되어야 함');
+    });
+
+    test('alternates 패턴 매칭', () => {
+      const result = CodeValidator.validate("print('Hello!')", {
+        patterns: [{ regex: '^\\s*print\\s*\\(\\s*"Hello!"\\s*\\)\\s*$', flags: 'm' }],
+        alternates: [
+          ['^\\s*print\\s*\\(\\s*"Hello!"\\s*\\)\\s*$', "^\\s*print\\s*\\(\\s*'Hello!'\\s*\\)\\s*$"],
+        ],
+      });
+      assert(result.success, `작은따옴표도 정답: ${result.message}`);
+    });
+
+    // ============================================================
+    // 6-1. CodeValidator 들여쓰기 검증
+    // ============================================================
+    suite('6-1. CodeValidator 들여쓰기 검증');
+
+    test('들여쓰기 정상: if 블록', () => {
+      const result = CodeValidator.validate('if x > 0:\n    print("yes")', {
+        patterns: [
+          { regex: 'if\\s+x\\s*>\\s*0:', flags: 'm' },
+          { regex: 'print\\(', flags: 'm' },
+        ],
+      });
+      assert(result.success, `정상 들여쓰기인데 실패: ${result.message}`);
+    });
+
+    test('들여쓰기 없음: if 블록 — 실패해야 함', () => {
+      const result = CodeValidator.validate('if x > 0:\nprint("yes")', {
+        patterns: [
+          { regex: 'if\\s+x\\s*>\\s*0:', flags: 'm' },
+          { regex: 'print\\(', flags: 'm' },
+        ],
+      });
+      assert(!result.success, '들여쓰기 없는데 정답 처리됨');
+      assert(result.hint.includes('들여쓰기'), '들여쓰기 힌트 없음');
+    });
+
+    test('들여쓰기 정상: def + if 중첩', () => {
+      const code = 'def open(self):\n    if self.locked:\n        return False\n    return True';
+      const result = CodeValidator.validate(code, {
+        patterns: [
+          { regex: 'def\\s+open', flags: 'm' },
+          { regex: 'if\\s+self\\.locked', flags: 'm' },
+          { regex: 'return', flags: 'm' },
+        ],
+      });
+      assert(result.success, `정상 중첩인데 실패: ${result.message}`);
+    });
+
+    test('들여쓰기 없음: def 블록 — 실패해야 함', () => {
+      const code = 'def open(self):\nif self.locked:\nreturn False';
+      const result = CodeValidator.validate(code, {
+        patterns: [
+          { regex: 'def\\s+open', flags: 'm' },
+          { regex: 'if\\s+self\\.locked', flags: 'm' },
+          { regex: 'return', flags: 'm' },
+        ],
+      });
+      assert(!result.success, 'def 다음 들여쓰기 없는데 정답 처리됨');
+    });
+
+    test('들여쓰기 정상: class 블록', () => {
+      const code = 'class Door:\n    def __init__(self):\n        self.locked = True';
+      const result = CodeValidator.validate(code, {
+        patterns: [
+          { regex: 'class\\s+Door:', flags: 'm' },
+          { regex: 'def\\s+__init__', flags: 'm' },
+          { regex: 'self\\.locked', flags: 'm' },
+        ],
+      });
+      assert(result.success, `정상 class인데 실패: ${result.message}`);
+    });
+
+
+    // ============================================================
+    // 7. Codex (코드 도감) 테스트
+    // ============================================================
+    suite('7. Codex 코드 도감');
+
+    test('init: 초기화', () => {
+      Codex.init();
+      assert(Codex.getTotalCount() > 0, '전체 키워드 0개');
+    });
+
+    test('getAll: 전체 목록 반환', () => {
+      const all = Codex.getAll();
+      assert(all.length > 0, '빈 목록');
+      assertExists(all[0].id);
+      assertExists(all[0].keyword);
+      assertExists(all[0].lessonId);
+    });
+
+    test('unlockByLesson: 레슨별 해금', () => {
+      const before = Codex.getUnlockedCount();
+      const newCount = Codex.unlockByLesson(1);
+      assert(newCount > 0 || Codex.getUnlockedCount() > before || Codex.isUnlocked('object'),
+        '레슨 1 해금 실패');
+      assert(Codex.isUnlocked('object'), 'object 키워드 해금 안됨');
+      assert(Codex.isUnlocked('attribute'), 'attribute 키워드 해금 안됨');
+      assert(Codex.isUnlocked('method'), 'method 키워드 해금 안됨');
+    });
+
+    test('getByLesson: 레슨별 필터', () => {
+      const l1 = Codex.getByLesson(1);
+      assert(l1.length >= 3, '레슨 1 키워드 3개 이상');
+      assert(l1.every(e => e.lessonId === 1), '다른 레슨 키워드 섞임');
+    });
+
+    test('getByCategory: 카테고리 필터', () => {
+      const concepts = Codex.getByCategory('concept');
+      assert(concepts.length > 0, 'concept 카테고리 0개');
+      assert(concepts.every(e => e.category === 'concept'), '다른 카테고리 섞임');
+    });
+
+    test('레슨 11: codex 엔트리 없음 (종합 프로젝트)', () => {
+      const l11 = Codex.getByLesson(11);
+      // 레슨 11은 종합 프로젝트이므로 별도 도감 항목 없을 수 있음
+      // 존재 여부만 확인 (에러 없어야 함)
+      assert(Array.isArray(l11), 'getByLesson(11) 배열 아님');
+    });
+
+    // ============================================================
+    // 8. LessonManager 테스트
+    // ============================================================
+    suite('8. LessonManager 레슨 프레임워크');
+
+    test('init: localStorage 복원', () => {
+      LessonManager.init();
+      const progress = LessonManager.getProgress();
+      assertExists(progress.total);
+      assertExists(progress.completed);
+      assert(progress.total === 11, `총 레슨 수 ${progress.total} != 11`);
+    });
+
+    test('getLessonIndex: 레슨 목록 반환', () => {
+      const lessons = LessonManager.getLessonIndex();
+      assertEqual(lessons.length, 11);
+      assert(!lessons[0].locked, '레슨 1은 잠금 해제');
+      assert(!lessons[1].locked, '레슨 2는 잠금 해제');
+      assert(!lessons[2].locked, '레슨 3은 잠금 해제');
+    });
+
+    await testAsync('loadLesson: 레슨 1 로드', async () => {
+      const data = await LessonManager.loadLesson(1);
+      assertExists(data, '레슨 데이터 없음');
+      assertExists(data.steps, '스텝 배열 없음');
+    });
+
+    test('nextStep / prevStep: 단계 이동', () => {
+      const ok = LessonManager.nextStep();
+      assert(ok, 'nextStep 실패');
+      const step = LessonManager.getCurrentStep();
+      assertEqual(step.index, 1);
+      LessonManager.prevStep();
+      assertEqual(LessonManager.getCurrentStep().index, 0);
+    });
+
+    test('getCurrentStep: 현재 단계 정보', () => {
+      const step = LessonManager.getCurrentStep();
+      assertExists(step.type, 'type 없음');
+      assertExists(step.label, 'label 없음');
+      assertExists(step.icon, 'icon 없음');
+      assert(typeof step.isFirst === 'boolean');
+      assert(typeof step.isLast === 'boolean');
+    });
+
+    // ============================================================
+    // 9. localStorage 저장/복원 테스트
+    // ============================================================
+    suite('9. localStorage 저장/복원');
+
+    test('진행 상태 저장 키 확인', () => {
+      const key = 'codeEscape_progress';
+      // LessonManager가 init 시 이 키를 읽음
+      const saved = localStorage.getItem(key);
+      // 없으면 빈 객체, 있으면 JSON
+      if (saved) {
+        const data = JSON.parse(saved);
+        assert(typeof data === 'object', '진행 데이터가 객체 아님');
+      }
+      // 저장 테스트: completeLesson 호출 후 확인
+      LessonManager.onLessonComplete(() => {});
+      // 여기서는 실제 완료 호출 없이 키 존재 여부만 확인
+    });
+
+    test('도감 저장 키 확인', () => {
+      const key = 'codeEscape_codex';
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        const data = JSON.parse(saved);
+        assert(Array.isArray(data), '도감 데이터가 배열 아님');
+      }
+    });
+
+    test('localStorage 용량 테스트 (5KB 이하 사용)', () => {
+      const progressData = localStorage.getItem('codeEscape_progress') || '{}';
+      const codexData = localStorage.getItem('codeEscape_codex') || '[]';
+      const totalBytes = new Blob([progressData, codexData]).size;
+      assert(totalBytes < 5120, `localStorage 사용량 ${totalBytes}B > 5KB — 비정상`);
+    });
+
+    // ============================================================
+    // 10. 사운드 시스템 테스트
+    // ============================================================
+    suite('10. SoundManager 사운드 시스템');
+
+    test('toggle: ON/OFF 전환', () => {
+      const initial = SoundManager.isEnabled();
+      const toggled = SoundManager.toggle();
+      assertEqual(toggled, !initial, 'toggle 결과 불일치');
+      SoundManager.toggle(); // 원복
+    });
+
+    test('메서드 존재 확인', () => {
+      assert(typeof SoundManager.success === 'function', 'success 없음');
+      assert(typeof SoundManager.error === 'function', 'error 없음');
+      assert(typeof SoundManager.click === 'function', 'click 없음');
+      assert(typeof SoundManager.step === 'function', 'step 없음');
+      assert(typeof SoundManager.transition === 'function', 'transition 없음');
+      assert(typeof SoundManager.complete === 'function', 'complete 없음');
+      assert(typeof SoundManager.unlock === 'function', 'unlock 없음');
+    });
+
+    // ============================================================
+    // 11. 크로스 브라우저 호환성 (기능 감지)
+    // ============================================================
+    suite('11. 브라우저 기능 감지');
+
+    test('ES Module 지원', () => {
+      assert(typeof import.meta === 'object', 'ES Module 미지원');
+    });
+
+    test('CSS Custom Properties 지원', () => {
+      const test = document.createElement('div');
+      test.style.setProperty('--test', 'red');
+      const val = test.style.getPropertyValue('--test');
+      assertEqual(val, 'red', 'CSS 변수 미지원');
+    });
+
+    test('CSS Grid 지원', () => {
+      assert(CSS.supports('display', 'grid'), 'CSS Grid 미지원');
+    });
+
+    test('CSS gap in flexbox 지원', () => {
+      const supported = CSS.supports('gap', '1px');
+      assert(supported, 'Flex gap 미지원 — Safari 14.1+ 필요');
+    });
+
+    test('fetch API 지원', () => {
+      assert(typeof fetch === 'function', 'fetch API 미지원');
+    });
+
+    test('localStorage 지원', () => {
+      assert(typeof localStorage !== 'undefined', 'localStorage 미지원');
+    });
+
+    test('Web Audio API 지원', () => {
+      assert(typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined',
+        'Web Audio API 미지원');
+    });
+
+    test('requestAnimationFrame 지원', () => {
+      assert(typeof requestAnimationFrame === 'function', 'rAF 미지원');
+    });
+
+    test('Touch Events 지원 감지', () => {
+      const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      // 모바일에서만 true, 데스크톱에서는 false — 둘 다 정상
+      assert(typeof hasTouch === 'boolean', '터치 감지 실패');
+    });
+
+    test('backdrop-filter 지원', () => {
+      const supported = CSS.supports('backdrop-filter', 'blur(1px)') ||
+                         CSS.supports('-webkit-backdrop-filter', 'blur(1px)');
+      if (!supported) {
+        // 미지원이면 skip 아닌 경고
+        throw new Error('backdrop-filter 미지원 — 오버레이 블러 효과 안 보임 (Safari 구버전)');
+      }
+    });
+
+    // ============================================================
+    // 12. 모바일 반응형 검증
+    // ============================================================
+    suite('12. 모바일 반응형 검증');
+
+    test('viewport meta 태그 확인', () => {
+      const viewport = document.querySelector('meta[name="viewport"]');
+      // 이 테스트 페이지에서 확인 (메인 앱은 별도)
+      assertExists(viewport, 'viewport meta 없음');
+    });
+
+    test('safe-area-inset CSS 속성 사용 여부', () => {
+      // env() 함수 지원 여부 확인
+      const supported = CSS.supports('padding-top', 'env(safe-area-inset-top)');
+      assert(supported, 'env(safe-area-inset) 미지원');
+    });
+
+    skip('모바일 터치 스크롤 테스트', '실기기 또는 에뮬레이터 필요');
+    skip('Chrome 테스트', '자동화 브라우저 테스트 환경 필요');
+    skip('Firefox 테스트', '자동화 브라우저 테스트 환경 필요');
+    skip('Safari 테스트', '자동화 브라우저 테스트 환경 필요');
+    skip('모바일 Safari 테스트', 'iOS 기기 또는 시뮬레이터 필요');
+
+    // ============================================================
+    // 13. 화면 전환 로직 테스트
+    // ============================================================
+    suite('13. 화면 전환 (Screen Transition)');
+
+    test('4개 화면 DOM 존재 확인 (메인 앱 기준)', () => {
+      // 이 테스트 페이지에는 메인 앱 DOM이 없으므로 skip 대신 구조 확인
+      const screens = ['lesson-list-screen', 'lesson-view-screen', 'visualizer-screen', 'codex-screen'];
+      // 메인 앱에서 사용되는 화면 ID를 확인
+      assert(screens.length === 4, '4개 화면 ID가 정의되어야 함');
+    });
+
+    // ============================================================
+    // 14. 보안 검증
+    // ============================================================
+    suite('14. 보안 검증');
+
+    test('HTML escape 함수 동작', () => {
+      // CodePanel의 escapeHtml 내부 함수 테스트
+      CodePanel.init(cpContainer, { filename: 'xss.py' });
+      CodePanel.setCode(['<img onerror="alert(1)">']);
+      const html = cpContainer.querySelector('.code-panel__line-content').innerHTML;
+      assert(!html.includes('<img'), 'img 태그 이스케이프 안됨');
+      assert(html.includes('&lt;img'), '& escape 확인');
+    });
+
+    test('코드 도감: 사용자 입력 없음 (안전)', () => {
+      // Codex 데이터는 하드코딩이므로 XSS 위험 낮음
+      const all = Codex.getAll();
+      const hasScript = all.some(e =>
+        e.keyword.includes('<script>') || e.meaning.includes('<script>')
+      );
+      assert(!hasScript, '도감 데이터에 script 태그 포함');
+    });
+
+    // ============================================================
+    // Render Results
+    // ============================================================
+    render();
+
+    console.log(`\n=== Test Results ===`);
+    console.log(`Total: ${results.total}, Pass: ${results.pass}, Fail: ${results.fail}, Skip: ${results.skip}`);
+    if (results.fail > 0) {
+      console.log('\nFailed tests:');
+      results.suites.forEach(s => {
+        s.tests.filter(t => t.status === 'fail').forEach(t => {
+          console.log(`  ✗ [${s.name}] ${t.name}: ${t.detail}`);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

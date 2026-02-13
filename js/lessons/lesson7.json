@@ -1,0 +1,341 @@
+{
+  "id": 7,
+  "title": "판단하는 행동 — 조건문",
+  "subtitle": "if / else / elif, 코드 흐름 분기",
+  "icon": "🔀",
+  "steps": [
+    {
+      "type": "why",
+      "title": "왜 필요해?",
+      "content": "레슨 5에서 행동(method)을 정의하는 법을 배웠고, 레슨 6에서 함수의 상자 구조를 배웠지? 근데 세계의 모든 행동에는 <strong>조건</strong>이 있어.",
+      "details": "문을 열 때, 잠겨있으면? 안 열려야지.\n커피를 만들 때, 원두가 없으면? 못 만들지.\n비가 오면? 우산을 가져가야지.\n\n행동이 상황에 따라 달라지는 거야.",
+      "callout": "이걸 코드로 표현하는 게 조건문(if)이야!"
+    },
+    {
+      "type": "think",
+      "title": "어떻게 생각해?",
+      "content": "문을 여는 상황을 생각해봐.",
+      "details": "<strong>만약(if)</strong> 문이 잠겨있으면?\n→ \"못 열어요\" 라고 말해\n\n<strong>아니면(else)</strong>?\n→ 문을 열어\n\n이게 조건문이야. 상황에 따라 다른 행동을 하는 거.",
+      "callout": "if는 영어 그대로 '만약'이라는 뜻이야!"
+    },
+    {
+      "type": "english",
+      "title": "비교의 기본 — 같다? 다르다?",
+      "content": "조건문은 <strong>비교</strong>에서 시작해. 가장 기본적인 질문부터 해보자.",
+      "details": "<div class='callout callout--info'><strong>두 가지만 기억해</strong>\n\n<table class='op-chart'><tr><th>기호</th><th>뜻</th><th>예시</th><th>결과</th></tr><tr><td>==</td><td>같은가?</td><td>key == \"master\"</td><td>True</td></tr><tr><td>!=</td><td>다른가?</td><td>color != \"red\"</td><td>True (color가 red가 아니면)</td></tr></table>\n\n⚠️ <code>=</code> 하나는 저장(\"~이다\"), <code>==</code> 두 개는 비교(\"같은가?\")야. 헷갈리지 마!</div>\n\n<strong>현실에서 생각해봐:</strong>\n• 문이 잠겨있는가? → <code>locked == True</code>\n• 비밀번호가 맞는가? → <code>password == \"1234\"</code>\n• 색깔이 빨간색이 아닌가? → <code>color != \"red\"</code>",
+      "callout": "== 는 \"같니?\"라고 묻는 거야. = 는 \"이거야\"라고 정하는 거고. 모양은 비슷한데 완전 다른 뜻이야!"
+    },
+    {
+      "type": "practice",
+      "title": "기본 비교 연습",
+      "content": "== 와 != 를 써서 비교한 결과를 맞춰봐!",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "코드를 읽고 결과가 True인지 False인지 맞춰봐!",
+        "questions": [
+          {
+            "direction": "code-to-meaning",
+            "question": "name = \"Kim\"\nname == \"Kim\"",
+            "choices": [
+              { "text": "True (같다)", "correct": true, "feedback": "정답! \"Kim\"과 \"Kim\"은 같으니까 True야." },
+              { "text": "False (다르다)", "correct": false, "feedback": "잘 봐~ 둘 다 \"Kim\"이잖아. 같은 거야!" },
+              { "text": "에러", "correct": false, "feedback": "에러 아니야. == 는 비교하는 거야. 잘 작동해!" }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "key = \"hello\"\nkey != \"master\"",
+            "choices": [
+              { "text": "True (다르다)", "correct": true, "feedback": "맞아! \"hello\"는 \"master\"가 아니니까 != 는 True야!" },
+              { "text": "False (같다)", "correct": false, "feedback": "!= 는 \"다른가?\"라는 질문이야. \"hello\"와 \"master\"는 다르지? 그러니까 True!" },
+              { "text": "에러", "correct": false, "feedback": "에러 아니야. 문자열끼리 비교는 잘 돼!" }
+            ]
+          }
+        ],
+        "successMessage": "좋아! == 와 != 는 이제 완벽해! 🎯",
+        "hintMessage": "== 는 '같은가?', != 는 '다른가?'를 묻는 거야."
+      }
+    },
+    {
+      "type": "english",
+      "title": "크기 비교 — 크다? 작다?",
+      "content": "같은지 다른지 물어봤으니, 이제 <strong>크기</strong>를 비교해보자.",
+      "details": "<div class='callout callout--info'><strong>크기 비교 4가지</strong>\n\n<table class='op-chart'><tr><th>기호</th><th>뜻</th><th>예시</th><th>결과</th></tr><tr><td>&gt;</td><td>크다</td><td>10 &gt; 3</td><td>True</td></tr><tr><td>&lt;</td><td>작다</td><td>2 &lt; 7</td><td>True</td></tr><tr><td>&gt;=</td><td>크거나 같다</td><td>18 &gt;= 18</td><td>True</td></tr><tr><td>&lt;=</td><td>작거나 같다</td><td>5 &lt;= 3</td><td>False</td></tr></table></div>\n\n<strong>현실에서 생각해봐:</strong>\n• 나이가 18살 이상인가? → <code>age >= 18</code>\n• 돈이 가격보다 많은가? → <code>money > price</code>\n• 온도가 영하인가? → <code>temperature < 0</code>",
+      "callout": ">= 는 '크거나 같다'야. > 만 쓰면 '같은 경우'가 빠져! 18세 이상이면 >= 를 써야 해."
+    },
+    {
+      "type": "practice",
+      "title": "크기 비교 연습",
+      "content": "크기 비교의 결과를 맞춰봐!",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "코드를 읽고 결과가 True인지 False인지 맞춰봐!",
+        "questions": [
+          {
+            "direction": "code-to-meaning",
+            "question": "age = 15\nage >= 18",
+            "choices": [
+              { "text": "False (18보다 작다)", "correct": true, "feedback": "정답! 15는 18 이상이 아니야. 미성년이지~" },
+              { "text": "True (18 이상이다)", "correct": false, "feedback": "15가 18 이상이야? 아니지~ >= 는 '크거나 같다'야." },
+              { "text": "에러", "correct": false, "feedback": "에러 아니야. 숫자 비교는 완벽하게 작동해!" }
+            ]
+          },
+          {
+            "direction": "code-to-meaning",
+            "question": "money = 5000\nprice = 3000\nmoney > price",
+            "choices": [
+              { "text": "True (돈이 더 많다)", "correct": true, "feedback": "맞아! 5000 > 3000은 True! 살 수 있어!" },
+              { "text": "False (돈이 부족하다)", "correct": false, "feedback": "5000이 3000보다 많잖아! > 는 '크다'야." },
+              { "text": "에러", "correct": false, "feedback": "에러 아니야. 변수끼리 비교도 잘 돼!" }
+            ]
+          }
+        ],
+        "successMessage": "크기 비교도 완벽! 이제 비교 연산자 6개를 다 아는 거야! 💪",
+        "hintMessage": "> 크다, < 작다, >= 크거나 같다, <= 작거나 같다!"
+      }
+    },
+    {
+      "type": "english",
+      "title": "영어로 쓰면?",
+      "content": "조건문은 영어 문장과 거의 같아.",
+      "details": "<div class='vocab-list'><div class='vocab-item'><span class='vocab-en'>if is_raining:</span><span class='vocab-ko'>만약 비가 오면</span><span class='vocab-desc'>If it is raining...</span></div><div class='vocab-item'><span class='vocab-en'>    bring_umbrella()</span><span class='vocab-ko'>우산을 가져가</span><span class='vocab-desc'>bring umbrella</span></div><div class='vocab-item'><span class='vocab-en'>else:</span><span class='vocab-ko'>아니면</span><span class='vocab-desc'>Otherwise...</span></div><div class='vocab-item'><span class='vocab-en'>    leave_it()</span><span class='vocab-ko'>놔둬</span><span class='vocab-desc'>leave it</span></div><div class='vocab-item'><span class='vocab-en'>elif is_snowing:</span><span class='vocab-ko'>아니면 만약 눈이 오면</span><span class='vocab-desc'>Else if it is snowing...</span></div></div>",
+      "callout": "elif = else + if를 줄인 거야. '아니면 만약'이라는 뜻!"
+    },
+    {
+      "type": "python",
+      "title": "파이썬으로 쓰면?",
+      "content": "파이썬에서 조건문은 이렇게 생겼어.",
+      "details": "<pre><code># 간단한 if\nif age >= 18:\n    print(\"성인입니다\")\n\n# if-else\nif locked == True:\n    print(\"잠겨있어요\")\nelse:\n    print(\"열려있어요\")\n\n# if-elif-else\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"F\")\n\n# method 안에서 조건문\ndef open_door(self):\n    if self.locked:\n        return False  # 실패\n    else:\n        self.is_open = True\n        return True   # 성공</code></pre>",
+      "callout": "들여쓰기(indent)가 중요해! 조건에 속한 코드는 4칸 들여써야 해."
+    },
+    {
+      "type": "watch",
+      "title": "눈으로 봐",
+      "content": "\"다음 줄\" 버튼을 눌러봐. 조건이 True일 때와 False일 때 코드 흐름이 어떻게 갈라지는지 확인해!",
+      "visualization": {
+        "code": [
+          "age = 25",
+          "if age >= 18:",
+          "    status = \"성인\"",
+          "else:",
+          "    status = \"미성년\"",
+          "",
+          "score = 85",
+          "if score >= 90:",
+          "    grade = \"A\"",
+          "elif score >= 80:",
+          "    grade = \"B\"",
+          "else:",
+          "    grade = \"F\""
+        ],
+        "filename": "condition.py",
+        "steps": [
+          {
+            "line": 1,
+            "effects": [
+              { "action": "assign", "variable": "age", "value": 25, "type": "int" }
+            ]
+          },
+          {
+            "line": 2,
+            "effects": []
+          },
+          {
+            "line": 3,
+            "effects": [
+              { "action": "assign", "variable": "status", "value": "성인", "type": "str" }
+            ]
+          },
+          {
+            "line": 7,
+            "effects": [
+              { "action": "assign", "variable": "score", "value": 85, "type": "int" }
+            ]
+          },
+          {
+            "line": 8,
+            "effects": []
+          },
+          {
+            "line": 10,
+            "effects": []
+          },
+          {
+            "line": 11,
+            "effects": [
+              { "action": "assign", "variable": "grade", "value": "B", "type": "str" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "english",
+      "title": "조건 합치기 — and / or / not",
+      "content": "비교 하나로는 부족할 때가 있어. 조건을 <strong>합치거나 뒤집을 수</strong> 있어.",
+      "details": "<div class='callout callout--info'><strong>조건 연결하기</strong>\n\n<table class='op-chart'><tr><th>영어</th><th>뜻</th><th>예시</th><th>결과</th></tr><tr><td>and</td><td>그리고 (둘 다 참)</td><td>age >= 18 and has_id == True</td><td>둘 다 참이어야 True</td></tr><tr><td>or</td><td>또는 (하나만 참)</td><td>is_vip == True or has_ticket == True</td><td>하나만 참이면 True</td></tr><tr><td>not</td><td>아니다 (뒤집기)</td><td>not locked</td><td>True → False, False → True</td></tr></table></div>\n\n<strong>현실에서 생각해봐:</strong>\n• 클럽 입장: 나이 18 이상 <strong>그리고(and)</strong> 신분증 있어야 들어갈 수 있어\n• 무료 입장: VIP<strong>이거나(or)</strong> 초대권 있으면 무료\n• 문 열기: 잠겨있지 <strong>않으면(not)</strong> 열 수 있어\n\n<pre><code># and — 둘 다 참이어야\nif age >= 18 and has_id == True:\n    print(\"입장 가능\")\n\n# or — 하나만 참이면\nif is_vip == True or has_ticket == True:\n    print(\"무료 입장\")\n\n# not — 뒤집기\nif not locked:\n    print(\"문이 열려있어\")</code></pre>",
+      "callout": "and는 둘 다 만족해야 True, or는 하나만 만족하면 True, not은 뒤집기! 영어 뜻 그대로야."
+    },
+    {
+      "type": "practice",
+      "title": "논리 연산자 연습",
+      "content": "and, or, not이 섞인 코드에서 버그를 찾아봐! 조건의 논리가 맞는지 확인하는 거야.",
+      "exercise": {
+        "exerciseType": "bugHunter",
+        "prompt": "코드에서 논리 연산자가 잘못 쓰인 부분을 찾아서 고쳐봐!",
+        "difficulty": "easy",
+        "code": "age = 20\nhas_id = True\n\n# 입장 조건: 18세 이상이고 신분증이 있어야 함\nif age >= 18 or has_id == True:\n    print(\"입장 가능\")\nelse:\n    print(\"입장 불가\")",
+        "solution": "age = 20\nhas_id = True\n\n# 입장 조건: 18세 이상이고 신분증이 있어야 함\nif age >= 18 and has_id == True:\n    print(\"입장 가능\")\nelse:\n    print(\"입장 불가\")",
+        "bugs": [
+          {
+            "bugText": "or",
+            "fixText": "and",
+            "line": 5,
+            "hint": "주석을 봐! '이고'라고 했는데 코드에선 or를 썼어. 둘 다 만족해야 하잖아?",
+            "errorType": "SyntaxError",
+            "errorMessage": "logical operator mismatch: expected 'and', got 'or'",
+            "koreanHint": "'이고'라면 and야! or는 '또는'이야. 조건을 다시 읽어봐.",
+            "options": [
+              { "text": "if age >= 18 and has_id == True:", "correct": true, "feedback": "맞아! '이고'는 and야. 둘 다 만족해야 True가 되는 거지!" },
+              { "text": "if age >= 18 or has_id == True:", "correct": false, "feedback": "지금이랑 같아. or는 '또는'이야. 하나만 만족해도 입장시켜버려!" },
+              { "text": "if not age >= 18:", "correct": false, "feedback": "not은 조건을 뒤집는 거야. 나이 조건만 있고 신분증 확인이 빠졌어!" }
+            ]
+          }
+        ],
+        "successMessage": "or → and로 고쳤어! 👏 '그리고'는 and, '또는'은 or. 헷갈리면 한국어로 먼저 생각해봐!",
+        "hintMessage": "or는 '하나만 만족하면 OK'. 근데 둘 다 만족해야 하는 조건이잖아?"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #1 — 코드 읽기",
+      "content": "조건문 코드를 읽고 의미를 파악하는 연습이야! if, elif, else의 뜻을 영어로 읽어봐.",
+      "exercise": {
+        "exerciseType": "matching",
+        "prompt": "조건문 코드를 읽고 의미를 맞춰봐!",
+        "questions": [
+          {
+            "direction": "meaning-to-code",
+            "question": "만약 잠겨있으면",
+            "choices": [
+              { "text": "if locked == True:", "correct": true, "feedback": "정확해! '만약 잠겨있으면' = if locked == True. locked가 True면 이 안에 들어가!" },
+              { "text": "while locked == True:", "correct": false, "feedback": "while은 '~하는 동안 계속'이야. 여기선 한 번만 확인하면 되니까 if!" },
+              { "text": "for locked:", "correct": false, "feedback": "for는 '각각에 대해'야. 잠금 상태를 반복할 순 없어~" }
+            ]
+          },
+          {
+            "direction": "meaning-to-code",
+            "question": "나이가 18 이상이면 \"성인\"이라고 말해",
+            "choices": [
+              { "text": "if age >= 18:\n    print(\"성인\")", "correct": true, "feedback": "딩동댕! if는 만약, >= 18은 18 이상, print는 세계가 말하기!" },
+              { "text": "while age >= 18:\n    print(\"성인\")", "correct": false, "feedback": "while이면 무한 반복이야! 나이 확인은 한 번이면 되니까 if를 써야 해." },
+              { "text": "if age == 18:\n    print(\"성인\")", "correct": false, "feedback": "==는 '딱 18'이야. '이상'이면 >= 를 써야 해! 19살도 성인이잖아." }
+            ]
+          }
+        ],
+        "successMessage": "조건문 코드 읽기 완벽! if = 만약, 이제 영어로 읽히지?",
+        "hintMessage": "if = 만약, >= 크거나 같다. 영어 문장으로 읽어봐!"
+      }
+    },
+    {
+      "type": "practice",
+      "title": "직접 해봐 #2 — 결과 예측",
+      "content": "조건문이 섞인 코드를 읽고 최종 결과를 예측해봐! 흐름을 추적하는 게 핵심이야.",
+      "exercise": {
+        "exerciseType": "predict",
+        "prompt": "코드를 읽고 print의 결과를 예측해봐!",
+        "questions": [
+          {
+            "code": "temperature = 35\nif temperature >= 30:\n    status = \"더워\"\nelse:\n    status = \"적당해\"\nprint(status)",
+            "description": "temperature가 35일 때, if 조건을 확인해봐.",
+            "predictions": [
+              {
+                "question": "print(status)의 결과는?",
+                "choices": [
+                  { "text": "더워", "correct": true, "feedback": "정답! 35 >= 30은 True니까 if 블록이 실행돼. status = \"더워\"가 저장되는 거야." },
+                  { "text": "적당해", "correct": false, "feedback": "35 >= 30? True지! if가 True면 else는 건너뛰어." },
+                  { "text": "에러", "correct": false, "feedback": "에러 아니야~ 완벽하게 작동하는 코드야." }
+                ]
+              }
+            ],
+            "successMessage": "if-else 흐름을 정확히 읽었어!",
+            "hintMessage": "35 >= 30이 True인지 False인지 먼저 판단해봐."
+          },
+          {
+            "code": "score = 75\nif score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)",
+            "description": "score가 75일 때, if → elif → else 순서대로 확인해봐.",
+            "predictions": [
+              {
+                "question": "print(grade)의 결과는?",
+                "choices": [
+                  { "text": "C", "correct": true, "feedback": "완벽! 75는 90 미만(if 패스), 80 미만(elif 패스), else에 도달해서 grade = \"C\"야!" },
+                  { "text": "B", "correct": false, "feedback": "75 >= 80? 아니야~ elif도 False라서 else로 가." },
+                  { "text": "A", "correct": false, "feedback": "75 >= 90? 전혀 아니지~ 첫 번째 조건부터 False야." }
+                ]
+              }
+            ],
+            "successMessage": "if-elif-else 3단 분기를 완벽히 추적했어!",
+            "hintMessage": "위에서 아래로, 첫 번째 True를 만나면 그 블록만 실행돼. 다 False면 else로."
+          },
+          {
+            "code": "money = 5000\nprice = 3000\nif money >= price:\n    change = money - price\n    print(change)\nelse:\n    print(\"돈이 부족해\")",
+            "description": "돈이 가격보다 많을 때, 거스름돈을 계산해봐.",
+            "predictions": [
+              {
+                "question": "print의 결과는?",
+                "choices": [
+                  { "text": "2000", "correct": true, "feedback": "맞아! 5000 >= 3000은 True. change = 5000 - 3000 = 2000이 출력돼!" },
+                  { "text": "돈이 부족해", "correct": false, "feedback": "5000이 3000보다 많잖아! if가 True니까 else는 안 가." },
+                  { "text": "5000", "correct": false, "feedback": "change = money - price야. 5000 - 3000 = 2000이지!" }
+                ]
+              }
+            ],
+            "successMessage": "조건문 안에서 계산까지 추적 완료! 이제 조건 + 연산 콤보도 읽을 수 있어.",
+            "hintMessage": "먼저 money >= price가 True인지 확인하고, True면 change = money - price를 계산해봐."
+          }
+        ]
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 조건을 바꿔라",
+      "content": "이 코드는 점수에 따라 등급을 매기는데, B 등급 기준이 잘못돼있어. <strong>80점 이상</strong>이 B인데 지금은 85점 이상으로 되어 있거든.",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "score = 82\nif score >= 90:\n    grade = \"A\"\nelif score >= 85:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)",
+        "question": "82점인 학생이 C를 받았어. B를 받게 하려면 어떤 줄을 수정해야 할까?",
+        "targetLine": 4,
+        "choices": [
+          { "label": "elif score >= 85:", "correct": false, "feedback": "이건 지금이랑 같아. 82는 85 이상이 아니니까 여전히 C야." },
+          { "label": "elif score >= 80:", "correct": true, "feedback": "맞아! 82 >= 80은 True니까 이제 B를 받아. 조건 하나 바꿨을 뿐인데 세계가 달라졌어." },
+          { "label": "elif score >= 70:", "correct": false, "feedback": "이러면 70점짜리도 B를 받아. 너무 관대한 거 아니야?" },
+          { "label": "elif score == 82:", "correct": false, "feedback": "82점'만' B야? 81점은? 83점은? == 는 딱 그 값만 해당돼. >= 로 범위를 정해야 해." }
+        ]
+      }
+    },
+    {
+      "type": "applying",
+      "title": "적용해봐 — 논리 연산자를 고쳐라",
+      "content": "놀이공원 입장 조건이야. 키 120cm 이상 <strong>그리고</strong> 나이 10살 이상이어야 하는데, 코드가 잘못돼있어.",
+      "exercise": {
+        "exerciseType": "applying",
+        "code": "height = 115\nage = 12\nif height >= 120 or age >= 10:\n    print(\"입장 가능!\")\nelse:\n    print(\"입장 불가!\")",
+        "question": "키 115cm인데도 입장 가능이 나와. 둘 다 만족해야 하는데 뭐가 잘못됐을까?",
+        "targetLine": 3,
+        "choices": [
+          { "label": "if height >= 120 or age >= 10:", "correct": false, "feedback": "이건 지금이랑 같아. or는 하나만 만족하면 True야. 그래서 나이만 통과해도 들어가는 거야." },
+          { "label": "if height >= 120 and age >= 10:", "correct": true, "feedback": "정답! and는 둘 다 만족해야 True야. 키도 120 이상이고 나이도 10 이상이어야 입장!" },
+          { "label": "if not height >= 120:", "correct": false, "feedback": "not은 조건을 뒤집는 거야. 키가 120 미만이면 입장? 그건 반대잖아." },
+          { "label": "if height >= 120:", "correct": false, "feedback": "이러면 나이 조건이 아예 사라져. 둘 다 확인해야 해!" }
+        ]
+      }
+    },
+    {
+      "type": "bridge",
+      "title": "다음 여정",
+      "content": "조건 판단도 배웠어. <code>if</code>로 상황에 따라 다르게 행동하는 법을 만들 수 있지.<br><br>근데 세계에 사물이 하나만 있진 않잖아? 메뉴 10개, 학생 30명, 아이템 100개...<br><br>여러 개를 <strong>한 묶음</strong>으로 다루는 법을 배울 거야. <strong>리스트</strong>와 <strong>딕셔너리</strong>!",
+      "callout": "변수를 100개 만들 거야? 말도 안 돼. 여러 개를 묶어서 관리하는 방법이 있어.",
+      "nextLessonTitle": "레슨 8: 리스트와 딕셔너리 — 여러 개를 다뤄라"
+    }
+  ]
+}
