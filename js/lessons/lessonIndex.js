@@ -101,7 +101,7 @@ const LESSON_INDEX = [
     icon: '🌍',
     file: 'lesson11.json',
     totalSteps: 16,
-    locked: false,
+    locked: true,
   },
 ];
 
